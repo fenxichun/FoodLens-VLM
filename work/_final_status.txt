@@ -1,0 +1,16 @@
+Tue Nov 17 10:33:28 CST 2026
+---
+   3719       00:00 python3 scripts/train_caption.py --config configs/caption/resnet_gru.yaml --name E1_resnet_gru_s42 --set train.num_workers=8
+   3880       00:00 python3 scripts/train_caption.py --config configs/caption/resnet_gru.yaml --name E1_resnet_gru_s42 --set train.num_workers=8
+---
+2
+2026-11-17 10:33:17 | INFO    | foodlens | epoch 2 | step 200/590 | loss 3.7194 | lr 2.964e-04 | 27.0s
+2026-11-17 10:33:24 | INFO    | foodlens | epoch 2 | step 250/590 | loss 3.5949 | lr 2.959e-04 | 33.4s
+---
+29 %, 3882 MiB, 54
+---
+total 305612
+-rw-r--r-- 1 root root 178793939 Nov 17 10:05 resnet101-63fe2227.pth
+-rw-r--r-- 1 root root  89776128 Nov 17 10:33 vit_b_16-c867db91.pth
+---
+overlay         200G   15G  186G   8% /

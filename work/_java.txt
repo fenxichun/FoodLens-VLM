@@ -1,0 +1,11 @@
+Adding debian:TrustAsia_TLS_RSA_Root_CA.pem
+Adding debian:e-Szigno_TLS_Root_CA_2023.pem
+done.
+done.
+===
+openjdk version "11.0.33" 2026-10-20
+OpenJDK Runtime Environment (build 11.0.33+9-post-1ubuntu1-22.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 11.0.33+9-post-1ubuntu1-22.04.1-Ubuntu, mixed mode, sharing)
+===
+/usr/bin/java
+/usr/bin/which: this version of `which' is deprecated; use `command -v' in scripts instead.

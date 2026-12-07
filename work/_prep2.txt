@@ -1,0 +1,19 @@
+== disk
+overlay         200G   22G  179G  11% /
+== ckpt
+12K	checkpoints/caption/resnet_frozen
+607M	checkpoints/caption/resnet_gru
+711M	checkpoints/caption/resnet_transformer
+1.9G	checkpoints/caption/seed2026
+547M	checkpoints/caption/vit_frozen
+== labelmap
+total 92
+-rw-rw-rw- 1 root root  8001 Nov 10 23:46 class_frequencies.json
+-rw-rw-rw- 1 root root   258 Nov 10 23:46 class_scope.json
+-rw-rw-rw- 1 root root 71714 Nov 17 10:03 food500_vocab.json
+-rw-rw-rw- 1 root root  2973 Nov 10 23:46 label_map.json
+-rw-rw-rw- 1 root root   682 Nov 10 23:46 split_stats.json
+== e4
+encoder tensors: 624
+first keys: ['stem.0.weight', 'stem.1.weight', 'stem.1.bias']
+bytes: 170618303

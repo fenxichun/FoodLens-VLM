@@ -1,0 +1,4 @@
+total 305612
+-rw-r--r-- 1 root root 178793939 Nov 17 10:05 resnet101-63fe2227.pth
+-rw-r--r-- 1 root root  69525504 Nov 17 10:24 vit_b_16-c867db91.pth
+2

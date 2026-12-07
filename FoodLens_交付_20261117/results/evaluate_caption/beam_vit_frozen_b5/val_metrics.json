@@ -1,0 +1,20 @@
+{
+  "BLEU-1": 0.431101,
+  "BLEU-2": 0.152344,
+  "BLEU-3": 0.109845,
+  "BLEU-4": 0.109924,
+  "bleu_brevity_penalty": 0.664151,
+  "ROUGE-L": 0.294913,
+  "CIDEr-D": 0.757206,
+  "SPICE": null,
+  "num_samples": 1000,
+  "num_references": 1.0,
+  "avg_prediction_length": 13.498,
+  "score": 0.757206,
+  "score_name": "CIDEr-D",
+  "split": "val",
+  "checkpoint": "/root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt",
+  "beam_size": 5,
+  "max_length": 30,
+  "model": "vit_transformer"
+}

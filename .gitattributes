@@ -1,0 +1,15 @@
+# 跨平台换行统一：文本入库为 LF，二进制不参与转换
+* text=auto eol=lf
+
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.xlsx  binary
+*.xls   binary
+*.pt    binary
+*.pth   binary
+*.bin   binary
+*.zip   binary
+*.tar   binary
+*.tgz   binary

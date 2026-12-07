@@ -1,0 +1,3 @@
+ANTHROPIC_API_KEY user=False machine=False process=False lenUser=0 prefix=-
+ANTHROPIC_BASE_URL user=False machine=False process=False lenUser=0 prefix=-
+ANTHROPIC_AUTH_TOKEN user=False machine=False process=False lenUser=0 prefix=-

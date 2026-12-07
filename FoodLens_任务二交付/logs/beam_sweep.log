@@ -1,0 +1,270 @@
+2026-11-17 13:27:51 | INFO    | foodlens | ======================================================================
+2026-11-17 13:27:51 | INFO    | foodlens | 启动任务: evaluate_caption | run=beam_resnet_gru_b1
+2026-11-17 13:27:51 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/caption/resnet_gru.yaml
+2026-11-17 13:27:51 | INFO    | foodlens | 命令行覆盖: {"train.num_workers": 6}
+2026-11-17 13:27:51 | INFO    | foodlens | run                : beam_resnet_gru_b1
+2026-11-17 13:27:51 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/caption/resnet_gru.yaml
+2026-11-17 13:27:51 | INFO    | foodlens | seed               : 42
+2026-11-17 13:27:51 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 13:27:51 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 13:27:51 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 13:27:51 | INFO    | foodlens | device             : cuda
+2026-11-17 13:27:51 | INFO    | foodlens | cuda_available     : True
+2026-11-17 13:27:51 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 13:27:51 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 13:27:51 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 13:27:51 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 13:27:51 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 13:27:51 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 13:27:51 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 13:27:51 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 13:27:51 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 13:27:52 | INFO    | foodlens | val 数据集: 1000 条
+2026-11-17 13:27:53 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: /root/foodlens/FoodLens/checkpoints/caption/resnet_gru/best.pt（epoch=15, step=9440, best=0.716906）
+2026-11-17 13:27:57 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_caption/beam_resnet_gru_b1/val_metrics.json
+2026-11-17 13:27:57 | INFO    | foodlens | SPICE            : None
+2026-11-17 13:27:57 | INFO    | foodlens | CIDEr-D          : 0.693755
+2026-11-17 13:27:57 | INFO    | foodlens | BLEU-4           : 0.117691
+2026-11-17 13:27:57 | INFO    | foodlens | ROUGE-L          : 0.297935
+2026-11-17 13:27:57 | INFO    | foodlens | num_samples      : 1000
+2026-11-17 13:27:57 | INFO    | foodlens | num_references   : 1.0
+2026-11-17 13:28:01 | INFO    | foodlens | ======================================================================
+2026-11-17 13:28:01 | INFO    | foodlens | 启动任务: evaluate_caption | run=beam_resnet_gru_b3
+2026-11-17 13:28:01 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/caption/resnet_gru.yaml
+2026-11-17 13:28:01 | INFO    | foodlens | 命令行覆盖: {"train.num_workers": 6}
+2026-11-17 13:28:01 | INFO    | foodlens | run                : beam_resnet_gru_b3
+2026-11-17 13:28:01 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/caption/resnet_gru.yaml
+2026-11-17 13:28:01 | INFO    | foodlens | seed               : 42
+2026-11-17 13:28:01 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 13:28:01 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 13:28:01 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 13:28:01 | INFO    | foodlens | device             : cuda
+2026-11-17 13:28:01 | INFO    | foodlens | cuda_available     : True
+2026-11-17 13:28:01 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 13:28:01 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 13:28:01 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 13:28:01 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 13:28:01 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 13:28:01 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 13:28:01 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 13:28:01 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 13:28:01 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 13:28:01 | INFO    | foodlens | val 数据集: 1000 条
+2026-11-17 13:28:02 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: /root/foodlens/FoodLens/checkpoints/caption/resnet_gru/best.pt（epoch=15, step=9440, best=0.716906）
+2026-11-17 13:28:07 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_caption/beam_resnet_gru_b3/val_metrics.json
+2026-11-17 13:28:07 | INFO    | foodlens | SPICE            : None
+2026-11-17 13:28:07 | INFO    | foodlens | CIDEr-D          : 0.716906
+2026-11-17 13:28:07 | INFO    | foodlens | BLEU-4           : 0.114233
+2026-11-17 13:28:07 | INFO    | foodlens | ROUGE-L          : 0.295844
+2026-11-17 13:28:07 | INFO    | foodlens | num_samples      : 1000
+2026-11-17 13:28:07 | INFO    | foodlens | num_references   : 1.0
+2026-11-17 13:28:10 | INFO    | foodlens | ======================================================================
+2026-11-17 13:28:10 | INFO    | foodlens | 启动任务: evaluate_caption | run=beam_resnet_gru_b5
+2026-11-17 13:28:10 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/caption/resnet_gru.yaml
+2026-11-17 13:28:10 | INFO    | foodlens | 命令行覆盖: {"train.num_workers": 6}
+2026-11-17 13:28:10 | INFO    | foodlens | run                : beam_resnet_gru_b5
+2026-11-17 13:28:10 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/caption/resnet_gru.yaml
+2026-11-17 13:28:10 | INFO    | foodlens | seed               : 42
+2026-11-17 13:28:10 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 13:28:10 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 13:28:10 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 13:28:10 | INFO    | foodlens | device             : cuda
+2026-11-17 13:28:10 | INFO    | foodlens | cuda_available     : True
+2026-11-17 13:28:10 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 13:28:10 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 13:28:10 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 13:28:10 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 13:28:10 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 13:28:10 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 13:28:10 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 13:28:10 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 13:28:10 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 13:28:10 | INFO    | foodlens | val 数据集: 1000 条
+2026-11-17 13:28:12 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: /root/foodlens/FoodLens/checkpoints/caption/resnet_gru/best.pt（epoch=15, step=9440, best=0.716906）
+2026-11-17 13:28:17 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_caption/beam_resnet_gru_b5/val_metrics.json
+2026-11-17 13:28:17 | INFO    | foodlens | SPICE            : None
+2026-11-17 13:28:17 | INFO    | foodlens | CIDEr-D          : 0.707867
+2026-11-17 13:28:17 | INFO    | foodlens | BLEU-4           : 0.111239
+2026-11-17 13:28:17 | INFO    | foodlens | ROUGE-L          : 0.293325
+2026-11-17 13:28:17 | INFO    | foodlens | num_samples      : 1000
+2026-11-17 13:28:17 | INFO    | foodlens | num_references   : 1.0
+2026-11-17 13:28:20 | INFO    | foodlens | ======================================================================
+2026-11-17 13:28:20 | INFO    | foodlens | 启动任务: evaluate_caption | run=beam_resnet_transformer_b1
+2026-11-17 13:28:20 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/caption/resnet_transformer.yaml
+2026-11-17 13:28:20 | INFO    | foodlens | 命令行覆盖: {"train.num_workers": 6}
+2026-11-17 13:28:20 | INFO    | foodlens | run                : beam_resnet_transformer_b1
+2026-11-17 13:28:20 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/caption/resnet_transformer.yaml
+2026-11-17 13:28:20 | INFO    | foodlens | seed               : 42
+2026-11-17 13:28:20 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 13:28:20 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 13:28:20 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 13:28:20 | INFO    | foodlens | device             : cuda
+2026-11-17 13:28:20 | INFO    | foodlens | cuda_available     : True
+2026-11-17 13:28:20 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 13:28:20 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 13:28:20 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 13:28:20 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 13:28:20 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 13:28:20 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 13:28:20 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 13:28:20 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 13:28:20 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 13:28:20 | INFO    | foodlens | val 数据集: 1000 条
+2026-11-17 13:28:21 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: /root/foodlens/FoodLens/checkpoints/caption/resnet_transformer/best.pt（epoch=14, step=8850, best=0.656209）
+2026-11-17 13:28:29 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_caption/beam_resnet_transformer_b1/val_metrics.json
+2026-11-17 13:28:29 | INFO    | foodlens | SPICE            : None
+2026-11-17 13:28:29 | INFO    | foodlens | CIDEr-D          : 0.609526
+2026-11-17 13:28:29 | INFO    | foodlens | BLEU-4           : 0.117185
+2026-11-17 13:28:29 | INFO    | foodlens | ROUGE-L          : 0.288165
+2026-11-17 13:28:29 | INFO    | foodlens | num_samples      : 1000
+2026-11-17 13:28:29 | INFO    | foodlens | num_references   : 1.0
+2026-11-17 13:28:32 | INFO    | foodlens | ======================================================================
+2026-11-17 13:28:32 | INFO    | foodlens | 启动任务: evaluate_caption | run=beam_resnet_transformer_b3
+2026-11-17 13:28:32 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/caption/resnet_transformer.yaml
+2026-11-17 13:28:32 | INFO    | foodlens | 命令行覆盖: {"train.num_workers": 6}
+2026-11-17 13:28:32 | INFO    | foodlens | run                : beam_resnet_transformer_b3
+2026-11-17 13:28:32 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/caption/resnet_transformer.yaml
+2026-11-17 13:28:32 | INFO    | foodlens | seed               : 42
+2026-11-17 13:28:32 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 13:28:32 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 13:28:32 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 13:28:32 | INFO    | foodlens | device             : cuda
+2026-11-17 13:28:32 | INFO    | foodlens | cuda_available     : True
+2026-11-17 13:28:32 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 13:28:32 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 13:28:32 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 13:28:32 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 13:28:32 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 13:28:32 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 13:28:32 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 13:28:32 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 13:28:32 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 13:28:32 | INFO    | foodlens | val 数据集: 1000 条
+2026-11-17 13:28:34 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: /root/foodlens/FoodLens/checkpoints/caption/resnet_transformer/best.pt（epoch=14, step=8850, best=0.656209）
+2026-11-17 13:28:42 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_caption/beam_resnet_transformer_b3/val_metrics.json
+2026-11-17 13:28:42 | INFO    | foodlens | SPICE            : None
+2026-11-17 13:28:42 | INFO    | foodlens | CIDEr-D          : 0.656209
+2026-11-17 13:28:42 | INFO    | foodlens | BLEU-4           : 0.114722
+2026-11-17 13:28:42 | INFO    | foodlens | ROUGE-L          : 0.283939
+2026-11-17 13:28:42 | INFO    | foodlens | num_samples      : 1000
+2026-11-17 13:28:42 | INFO    | foodlens | num_references   : 1.0
+2026-11-17 13:28:45 | INFO    | foodlens | ======================================================================
+2026-11-17 13:28:45 | INFO    | foodlens | 启动任务: evaluate_caption | run=beam_resnet_transformer_b5
+2026-11-17 13:28:45 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/caption/resnet_transformer.yaml
+2026-11-17 13:28:45 | INFO    | foodlens | 命令行覆盖: {"train.num_workers": 6}
+2026-11-17 13:28:45 | INFO    | foodlens | run                : beam_resnet_transformer_b5
+2026-11-17 13:28:45 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/caption/resnet_transformer.yaml
+2026-11-17 13:28:45 | INFO    | foodlens | seed               : 42
+2026-11-17 13:28:45 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 13:28:45 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 13:28:45 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 13:28:45 | INFO    | foodlens | device             : cuda
+2026-11-17 13:28:45 | INFO    | foodlens | cuda_available     : True
+2026-11-17 13:28:45 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 13:28:45 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 13:28:45 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 13:28:45 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 13:28:45 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 13:28:45 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 13:28:45 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 13:28:45 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 13:28:45 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 13:28:45 | INFO    | foodlens | val 数据集: 1000 条
+2026-11-17 13:28:47 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: /root/foodlens/FoodLens/checkpoints/caption/resnet_transformer/best.pt（epoch=14, step=8850, best=0.656209）
+2026-11-17 13:28:56 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_caption/beam_resnet_transformer_b5/val_metrics.json
+2026-11-17 13:28:56 | INFO    | foodlens | SPICE            : None
+2026-11-17 13:28:56 | INFO    | foodlens | CIDEr-D          : 0.65851
+2026-11-17 13:28:56 | INFO    | foodlens | BLEU-4           : 0.112907
+2026-11-17 13:28:56 | INFO    | foodlens | ROUGE-L          : 0.280638
+2026-11-17 13:28:56 | INFO    | foodlens | num_samples      : 1000
+2026-11-17 13:28:56 | INFO    | foodlens | num_references   : 1.0
+2026-11-17 13:29:00 | INFO    | foodlens | ======================================================================
+2026-11-17 13:29:00 | INFO    | foodlens | 启动任务: evaluate_caption | run=beam_vit_frozen_b1
+2026-11-17 13:29:00 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/caption/vit_transformer.yaml
+2026-11-17 13:29:00 | INFO    | foodlens | 命令行覆盖: {"train.num_workers": 6}
+2026-11-17 13:29:00 | INFO    | foodlens | run                : beam_vit_frozen_b1
+2026-11-17 13:29:00 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/caption/vit_transformer.yaml
+2026-11-17 13:29:00 | INFO    | foodlens | seed               : 42
+2026-11-17 13:29:00 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 13:29:00 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 13:29:00 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 13:29:00 | INFO    | foodlens | device             : cuda
+2026-11-17 13:29:00 | INFO    | foodlens | cuda_available     : True
+2026-11-17 13:29:00 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 13:29:00 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 13:29:00 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 13:29:00 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 13:29:00 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 13:29:00 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 13:29:00 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 13:29:00 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 13:29:00 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 13:29:00 | INFO    | foodlens | val 数据集: 1000 条
+2026-11-17 13:29:01 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=10, step=6490, best=0.752815）
+2026-11-17 13:29:09 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_caption/beam_vit_frozen_b1/val_metrics.json
+2026-11-17 13:29:09 | INFO    | foodlens | SPICE            : None
+2026-11-17 13:29:09 | INFO    | foodlens | CIDEr-D          : 0.677329
+2026-11-17 13:29:09 | INFO    | foodlens | BLEU-4           : 0.113486
+2026-11-17 13:29:09 | INFO    | foodlens | ROUGE-L          : 0.292311
+2026-11-17 13:29:09 | INFO    | foodlens | num_samples      : 1000
+2026-11-17 13:29:09 | INFO    | foodlens | num_references   : 1.0
+2026-11-17 13:29:12 | INFO    | foodlens | ======================================================================
+2026-11-17 13:29:12 | INFO    | foodlens | 启动任务: evaluate_caption | run=beam_vit_frozen_b3
+2026-11-17 13:29:12 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/caption/vit_transformer.yaml
+2026-11-17 13:29:12 | INFO    | foodlens | 命令行覆盖: {"train.num_workers": 6}
+2026-11-17 13:29:12 | INFO    | foodlens | run                : beam_vit_frozen_b3
+2026-11-17 13:29:12 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/caption/vit_transformer.yaml
+2026-11-17 13:29:12 | INFO    | foodlens | seed               : 42
+2026-11-17 13:29:12 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 13:29:12 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 13:29:12 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 13:29:12 | INFO    | foodlens | device             : cuda
+2026-11-17 13:29:12 | INFO    | foodlens | cuda_available     : True
+2026-11-17 13:29:12 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 13:29:12 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 13:29:12 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 13:29:12 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 13:29:12 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 13:29:12 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 13:29:12 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 13:29:12 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 13:29:12 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 13:29:12 | INFO    | foodlens | val 数据集: 1000 条
+2026-11-17 13:29:14 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=10, step=6490, best=0.752815）
+2026-11-17 13:29:25 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_caption/beam_vit_frozen_b3/val_metrics.json
+2026-11-17 13:29:25 | INFO    | foodlens | SPICE            : None
+2026-11-17 13:29:25 | INFO    | foodlens | CIDEr-D          : 0.752815
+2026-11-17 13:29:25 | INFO    | foodlens | BLEU-4           : 0.11347
+2026-11-17 13:29:25 | INFO    | foodlens | ROUGE-L          : 0.295853
+2026-11-17 13:29:25 | INFO    | foodlens | num_samples      : 1000
+2026-11-17 13:29:25 | INFO    | foodlens | num_references   : 1.0
+2026-11-17 13:29:28 | INFO    | foodlens | ======================================================================
+2026-11-17 13:29:28 | INFO    | foodlens | 启动任务: evaluate_caption | run=beam_vit_frozen_b5
+2026-11-17 13:29:28 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/caption/vit_transformer.yaml
+2026-11-17 13:29:28 | INFO    | foodlens | 命令行覆盖: {"train.num_workers": 6}
+2026-11-17 13:29:28 | INFO    | foodlens | run                : beam_vit_frozen_b5
+2026-11-17 13:29:28 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/caption/vit_transformer.yaml
+2026-11-17 13:29:28 | INFO    | foodlens | seed               : 42
+2026-11-17 13:29:28 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 13:29:28 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 13:29:28 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 13:29:28 | INFO    | foodlens | device             : cuda
+2026-11-17 13:29:28 | INFO    | foodlens | cuda_available     : True
+2026-11-17 13:29:28 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 13:29:28 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 13:29:28 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 13:29:28 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 13:29:28 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 13:29:28 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 13:29:28 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 13:29:28 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 13:29:28 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 13:29:28 | INFO    | foodlens | val 数据集: 1000 条
+2026-11-17 13:29:30 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=10, step=6490, best=0.752815）
+2026-11-17 13:29:44 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_caption/beam_vit_frozen_b5/val_metrics.json
+2026-11-17 13:29:44 | INFO    | foodlens | SPICE            : None
+2026-11-17 13:29:44 | INFO    | foodlens | CIDEr-D          : 0.757206
+2026-11-17 13:29:44 | INFO    | foodlens | BLEU-4           : 0.109924
+2026-11-17 13:29:44 | INFO    | foodlens | ROUGE-L          : 0.294913
+2026-11-17 13:29:44 | INFO    | foodlens | num_samples      : 1000
+2026-11-17 13:29:44 | INFO    | foodlens | num_references   : 1.0

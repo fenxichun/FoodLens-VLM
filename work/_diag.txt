@@ -1,0 +1,17 @@
+`Qwen2VLRotaryEmbedding` can now be fully parameterized by passing the model config through the `config` argument. All other arguments will be removed in v4.46
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.39s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.36it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.20it/s]
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.01` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.001` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `1` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+=== mode 4bit
+dish_1556575327.png -> {"items":[{"name":"chard","weight_g":59.0}],"total_weight_g":59.0,"total_calories_kcal":24.0,"protein_g":4.9,"fat_g":0.4,"carbohydrate_g":5.2}
+dish_1557862345.png -> {"items": [{"name": "broccoli", "weight_g": 59.0}],"total_weight_g": 219.0,"total_calories_kcal": 109.8,"protein_g": 25.5,"fat_g": 2.4,"carbohydrate_g": 8.9}
+dish_1557862696.png -> {"items": [{"name": "broccoli", "weight_g": 59.0}],"total_weight_g": 219.0,"total_calories_kcal": 109.8,"protein_g": 25.5,"fat_g": 2.4,"carbohydrate_g": 8.2}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.27s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.46it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.29it/s]
+=== mode bf16
+dish_1556575327.png -> {"items": [{"name": "olives", "weight_g": 18.0}],"total_weight_g": 18.0,"total_calories_kcal": 52.0, "protein_g": 3.6, "fat_g": 3.6, "carbohydrate_g": 1.6}
+dish_1557862345.png -> {"items": [{"name": "chicken breast", "weight_g": 150.0}]}
+dish_1557862696.png -> {"items": [{"name": "chicken breast", "weight_g": 15.0}]}

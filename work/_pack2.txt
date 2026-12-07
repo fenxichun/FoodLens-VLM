@@ -1,0 +1,9 @@
+== 拷到 /mnt（模型 I 的 best.pt）
+fx              5.0G  2.8G  2.3G  55% /mnt
+0	/mnt/foodlens/modelI
+== 轻量权重（只存 model_state）
+M1_A1_s42 tensors 643 -> 177.6 MB
+E8_A3_s42 tensors 643 -> 177.6 MB
+== 回传包
+-rw-r--r-- 1 root root 316M Nov 17 16:32 /root/task2_modelI_deliver.tgz
+== PACK DONE 2026-11-17 16:32:46

@@ -1,0 +1,18 @@
+--- workspace ---
+.workbuddy
+annotations
+homework
+image_caption_代码
+images
+work
+开题报告_FoodLens_v4.md
+开题报告_FoodLens_v4.pdf
+图像描述生成2026.pdf
+要求说明2026.pdf
+image_caption_paddlepaddle代码.txt
+--- annotations ---
+annotations 1
+--- images count ---
+0
+--- env ---
+3.9.23 2.8.0+cu126 True

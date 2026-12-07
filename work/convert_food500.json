@@ -1,0 +1,18 @@
+{
+  "source": "D:\\2026-2\\神经网络与深度学习\\FoodLens\\data\\raw\\food500\\hf\\data",
+  "dest": "D:\\2026-2\\神经网络与深度学习\\FoodLens\\data\\raw\\food500",
+  "stats": {
+    "train": {
+      "rows": 19877,
+      "written": 19877,
+      "missing_path": 0,
+      "missing_bytes": 0
+    },
+    "test": {
+      "rows": 4938,
+      "written": 4938,
+      "missing_path": 0,
+      "missing_bytes": 0
+    }
+  }
+}

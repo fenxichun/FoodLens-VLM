@@ -1,0 +1,179 @@
+2026-11-17 16:11:12 | INFO    | foodlens | ======================================================================
+2026-11-17 16:11:12 | INFO    | foodlens | 启动任务: train_nutrition | run=E8_A3_s42
+2026-11-17 16:11:12 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/nutrition/cnn_multitask.yaml
+2026-11-17 16:11:12 | INFO    | foodlens | 命令行覆盖: {"train.num_workers": 8, "checkpoint.dir": "checkpoints/nutrition/E8_A3_s42", "loss.use_class_weights": false}
+2026-11-17 16:11:12 | INFO    | foodlens | run                : E8_A3_s42
+2026-11-17 16:11:12 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/nutrition/cnn_multitask.yaml
+2026-11-17 16:11:12 | INFO    | foodlens | seed               : 42
+2026-11-17 16:11:12 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 16:11:12 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 16:11:12 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 16:11:12 | INFO    | foodlens | device             : cuda
+2026-11-17 16:11:12 | INFO    | foodlens | cuda_available     : True
+2026-11-17 16:11:12 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 16:11:12 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 16:11:12 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 16:11:12 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 16:11:12 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 16:11:12 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 16:11:12 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 16:11:12 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 16:11:12 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 16:11:12 | INFO    | foodlens | 类别映射: 158 类
+2026-11-17 16:11:12 | INFO    | foodlens | train=2338, val=414
+2026-11-17 16:11:13 | INFO    | foodlens | 模型: cnn_multitask | 参数 {'total': 44239745, 'trainable': 44239745, 'trainable_ratio': 1.0}
+2026-11-17 16:11:16 | INFO    | foodlens | epoch 0 | step 20/74 | loss 20.0380 | lr 5.676e-05 | 3.2s
+2026-11-17 16:11:18 | INFO    | foodlens | epoch 0 | step 40/74 | loss 11.7045 | lr 1.108e-04 | 4.8s
+2026-11-17 16:11:20 | INFO    | foodlens | epoch 0 | step 60/74 | loss 10.2029 | lr 1.649e-04 | 6.6s
+2026-11-17 16:11:24 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=0, step=74）
+2026-11-17 16:11:24 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/best.pt（epoch=0, step=74）
+2026-11-17 16:11:24 | INFO    | foodlens | epoch 0 完成 | train_loss 17.2908 | val {'num_samples': 414.0, 'threshold': 0.1, 'micro_f1': 0.1534, 'macro_f1': 0.0439}
+2026-11-17 16:11:27 | INFO    | foodlens | epoch 1 | step 20/74 | loss 14.6660 | lr 2.568e-04 | 2.5s
+2026-11-17 16:11:28 | INFO    | foodlens | epoch 1 | step 40/74 | loss 8.5781 | lr 3.000e-04 | 4.1s
+2026-11-17 16:11:30 | INFO    | foodlens | epoch 1 | step 60/74 | loss 9.0819 | lr 2.999e-04 | 5.8s
+2026-11-17 16:11:34 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=1, step=148）
+2026-11-17 16:11:35 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/best.pt（epoch=1, step=148）
+2026-11-17 16:11:35 | INFO    | foodlens | epoch 1 完成 | train_loss 9.7331 | val {'num_samples': 414.0, 'threshold': 0.1, 'micro_f1': 0.1928, 'macro_f1': 0.0818}
+2026-11-17 16:11:37 | INFO    | foodlens | epoch 2 | step 20/74 | loss 9.1642 | lr 2.995e-04 | 2.6s
+2026-11-17 16:11:39 | INFO    | foodlens | epoch 2 | step 40/74 | loss 8.9579 | lr 2.990e-04 | 4.1s
+2026-11-17 16:11:40 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=2, step=200）
+2026-11-17 16:11:41 | INFO    | foodlens | epoch 2 | step 60/74 | loss 9.1510 | lr 2.985e-04 | 6.5s
+2026-11-17 16:11:45 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=2, step=222）
+2026-11-17 16:11:46 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/best.pt（epoch=2, step=222）
+2026-11-17 16:11:46 | INFO    | foodlens | epoch 2 完成 | train_loss 8.5972 | val {'num_samples': 414.0, 'threshold': 0.15, 'micro_f1': 0.2353, 'macro_f1': 0.1102}
+2026-11-17 16:11:48 | INFO    | foodlens | epoch 3 | step 20/74 | loss 7.4622 | lr 2.972e-04 | 2.7s
+2026-11-17 16:11:50 | INFO    | foodlens | epoch 3 | step 40/74 | loss 7.8764 | lr 2.963e-04 | 4.3s
+2026-11-17 16:11:52 | INFO    | foodlens | epoch 3 | step 60/74 | loss 8.8981 | lr 2.952e-04 | 6.1s
+2026-11-17 16:11:56 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=3, step=296）
+2026-11-17 16:11:56 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/best.pt（epoch=3, step=296）
+2026-11-17 16:11:56 | INFO    | foodlens | epoch 3 完成 | train_loss 7.9719 | val {'num_samples': 414.0, 'threshold': 0.15, 'micro_f1': 0.2565, 'macro_f1': 0.1331}
+2026-11-17 16:11:59 | INFO    | foodlens | epoch 4 | step 20/74 | loss 9.0287 | lr 2.931e-04 | 2.5s
+2026-11-17 16:12:00 | INFO    | foodlens | epoch 4 | step 40/74 | loss 7.8579 | lr 2.917e-04 | 4.0s
+2026-11-17 16:12:02 | INFO    | foodlens | epoch 4 | step 60/74 | loss 9.1622 | lr 2.902e-04 | 5.6s
+2026-11-17 16:12:06 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=4, step=370）
+2026-11-17 16:12:07 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/best.pt（epoch=4, step=370）
+2026-11-17 16:12:07 | INFO    | foodlens | epoch 4 完成 | train_loss 7.3588 | val {'num_samples': 414.0, 'threshold': 0.15, 'micro_f1': 0.2731, 'macro_f1': 0.1479}
+2026-11-17 16:12:09 | INFO    | foodlens | epoch 5 | step 20/74 | loss 9.1392 | lr 2.874e-04 | 2.6s
+2026-11-17 16:12:11 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=5, step=400）
+2026-11-17 16:12:11 | INFO    | foodlens | epoch 5 | step 40/74 | loss 5.9448 | lr 2.855e-04 | 4.9s
+2026-11-17 16:12:13 | INFO    | foodlens | epoch 5 | step 60/74 | loss 5.7160 | lr 2.835e-04 | 6.6s
+2026-11-17 16:12:17 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=5, step=444）
+2026-11-17 16:12:17 | INFO    | foodlens | epoch 5 完成 | train_loss 6.9106 | val {'num_samples': 414.0, 'threshold': 0.15, 'micro_f1': 0.2674, 'macro_f1': 0.157}
+2026-11-17 16:12:19 | INFO    | foodlens | epoch 6 | step 20/74 | loss 7.3129 | lr 2.799e-04 | 2.6s
+2026-11-17 16:12:21 | INFO    | foodlens | epoch 6 | step 40/74 | loss 6.1530 | lr 2.777e-04 | 4.2s
+2026-11-17 16:12:23 | INFO    | foodlens | epoch 6 | step 60/74 | loss 6.2035 | lr 2.753e-04 | 5.7s
+2026-11-17 16:12:26 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=6, step=518）
+2026-11-17 16:12:27 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/best.pt（epoch=6, step=518）
+2026-11-17 16:12:27 | INFO    | foodlens | epoch 6 完成 | train_loss 6.4970 | val {'num_samples': 414.0, 'threshold': 0.15, 'micro_f1': 0.2844, 'macro_f1': 0.1579}
+2026-11-17 16:12:30 | INFO    | foodlens | epoch 7 | step 20/74 | loss 7.1806 | lr 2.710e-04 | 2.6s
+2026-11-17 16:12:31 | INFO    | foodlens | epoch 7 | step 40/74 | loss 6.2315 | lr 2.683e-04 | 4.1s
+2026-11-17 16:12:33 | INFO    | foodlens | epoch 7 | step 60/74 | loss 7.6706 | lr 2.655e-04 | 5.5s
+2026-11-17 16:12:37 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=7, step=592）
+2026-11-17 16:12:37 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/best.pt（epoch=7, step=592）
+2026-11-17 16:12:37 | INFO    | foodlens | epoch 7 完成 | train_loss 6.1500 | val {'num_samples': 414.0, 'threshold': 0.15, 'micro_f1': 0.3, 'macro_f1': 0.1884}
+2026-11-17 16:12:40 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=8, step=600）
+2026-11-17 16:12:41 | INFO    | foodlens | epoch 8 | step 20/74 | loss 6.9889 | lr 2.605e-04 | 3.4s
+2026-11-17 16:12:42 | INFO    | foodlens | epoch 8 | step 40/74 | loss 4.8955 | lr 2.575e-04 | 5.0s
+2026-11-17 16:12:44 | INFO    | foodlens | epoch 8 | step 60/74 | loss 5.9712 | lr 2.543e-04 | 6.6s
+2026-11-17 16:12:48 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=8, step=666）
+2026-11-17 16:12:49 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/best.pt（epoch=8, step=666）
+2026-11-17 16:12:49 | INFO    | foodlens | epoch 8 完成 | train_loss 5.8820 | val {'num_samples': 414.0, 'threshold': 0.15, 'micro_f1': 0.3049, 'macro_f1': 0.2074}
+2026-11-17 16:12:51 | INFO    | foodlens | epoch 9 | step 20/74 | loss 4.7146 | lr 2.488e-04 | 2.6s
+2026-11-17 16:12:53 | INFO    | foodlens | epoch 9 | step 40/74 | loss 4.7813 | lr 2.454e-04 | 4.3s
+2026-11-17 16:12:55 | INFO    | foodlens | epoch 9 | step 60/74 | loss 5.7685 | lr 2.419e-04 | 5.9s
+2026-11-17 16:12:58 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=9, step=740）
+2026-11-17 16:12:59 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/best.pt（epoch=9, step=740）
+2026-11-17 16:12:59 | INFO    | foodlens | epoch 9 完成 | train_loss 5.5500 | val {'num_samples': 414.0, 'threshold': 0.2, 'micro_f1': 0.3201, 'macro_f1': 0.2099}
+2026-11-17 16:13:02 | INFO    | foodlens | epoch 10 | step 20/74 | loss 4.9297 | lr 2.358e-04 | 2.6s
+2026-11-17 16:13:03 | INFO    | foodlens | epoch 10 | step 40/74 | loss 5.0521 | lr 2.322e-04 | 4.1s
+2026-11-17 16:13:06 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=10, step=800）
+2026-11-17 16:13:06 | INFO    | foodlens | epoch 10 | step 60/74 | loss 4.9311 | lr 2.284e-04 | 6.5s
+2026-11-17 16:13:10 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=10, step=814）
+2026-11-17 16:13:10 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/best.pt（epoch=10, step=814）
+2026-11-17 16:13:10 | INFO    | foodlens | epoch 10 完成 | train_loss 5.3250 | val {'num_samples': 414.0, 'threshold': 0.2, 'micro_f1': 0.3256, 'macro_f1': 0.2183}
+2026-11-17 16:13:13 | INFO    | foodlens | epoch 11 | step 20/74 | loss 4.6031 | lr 2.219e-04 | 2.7s
+2026-11-17 16:13:15 | INFO    | foodlens | epoch 11 | step 40/74 | loss 4.6439 | lr 2.180e-04 | 4.4s
+2026-11-17 16:13:16 | INFO    | foodlens | epoch 11 | step 60/74 | loss 3.2153 | lr 2.140e-04 | 6.1s
+2026-11-17 16:13:20 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=11, step=888）
+2026-11-17 16:13:20 | INFO    | foodlens | epoch 11 完成 | train_loss 5.1035 | val {'num_samples': 414.0, 'threshold': 0.15, 'micro_f1': 0.3162, 'macro_f1': 0.2232}
+2026-11-17 16:13:23 | INFO    | foodlens | epoch 12 | step 20/74 | loss 5.8593 | lr 2.071e-04 | 2.5s
+2026-11-17 16:13:24 | INFO    | foodlens | epoch 12 | step 40/74 | loss 5.4498 | lr 2.029e-04 | 4.1s
+2026-11-17 16:13:26 | INFO    | foodlens | epoch 12 | step 60/74 | loss 5.1322 | lr 1.988e-04 | 5.6s
+2026-11-17 16:13:30 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=12, step=962）
+2026-11-17 16:13:30 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/best.pt（epoch=12, step=962）
+2026-11-17 16:13:30 | INFO    | foodlens | epoch 12 完成 | train_loss 4.8088 | val {'num_samples': 414.0, 'threshold': 0.3, 'micro_f1': 0.3416, 'macro_f1': 0.2148}
+2026-11-17 16:13:33 | INFO    | foodlens | epoch 13 | step 20/74 | loss 5.7341 | lr 1.916e-04 | 2.6s
+2026-11-17 16:13:35 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=13, step=1000）
+2026-11-17 16:13:36 | INFO    | foodlens | epoch 13 | step 40/74 | loss 4.6581 | lr 1.873e-04 | 5.1s
+2026-11-17 16:13:37 | INFO    | foodlens | epoch 13 | step 60/74 | loss 3.9667 | lr 1.830e-04 | 6.8s
+2026-11-17 16:13:41 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=13, step=1036）
+2026-11-17 16:13:41 | INFO    | foodlens | epoch 13 完成 | train_loss 4.6398 | val {'num_samples': 414.0, 'threshold': 0.25, 'micro_f1': 0.3375, 'macro_f1': 0.241}
+2026-11-17 16:13:44 | INFO    | foodlens | epoch 14 | step 20/74 | loss 3.8182 | lr 1.756e-04 | 2.7s
+2026-11-17 16:13:45 | INFO    | foodlens | epoch 14 | step 40/74 | loss 4.5352 | lr 1.712e-04 | 4.3s
+2026-11-17 16:13:47 | INFO    | foodlens | epoch 14 | step 60/74 | loss 3.6759 | lr 1.668e-04 | 6.0s
+2026-11-17 16:13:51 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=14, step=1110）
+2026-11-17 16:13:52 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/best.pt（epoch=14, step=1110）
+2026-11-17 16:13:52 | INFO    | foodlens | epoch 14 完成 | train_loss 4.3657 | val {'num_samples': 414.0, 'threshold': 0.2, 'micro_f1': 0.361, 'macro_f1': 0.2503}
+2026-11-17 16:13:54 | INFO    | foodlens | epoch 15 | step 20/74 | loss 4.4430 | lr 1.593e-04 | 2.6s
+2026-11-17 16:13:56 | INFO    | foodlens | epoch 15 | step 40/74 | loss 5.9616 | lr 1.549e-04 | 4.1s
+2026-11-17 16:13:57 | INFO    | foodlens | epoch 15 | step 60/74 | loss 3.3905 | lr 1.505e-04 | 5.8s
+2026-11-17 16:14:01 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=15, step=1184）
+2026-11-17 16:14:01 | INFO    | foodlens | epoch 15 完成 | train_loss 4.1213 | val {'num_samples': 414.0, 'threshold': 0.25, 'micro_f1': 0.3555, 'macro_f1': 0.2435}
+2026-11-17 16:14:04 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=16, step=1200）
+2026-11-17 16:14:05 | INFO    | foodlens | epoch 16 | step 20/74 | loss 3.0516 | lr 1.430e-04 | 3.4s
+2026-11-17 16:14:06 | INFO    | foodlens | epoch 16 | step 40/74 | loss 3.8757 | lr 1.386e-04 | 5.1s
+2026-11-17 16:14:08 | INFO    | foodlens | epoch 16 | step 60/74 | loss 3.9999 | lr 1.342e-04 | 6.8s
+2026-11-17 16:14:12 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=16, step=1258）
+2026-11-17 16:14:12 | INFO    | foodlens | epoch 16 完成 | train_loss 3.9404 | val {'num_samples': 414.0, 'threshold': 0.3, 'micro_f1': 0.3488, 'macro_f1': 0.2338}
+2026-11-17 16:14:15 | INFO    | foodlens | epoch 17 | step 20/74 | loss 3.1702 | lr 1.267e-04 | 2.6s
+2026-11-17 16:14:16 | INFO    | foodlens | epoch 17 | step 40/74 | loss 3.9924 | lr 1.224e-04 | 4.3s
+2026-11-17 16:14:18 | INFO    | foodlens | epoch 17 | step 60/74 | loss 3.6908 | lr 1.181e-04 | 6.0s
+2026-11-17 16:14:22 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=17, step=1332）
+2026-11-17 16:14:22 | INFO    | foodlens | epoch 17 完成 | train_loss 3.8034 | val {'num_samples': 414.0, 'threshold': 0.2, 'micro_f1': 0.3495, 'macro_f1': 0.251}
+2026-11-17 16:14:24 | INFO    | foodlens | epoch 18 | step 20/74 | loss 2.8617 | lr 1.108e-04 | 2.7s
+2026-11-17 16:14:26 | INFO    | foodlens | epoch 18 | step 40/74 | loss 3.1379 | lr 1.065e-04 | 4.4s
+2026-11-17 16:14:28 | INFO    | foodlens | epoch 18 | step 60/74 | loss 4.6741 | lr 1.023e-04 | 6.2s
+2026-11-17 16:14:29 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=18, step=1400）
+2026-11-17 16:14:33 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=18, step=1406）
+2026-11-17 16:14:33 | INFO    | foodlens | epoch 18 完成 | train_loss 3.5886 | val {'num_samples': 414.0, 'threshold': 0.2, 'micro_f1': 0.3585, 'macro_f1': 0.2405}
+2026-11-17 16:14:35 | INFO    | foodlens | epoch 19 | step 20/74 | loss 2.6930 | lr 9.531e-05 | 2.6s
+2026-11-17 16:14:37 | INFO    | foodlens | epoch 19 | step 40/74 | loss 4.2756 | lr 9.124e-05 | 4.2s
+2026-11-17 16:14:39 | INFO    | foodlens | epoch 19 | step 60/74 | loss 3.0251 | lr 8.722e-05 | 6.0s
+2026-11-17 16:14:43 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=19, step=1480）
+2026-11-17 16:14:43 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/best.pt（epoch=19, step=1480）
+2026-11-17 16:14:43 | INFO    | foodlens | epoch 19 完成 | train_loss 3.4375 | val {'num_samples': 414.0, 'threshold': 0.2, 'micro_f1': 0.3657, 'macro_f1': 0.2754}
+2026-11-17 16:14:46 | INFO    | foodlens | epoch 20 | step 20/74 | loss 2.8824 | lr 8.053e-05 | 2.6s
+2026-11-17 16:14:47 | INFO    | foodlens | epoch 20 | step 40/74 | loss 3.6224 | lr 7.668e-05 | 4.2s
+2026-11-17 16:14:49 | INFO    | foodlens | epoch 20 | step 60/74 | loss 2.8576 | lr 7.289e-05 | 5.9s
+2026-11-17 16:14:53 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=20, step=1554）
+2026-11-17 16:14:53 | INFO    | foodlens | epoch 20 完成 | train_loss 3.2994 | val {'num_samples': 414.0, 'threshold': 0.15, 'micro_f1': 0.3538, 'macro_f1': 0.2593}
+2026-11-17 16:14:56 | INFO    | foodlens | epoch 21 | step 20/74 | loss 3.2801 | lr 6.661e-05 | 2.6s
+2026-11-17 16:14:57 | INFO    | foodlens | epoch 21 | step 40/74 | loss 2.8250 | lr 6.302e-05 | 4.3s
+2026-11-17 16:14:58 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=21, step=1600）
+2026-11-17 16:15:00 | INFO    | foodlens | epoch 21 | step 60/74 | loss 3.9373 | lr 5.951e-05 | 6.6s
+2026-11-17 16:15:04 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=21, step=1628）
+2026-11-17 16:15:04 | INFO    | foodlens | epoch 21 完成 | train_loss 3.1420 | val {'num_samples': 414.0, 'threshold': 0.3, 'micro_f1': 0.3594, 'macro_f1': 0.2512}
+2026-11-17 16:15:06 | INFO    | foodlens | epoch 22 | step 20/74 | loss 2.6891 | lr 5.372e-05 | 2.7s
+2026-11-17 16:15:08 | INFO    | foodlens | epoch 22 | step 40/74 | loss 2.7681 | lr 5.044e-05 | 4.4s
+2026-11-17 16:15:10 | INFO    | foodlens | epoch 22 | step 60/74 | loss 2.8214 | lr 4.724e-05 | 6.2s
+2026-11-17 16:15:14 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=22, step=1702）
+2026-11-17 16:15:14 | INFO    | foodlens | epoch 22 完成 | train_loss 3.0432 | val {'num_samples': 414.0, 'threshold': 0.2, 'micro_f1': 0.3616, 'macro_f1': 0.2666}
+2026-11-17 16:15:17 | INFO    | foodlens | epoch 23 | step 20/74 | loss 2.4225 | lr 4.202e-05 | 2.7s
+2026-11-17 16:15:18 | INFO    | foodlens | epoch 23 | step 40/74 | loss 2.6694 | lr 3.908e-05 | 4.4s
+2026-11-17 16:15:20 | INFO    | foodlens | epoch 23 | step 60/74 | loss 2.5239 | lr 3.624e-05 | 6.0s
+2026-11-17 16:15:24 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=23, step=1776）
+2026-11-17 16:15:24 | INFO    | foodlens | epoch 23 完成 | train_loss 2.9305 | val {'num_samples': 414.0, 'threshold': 0.25, 'micro_f1': 0.3604, 'macro_f1': 0.2562}
+2026-11-17 16:15:27 | INFO    | foodlens | epoch 24 | step 20/74 | loss 2.6391 | lr 3.165e-05 | 3.1s
+2026-11-17 16:15:28 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=24, step=1800）
+2026-11-17 16:15:29 | INFO    | foodlens | epoch 24 | step 40/74 | loss 2.8073 | lr 2.909e-05 | 5.5s
+2026-11-17 16:15:31 | INFO    | foodlens | epoch 24 | step 60/74 | loss 2.7080 | lr 2.664e-05 | 7.0s
+2026-11-17 16:15:35 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=24, step=1850）
+2026-11-17 16:15:35 | INFO    | foodlens | epoch 24 完成 | train_loss 2.8416 | val {'num_samples': 414.0, 'threshold': 0.2, 'micro_f1': 0.357, 'macro_f1': 0.2606}
+2026-11-17 16:15:38 | INFO    | foodlens | epoch 25 | step 20/74 | loss 1.9719 | lr 2.273e-05 | 2.7s
+2026-11-17 16:15:39 | INFO    | foodlens | epoch 25 | step 40/74 | loss 2.4361 | lr 2.058e-05 | 4.3s
+2026-11-17 16:15:41 | INFO    | foodlens | epoch 25 | step 60/74 | loss 3.0759 | lr 1.855e-05 | 6.1s
+2026-11-17 16:15:45 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/nutrition/E8_A3_s42/last.pt（epoch=25, step=1924）
+2026-11-17 16:15:45 | INFO    | foodlens | epoch 25 完成 | train_loss 2.7569 | val {'num_samples': 414.0, 'threshold': 0.3, 'micro_f1': 0.3617, 'macro_f1': 0.2565}
+2026-11-17 16:15:45 | WARNING | foodlens | 连续 6 轮未改进（monitor=micro_f1），提前停止
+2026-11-17 16:15:45 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/train_nutrition/E8_A3_s42/train_summary.json
+2026-11-17 16:15:45 | INFO    | foodlens | 训练结束：best micro_f1 = 0.365726

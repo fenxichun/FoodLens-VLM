@@ -1,0 +1,363 @@
+...............F......F......F............................F........F..F. [ 81%]
+.F..........FFFF                                                         [100%]
+================================== FAILURES ===================================
+_______________________ test_dataset_regression_targets _______________________
+
+nutrition_records = [{'dish_id': 'full', 'image': 'train/full.png', 'metadata': {'visible_item_mass_coverage': 1.0}, 'schema_version': 'te...vere', 'image': 'train/severe.png', 'metadata': {'visible_item_mass_coverage': 0.2}, 'schema_version': 'test-v1', ...}]
+tmp_path = WindowsPath('C:/Users/12992/AppData/Local/Temp/pytest-of-12992/pytest-0/test_dataset_regression_target0')
+
+    def test_dataset_regression_targets(nutrition_records, tmp_path: Path) -> None:
+        dataset = Nutrition5kDataset(
+            records=nutrition_records,
+            image_root=tmp_path,
+            mapping=MAPPING,
+            fields=FIELDS,
+            transform=build_transforms({"image_size": 32}, train=False),
+            log_targets=(True, True, False, False, False),
+        )
+        sample = dataset[0]
+        assert sample["regression"].shape == (5,)
+>       assert sample["regression_mask"].tolist() == [1.0] * 5
+E       assert [0.0, 0.0, 0.0, 0.0, 0.0] == [1.0, 1.0, 1.0, 1.0, 1.0]
+E         
+E         At index 0 diff: 0.0 != 1.0
+E         Use -v to get more diff
+
+FoodLens\tests\test_dataset.py:146: AssertionError
+____________________ test_vocab_min_freq_maps_rare_to_unk _____________________
+
+    def test_vocab_min_freq_maps_rare_to_unk() -> None:
+        vocab = CaptionVocab.build(["common word", "common thing"], min_freq=2)
+        assert "common" in vocab
+        assert "word" not in vocab
+>       assert vocab.encode("common word")[1] == vocab.unk_index
+E       assert 4 == 3
+E        +  where 3 = <src.data.food500_dataset.CaptionVocab object at 0x000001CFF3060CD0>.unk_index
+
+FoodLens\tests\test_dataset.py:228: AssertionError
+___________________ test_parse_truncated_json_fails_cleanly ___________________
+
+    def test_parse_truncated_json_fails_cleanly() -> None:
+        text = '{"items": [{"name": "bacon", "weight_g": 25.0}], "total_weight_g":'
+        result = parse_model_output(text)
+>       assert result["parsed"] is None
+E       AssertionError: assert {'name': 'bacon', 'weight_g': 25.0} is None
+
+FoodLens\tests\test_json_generator.py:61: AssertionError
+________________________ test_frequencies_from_records ________________________
+
+    def test_frequencies_from_records() -> None:
+        mapping = LabelMapping.build(["bacon", "egg", "rice"])
+        records = [
+            {"target": {"items": [{"name": "Bacon"}, {"name": "egg"}]}},
+            {"target": {"items": [{"name": "bacon"}]}},
+        ]
+>       assert mapping.frequencies(records) == [2, 1, 0]
+
+FoodLens\tests\test_label_mapping.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = LabelMapping(num_classes=3)
+records = [{'target': {'items': [{'name': 'Bacon'}, {'name': 'egg'}]}}, {'target': {'items': [{'name': 'bacon'}]}}]
+items_path = 'target.items', name_key = 'name'
+
+    def frequencies(
+        self, records: Iterable[Mapping[str, Any]], items_path: str = "target.items", name_key: str = "name"
+    ) -> List[int]:
+        """缁熻姣忎釜绫诲埆鍦ㄨ褰曢泦鍚堜腑鐨勫嚭鐜版鏁帮紙鎸夌被鍒储寮曢『搴忥級銆?""
+>       from .config import get_by_path
+E       ModuleNotFoundError: No module named 'src.data.config'
+
+FoodLens\src\data\label_mapping.py:222: ModuleNotFoundError
+______________ test_vit_patch_encoder_separates_cls_and_patches _______________
+
+    def test_vit_patch_encoder_separates_cls_and_patches() -> None:
+        encoder = ViTPatchEncoder(pretrained=False)
+        encoder.eval()
+        with torch.no_grad():
+>           output = encoder(torch.randn(1, 3, 224, 224))
+
+FoodLens\tests\test_models.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\anaconda\envs\py_enviroment\lib\site-packages\torch\nn\modules\module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+D:\anaconda\envs\py_enviroment\lib\site-packages\torch\nn\modules\module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+FoodLens\models\caption\encoder.py:208: in forward
+    tokens = tokens + vit.pos_embedding
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = VisionTransformer(
+  (conv_proj): Conv2d(3, 768, kernel_size=(16, 16), stride=(16, 16))
+  (encoder): Encoder(
+    (dro...entwise_affine=True)
+  )
+  (heads): Sequential(
+    (head): Linear(in_features=768, out_features=1000, bias=True)
+  )
+)
+name = 'pos_embedding'
+
+    def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
+        if "_parameters" in self.__dict__:
+            _parameters = self.__dict__["_parameters"]
+            if name in _parameters:
+                return _parameters[name]
+        if "_buffers" in self.__dict__:
+            _buffers = self.__dict__["_buffers"]
+            if name in _buffers:
+                return _buffers[name]
+        if "_modules" in self.__dict__:
+            modules = self.__dict__["_modules"]
+            if name in modules:
+                return modules[name]
+>       raise AttributeError(
+            f"'{type(self).__name__}' object has no attribute '{name}'"
+        )
+E       AttributeError: 'VisionTransformer' object has no attribute 'pos_embedding'
+
+D:\anaconda\envs\py_enviroment\lib\site-packages\torch\nn\modules\module.py:1962: AttributeError
+________________________ test_attention_pooling_masked ________________________
+
+    def test_attention_pooling_masked() -> None:
+        pooling = AttentionPooling(32)
+        tokens = torch.randn(2, 10, 32)
+        mask = torch.ones(2, 10, dtype=torch.bool)
+        mask[0, 5:] = False
+        pooled, weights = pooling(tokens, mask=mask)
+        assert pooled.shape == (2, 32)
+>       assert weights[0, 5:].sum() == pytest.approx(0.0)
+
+FoodLens\tests\test_models.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\anaconda\envs\py_enviroment\lib\site-packages\_pytest\python_api.py:433: in __eq__
+    asarray = _as_numpy_array(actual)
+D:\anaconda\envs\py_enviroment\lib\site-packages\_pytest\python_api.py:808: in _as_numpy_array
+    return np.asarray(obj)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = tensor(0., grad_fn=<SumBackward0>), dtype = None
+
+    def __array__(self, dtype=None):
+        if has_torch_function_unary(self):
+            return handle_torch_function(Tensor.__array__, (self,), self, dtype=dtype)
+        if dtype is None:
+>           return self.numpy()
+E           RuntimeError: Can't call numpy() on Tensor that requires grad. Use tensor.detach().numpy() instead.
+
+D:\anaconda\envs\py_enviroment\lib\site-packages\torch\_tensor.py:1226: RuntimeError
+_______________ test_sinusoidal_encoding_shape_and_periodicity ________________
+
+    def test_sinusoidal_encoding_shape_and_periodicity() -> None:
+        encoding = sinusoidal_positional_encoding(16, 8)
+        assert encoding.shape == (1, 16, 8)
+>       assert torch.allclose(encoding[:, 0], torch.zeros(1, 8))
+E       assert False
+E        +  where False = <built-in method allclose of type object at 0x00007FF87E7FC860>(tensor([[0., 1., 0., 1., 0., 1., 0., 1.]]), tensor([[0., 0., 0., 0., 0., 0., 0., 0.]]))
+E        +    where <built-in method allclose of type object at 0x00007FF87E7FC860> = torch.allclose
+E        +    and   tensor([[0., 0., 0., 0., 0., 0., 0., 0.]]) = <built-in method zeros of type object at 0x00007FF87E7FC860>(1, 8)
+E        +      where <built-in method zeros of type object at 0x00007FF87E7FC860> = torch.zeros
+
+FoodLens\tests\test_models.py:122: AssertionError
+_____________________ test_assemble_json_is_schema_valid ______________________
+
+nutrition_model = CNNMultiTaskNutrition(
+  (backbone): ResNet101Backbone(
+    (encoder): ResNetGridEncoder(
+      (stem): Sequential(
+  ...one')
+      (3): Dropout(p=0.0, inplace=False)
+      (4): Linear(in_features=32, out_features=5, bias=True)
+    )
+  )
+)
+
+    def test_assemble_json_is_schema_valid(nutrition_model: CNNMultiTaskNutrition) -> None:
+        torch.manual_seed(1)
+        cls_logits = torch.tensor([5.0, -5.0, 5.0, -5.0, -5.0, -5.0, -5.0, -5.0])
+        weight_log = torch.full((8,), math.log1p(50.0))
+        nutrition_pred = torch.tensor([math.log1p(300.0), math.log1p(500.0), 20.0, 10.0, 40.0])
+>       result = nutrition_model.assemble_json(cls_logits, weight_log, nutrition_pred)
+
+FoodLens\tests\test_models.py:289: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+FoodLens\models\nutrition\cnn_multitask.py:167: in assemble_json
+    values = self.nutrition_head.to_original_space(nutrition_pred.detach().unsqueeze(0))[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = NutritionHead(
+  (mlp): Sequential(
+    (0): Linear(in_features=64, out_features=32, bias=True)
+    (1): LayerNorm((32...oximate='none')
+    (3): Dropout(p=0.0, inplace=False)
+    (4): Linear(in_features=32, out_features=5, bias=True)
+  )
+)
+predictions = tensor([[ 5.7071,  6.2166, 20.0000, 10.0000, 40.0000]])
+
+    def to_original_space(self, predictions: Tensor) -> Tensor:
+        """鎶?log 鐩戠潱鐨勯偅鍑犵淮杩樺師鍒板師绌洪棿锛堝叾浣欎繚鎸侊級銆?
+    
+        杩欐槸涓婃姤涓?JSON 鎷艰鐨勫敮涓€鍏ュ彛锛屼繚璇?璁粌绌洪棿"涓?鎶ュ憡绌洪棿"涓嶄細娣锋穯銆?
+        """
+        if predictions.dim() != 2 or predictions.size(-1) != self.num_outputs:
+            raise ValueError(
+                f"鏈熸湜 (B, {self.num_outputs}) 鐨勫紶閲忥紝鏀跺埌 {tuple(predictions.shape)}"
+            )
+        columns = []
+        for index in range(self.num_outputs):
+            column = predictions[:, index]
+            if self.log_targets[index]:
+                column = torch.expm1(column.clamp(max=9.0))
+            columns.append(column.unsqueeze(1))
+        restored = torch.cat(columns, dim=1)
+        # 涓?2.3.4 鐨勬暟鍊煎悎娉曞尯闂村榻愶細閲嶉噺 (0, 3200]锛岀儹閲?[0, 4200]锛岃惀鍏荤礌 >= 0
+        upper = torch.tensor([3200.0, 4200.0, 400.0, 400.0, 800.0], device=restored.device)
+>       return restored.clamp(min=0.0, max=upper)
+E       TypeError: clamp() received an invalid combination of arguments - got (min=float, max=Tensor, ), but expected one of:
+E        * (Tensor min = None, Tensor max = None)
+E             didn't match because some of the keywords were incorrect: min, max
+E        * (Number min = None, Number max = None)
+E             didn't match because some of the keywords were incorrect: min, max
+
+FoodLens\models\nutrition\nutrition_head.py:85: TypeError
+____________________ test_assemble_json_falls_back_to_top1 ____________________
+
+nutrition_model = CNNMultiTaskNutrition(
+  (backbone): ResNet101Backbone(
+    (encoder): ResNetGridEncoder(
+      (stem): Sequential(
+  ...one')
+      (3): Dropout(p=0.0, inplace=False)
+      (4): Linear(in_features=32, out_features=5, bias=True)
+    )
+  )
+)
+
+    def test_assemble_json_falls_back_to_top1(nutrition_model: CNNMultiTaskNutrition) -> None:
+        cls_logits = torch.full((8,), -10.0)
+        cls_logits[3] = 10.0
+        weight_log = torch.zeros(8)
+        nutrition_pred = torch.zeros(5)
+>       result = nutrition_model.assemble_json(cls_logits, weight_log, nutrition_pred, threshold=0.99)
+
+FoodLens\tests\test_models.py:308: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+FoodLens\models\nutrition\cnn_multitask.py:167: in assemble_json
+    values = self.nutrition_head.to_original_space(nutrition_pred.detach().unsqueeze(0))[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = NutritionHead(
+  (mlp): Sequential(
+    (0): Linear(in_features=64, out_features=32, bias=True)
+    (1): LayerNorm((32...oximate='none')
+    (3): Dropout(p=0.0, inplace=False)
+    (4): Linear(in_features=32, out_features=5, bias=True)
+  )
+)
+predictions = tensor([[0., 0., 0., 0., 0.]])
+
+    def to_original_space(self, predictions: Tensor) -> Tensor:
+        """鎶?log 鐩戠潱鐨勯偅鍑犵淮杩樺師鍒板師绌洪棿锛堝叾浣欎繚鎸侊級銆?
+    
+        杩欐槸涓婃姤涓?JSON 鎷艰鐨勫敮涓€鍏ュ彛锛屼繚璇?璁粌绌洪棿"涓?鎶ュ憡绌洪棿"涓嶄細娣锋穯銆?
+        """
+        if predictions.dim() != 2 or predictions.size(-1) != self.num_outputs:
+            raise ValueError(
+                f"鏈熸湜 (B, {self.num_outputs}) 鐨勫紶閲忥紝鏀跺埌 {tuple(predictions.shape)}"
+            )
+        columns = []
+        for index in range(self.num_outputs):
+            column = predictions[:, index]
+            if self.log_targets[index]:
+                column = torch.expm1(column.clamp(max=9.0))
+            columns.append(column.unsqueeze(1))
+        restored = torch.cat(columns, dim=1)
+        # 涓?2.3.4 鐨勬暟鍊煎悎娉曞尯闂村榻愶細閲嶉噺 (0, 3200]锛岀儹閲?[0, 4200]锛岃惀鍏荤礌 >= 0
+        upper = torch.tensor([3200.0, 4200.0, 400.0, 400.0, 800.0], device=restored.device)
+>       return restored.clamp(min=0.0, max=upper)
+E       TypeError: clamp() received an invalid combination of arguments - got (min=float, max=Tensor, ), but expected one of:
+E        * (Tensor min = None, Tensor max = None)
+E             didn't match because some of the keywords were incorrect: min, max
+E        * (Number min = None, Number max = None)
+E             didn't match because some of the keywords were incorrect: min, max
+
+FoodLens\models\nutrition\nutrition_head.py:85: TypeError
+______________________ test_weight_head_to_grams_clipped ______________________
+
+    def test_weight_head_to_grams_clipped() -> None:
+        log_weights = torch.tensor([[[0.0, 20.0]]]).squeeze(0)
+        grams = WeightHead.to_grams(log_weights)
+>       assert grams[0].item() == pytest.approx(0.0, abs=1e-6)
+E       RuntimeError: a Tensor with 2 elements cannot be converted to Scalar
+
+FoodLens\tests\test_models.py:316: RuntimeError
+_________________ test_nutrition_head_restores_original_space _________________
+
+    def test_nutrition_head_restores_original_space() -> None:
+        head = NutritionHead(in_dim=8, hidden_dim=8, log_targets=(True, True, False, False, False))
+        predictions = torch.zeros(1, 5)
+        predictions[0, 0] = math.log1p(250.0)
+        predictions[0, 1] = math.log1p(600.0)
+        predictions[0, 2] = 12.0
+>       restored = head.to_original_space(predictions)
+
+FoodLens\tests\test_models.py:326: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = NutritionHead(
+  (mlp): Sequential(
+    (0): Linear(in_features=8, out_features=8, bias=True)
+    (1): LayerNorm((8,),...roximate='none')
+    (3): Dropout(p=0.2, inplace=False)
+    (4): Linear(in_features=8, out_features=5, bias=True)
+  )
+)
+predictions = tensor([[ 5.5255,  6.3986, 12.0000,  0.0000,  0.0000]])
+
+    def to_original_space(self, predictions: Tensor) -> Tensor:
+        """鎶?log 鐩戠潱鐨勯偅鍑犵淮杩樺師鍒板師绌洪棿锛堝叾浣欎繚鎸侊級銆?
+    
+        杩欐槸涓婃姤涓?JSON 鎷艰鐨勫敮涓€鍏ュ彛锛屼繚璇?璁粌绌洪棿"涓?鎶ュ憡绌洪棿"涓嶄細娣锋穯銆?
+        """
+        if predictions.dim() != 2 or predictions.size(-1) != self.num_outputs:
+            raise ValueError(
+                f"鏈熸湜 (B, {self.num_outputs}) 鐨勫紶閲忥紝鏀跺埌 {tuple(predictions.shape)}"
+            )
+        columns = []
+        for index in range(self.num_outputs):
+            column = predictions[:, index]
+            if self.log_targets[index]:
+                column = torch.expm1(column.clamp(max=9.0))
+            columns.append(column.unsqueeze(1))
+        restored = torch.cat(columns, dim=1)
+        # 涓?2.3.4 鐨勬暟鍊煎悎娉曞尯闂村榻愶細閲嶉噺 (0, 3200]锛岀儹閲?[0, 4200]锛岃惀鍏荤礌 >= 0
+        upper = torch.tensor([3200.0, 4200.0, 400.0, 400.0, 800.0], device=restored.device)
+>       return restored.clamp(min=0.0, max=upper)
+E       TypeError: clamp() received an invalid combination of arguments - got (min=float, max=Tensor, ), but expected one of:
+E        * (Tensor min = None, Tensor max = None)
+E             didn't match because some of the keywords were incorrect: min, max
+E        * (Number min = None, Number max = None)
+E             didn't match because some of the keywords were incorrect: min, max
+
+FoodLens\models\nutrition\nutrition_head.py:85: TypeError
+============================== warnings summary ===============================
+FoodLens/tests/test_models.py::test_transformer_decoder_forward_and_2d_pos
+FoodLens/tests/test_models.py::test_transformer_beam_search_shape
+  D:\anaconda\envs\py_enviroment\lib\site-packages\torch\nn\functional.py:6041: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED FoodLens/tests/test_dataset.py::test_dataset_regression_targets - asse...
+FAILED FoodLens/tests/test_dataset.py::test_vocab_min_freq_maps_rare_to_unk
+FAILED FoodLens/tests/test_json_generator.py::test_parse_truncated_json_fails_cleanly
+FAILED FoodLens/tests/test_label_mapping.py::test_frequencies_from_records - ...
+FAILED FoodLens/tests/test_models.py::test_vit_patch_encoder_separates_cls_and_patches
+FAILED FoodLens/tests/test_models.py::test_attention_pooling_masked - Runtime...
+FAILED FoodLens/tests/test_models.py::test_sinusoidal_encoding_shape_and_periodicity
+FAILED FoodLens/tests/test_models.py::test_assemble_json_is_schema_valid - Ty...
+FAILED FoodLens/tests/test_models.py::test_assemble_json_falls_back_to_top1
+FAILED FoodLens/tests/test_models.py::test_weight_head_to_grams_clipped - Run...
+FAILED FoodLens/tests/test_models.py::test_nutrition_head_restores_original_space
+11 failed, 77 passed, 2 warnings in 15.00s

@@ -1,0 +1,14 @@
+HTTP/2 200 
+content-type: application/x-www-form-urlencoded; charset=utf-8
+content-length: 346328529
+server: AmazonS3
+date: Tue, 17 Nov 2026 02:48:31 GMT
+last-modified: Fri, 31 Dec 2021 01:29:39 GMT
+etag: "233099b5aa9235578ec89bff35eafd78-21"
+x-amz-version-id: 0kg4QWEErXdxc3XjRT0eJqHd3z9Dm7Xu
+accept-ranges: bytes
+x-cache: Miss from cloudfront
+via: 1.1 a689ec1e43398ecf589b0061c9b2d3e4.cloudfront.net (CloudFront)
+x-amz-cf-pop: LOS50-P3
+x-amz-cf-id: KEI5ZVpTdLrFmI0MAYd2uy1hnVbF84f8f4bAmh9bafgcq0LBmCpV_w==
+

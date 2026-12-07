@@ -1,0 +1,14 @@
+=== FINAL EVAL START 2026-11-17 14:50:18 ===
+--- 2026-11-17 14:50:18 val A (SPICE)
+    exit=0
+--- 2026-11-17 14:51:09 val B1 (SPICE)
+    exit=0
+--- 2026-11-17 14:52:05 val B2f (SPICE)
+    exit=0
+--- 2026-11-17 14:53:02 TEST A (SPICE, 只跑这一次)
+    exit=0
+--- 2026-11-17 14:56:13 TEST B1 (SPICE, 只跑这一次)
+    exit=0
+--- 2026-11-17 14:59:54 TEST B2f (SPICE, 只跑这一次)
+    exit=0
+=== FINAL EVAL DONE 2026-11-17 15:04:00 ===

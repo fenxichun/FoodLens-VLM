@@ -1,0 +1,19 @@
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\checkpoints\caption\.gitkeep 0
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\checkpoints\nutrition\.gitkeep 0
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\checkpoints\nutrition\cnn_multitask\config.yaml 2605
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\checkpoints\nutrition\cnn_multitask\history.json 13424
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\checkpoints\nutrition\cnn_multitask\last.pt 531829297
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\checkpoints\vlm\.gitkeep 0
+--- results ---
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\results\.gitkeep
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\results\env_report.json
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\results\data_audit\20261110_234717\audit_summary.json
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\results\data_audit\20261110_234717\audit_test.json
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\results\data_audit\20261110_234717\audit_test.md
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\results\data_audit\20261110_234717\audit_train.json
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\results\data_audit\20261110_234717\audit_train.md
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\results\data_audit\20261110_234717\audit_val.json
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\results\data_audit\20261110_234717\audit_val.md
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\results\data_audit\20261110_234717\class_scope.json
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\results\train_nutrition\smoke2\train_summary.json
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\FoodLens\results\train_nutrition\smoke3\train_summary.json

@@ -1,0 +1,70 @@
+# 结构 B2：ViT-B/16 patch token + Transformer 解码器（开题报告 5.4）
+#
+# E2 的对照臂：解码器的结构、层数、维度、超参与 B1 **完全一致**，
+# 唯一变量是编码器（49 个网格 token → 196 个 patch token）。
+#
+# 注意：49 与 196 的序列长度不同，无法做到严格单变量；E2 的结论应表述为
+# "在该配置下 ViT 相对 ResNet 网格的表现"，而不是因果结论（报告 5.11）。
+#
+# 分辨率继承 `data.image_size`（224 → 14×14 个 patch = 196 token）。
+
+_inherit_: ../data/food500.yaml
+
+model:
+  name: vit_transformer     # 决定加载哪个模型类
+  encoder:
+    name: vit_b16           # 会被 from_config 校验：B2 的编码器只能是 ViT-B/16
+    pretrained: true
+    freeze: false
+    weights_path: null
+  decoder:
+    type: transformer
+    d_model: 512
+    nhead: 8
+    num_layers: 4
+    dim_feedforward: 2048
+    dropout: 0.1
+    max_len: 64
+    # ViT 自带块位置嵌入，不重复添加二维位置嵌入
+    encoder_2d_pos: false
+  # 整图表示取 CLS（与 patch 分离使用，见报告 5.2.2）
+  global_pool: cls
+  vocab_size: null
+  pad_index: 0
+  start_index: 1
+  end_index: 2
+
+train:
+  epochs: 20
+  batch_size: 32
+  grad_accum: 1
+  num_workers: 0
+  precision: bf16
+  max_grad_norm: 1.0
+  log_every: 50
+  patience: 5
+  monitor: score            # score = SPICE 可用时取 SPICE，否则 CIDEr-D
+  mode: max
+  limit_train_batches: null
+
+optimizer:
+  name: adamw
+  lr: 0.0002                # ViT 微调学习率略低于 ResNet（初始建议值，待实测）
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+
+scheduler:
+  name: cosine
+  warmup_ratio: 0.05
+  min_lr_ratio: 0.01
+
+checkpoint:
+  dir: "${FOODLENS_CHECKPOINTS:-checkpoints}/caption/vit_transformer"
+  save_every_steps: 500
+  monitor: score
+  mode: max
+
+eval:
+  beam_size: 3
+  max_length: 30
+  min_length: 3

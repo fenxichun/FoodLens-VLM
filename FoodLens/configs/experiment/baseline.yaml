@@ -1,0 +1,58 @@
+# 基线实验清单（"必达"范围）
+#
+# 用途：把"哪条命令产出哪个数字"固定下来，避免结果表里出现来源不明的数值。
+# 每条 run 都可以用 `--set key=value` 手工覆盖；这里的 overrides 是**唯一**允许
+# 在命令行外改参数的地方，代码里不得再出现实验超参。
+#
+# 本清单不含任何已完成结果：metrics 字段是空的，跑完由脚本写入 results/。
+
+_inherit_: ../caption/resnet_gru.yaml
+
+experiment:
+  name: baseline
+  purpose: 必达范围的可复现基线（结构 A / B1 + 模型 I）
+  seed_policy:
+    main_experiments: 2      # E1/E2 与模型 I 主配置用 2 个种子，报均值与极差
+    ablations: 1             # 消融用 1 个固定种子
+
+runs:
+  - id: A_seed0
+    script: scripts/train_caption.py
+    config: configs/caption/resnet_gru.yaml
+    overrides: {seed: 0}
+  - id: A_seed1
+    script: scripts/train_caption.py
+    config: configs/caption/resnet_gru.yaml
+    overrides: {seed: 1}
+  - id: B1_seed0
+    script: scripts/train_caption.py
+    config: configs/caption/resnet_transformer.yaml
+    overrides: {seed: 0}
+  - id: B1_seed1
+    script: scripts/train_caption.py
+    config: configs/caption/resnet_transformer.yaml
+    overrides: {seed: 1}
+  - id: model1_seed0
+    script: scripts/train_nutrition.py
+    config: configs/nutrition/cnn_multitask.yaml
+    overrides: {seed: 0}
+  - id: model1_seed1
+    script: scripts/train_nutrition.py
+    config: configs/nutrition/cnn_multitask.yaml
+    overrides: {seed: 1}
+  - id: model2_lora_r16
+    script: scripts/train_qwen2vl.py
+    config: configs/vlm/qwen2vl_lora.yaml
+    overrides: {lora.rank: 16, lora.alpha: 32}
+
+# 目标值来自报告表 3-2，仅作文档记录，不代表已达成
+targets:
+  caption:
+    SPICE: "以 A 为基线，B1 相对提升 ≥3%"
+    CIDEr-D: "不低于 A 的 95%"
+  nutrition:
+    calories_mae: "<= 167.6 kcal（优于均值基线）"
+    total_weight_mae: "<= 120.7 g"
+    ingredient_micro_f1: ">= 0.40"
+    ingredient_macro_f1_109: ">= 0.25"
+    json_legal_rate: "1.00（构造保证）"

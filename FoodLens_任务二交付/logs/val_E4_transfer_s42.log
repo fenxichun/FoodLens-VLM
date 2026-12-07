@@ -1,0 +1,34 @@
+2026-11-17 16:28:16 | INFO    | foodlens | ======================================================================
+2026-11-17 16:28:16 | INFO    | foodlens | 启动任务: evaluate_nutrition | run=val_E4_transfer_s42
+2026-11-17 16:28:16 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/nutrition/cnn_multitask.yaml
+2026-11-17 16:28:16 | INFO    | foodlens | 命令行覆盖: {"train.num_workers": 6}
+2026-11-17 16:28:16 | INFO    | foodlens | run                : val_E4_transfer_s42
+2026-11-17 16:28:16 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/nutrition/cnn_multitask.yaml
+2026-11-17 16:28:16 | INFO    | foodlens | seed               : 42
+2026-11-17 16:28:16 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 16:28:16 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 16:28:16 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 16:28:16 | INFO    | foodlens | device             : cuda
+2026-11-17 16:28:16 | INFO    | foodlens | cuda_available     : True
+2026-11-17 16:28:16 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 16:28:16 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 16:28:16 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 16:28:16 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 16:28:16 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 16:28:16 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 16:28:16 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 16:28:16 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 16:28:16 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 16:28:16 | INFO    | foodlens | val 数据集: 414 条
+2026-11-17 16:28:17 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: /root/foodlens/FoodLens/checkpoints/nutrition/E4_transfer_s42/best.pt（epoch=14, step=1110, best=0.274486）
+2026-11-17 16:28:20 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_nutrition/val_E4_transfer_s42/val_metrics.json
+2026-11-17 16:28:20 | INFO    | foodlens | 阈值: 0.15（搜索）
+2026-11-17 16:28:20 | INFO    | foodlens | micro_f1           : 0.274486
+2026-11-17 16:28:20 | INFO    | foodlens | macro_f1           : 0.19563
+2026-11-17 16:28:20 | INFO    | foodlens | macro_scope        : main
+2026-11-17 16:28:20 | INFO    | foodlens | macro_num_classes  : 91
+2026-11-17 16:28:20 | INFO    | foodlens | total_weight_g         MAE(原空间) = 59.7656
+2026-11-17 16:28:20 | INFO    | foodlens | total_calories_kcal    MAE(原空间) = 95.0455
+2026-11-17 16:28:20 | INFO    | foodlens | protein_g              MAE(原空间) = 8.6047
+2026-11-17 16:28:20 | INFO    | foodlens | fat_g                  MAE(原空间) = 5.8513
+2026-11-17 16:28:20 | INFO    | foodlens | carbohydrate_g         MAE(原空间) = 7.3939

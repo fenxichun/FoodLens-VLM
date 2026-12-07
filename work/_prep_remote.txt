@@ -1,0 +1,52 @@
+--- prepare ---
+2026-11-17 10:03:04 | INFO    | foodlens.prepare_data | 任务类型: caption
+2026-11-17 10:03:04 | INFO    | foodlens.prepare_data | train: 18877 条记录
+2026-11-17 10:03:04 | INFO    | foodlens.prepare_data | val: 1000 条记录
+2026-11-17 10:03:04 | INFO    | foodlens.prepare_data | test: 4938 条记录
+2026-11-17 10:03:04 | INFO    | foodlens.data.food500 | 词表已保存: /root/foodlens/FoodLens/data/metadata/food500_vocab.json（3253 词）
+{
+  "splits": {
+    "train": 18877,
+    "val": 1000,
+    "test": 4938
+  },
+  "vocab_size": 3253,
+  "vocab_path": "/root/foodlens/FoodLens/data/metadata/food500_vocab.json"
+}
+
+--- envcheck ---
+==============================================================================
+FoodLens 环境自检
+==============================================================================
+[OK]   Python 版本                              3.10.12 (/usr/bin/python3)
+[OK]   yaml                                   5.4.1
+[OK]   numpy                                  2.2.6
+[OK]   torch                                  2.8.0+cu128
+[OK]   torchvision                            0.23.0+cu128
+[OK]   PIL                                    12.3.0
+[OK]   tqdm                                   4.70.1
+[WARN] transformers                           未安装（模型 II（Qwen2-VL）推理与训练）；按需安装
+[WARN] peft                                   未安装（LoRA 微调）；按需安装
+[WARN] accelerate                             未安装（大模型加载与 device_map）；按需安装
+[WARN] pytest                                 未安装（运行 tests/）；按需安装
+[WARN] pycocoevalcap                          未安装（官方 BLEU/CIDEr/SPICE 实现（本项目有纯 Python 版））；按需安装
+[OK]   计算设备                                   cuda (NVIDIA GeForce RTX 4090, 23.52 GB)
+[WARN] Java（SPICE 依赖）                         未找到 java；SPICE 不可用时按报告 5.12 用三项指标降级
+[OK]   config configs/caption/resnet_gru.yaml 11 个顶层键
+[OK]   config configs/caption/resnet_transformer.yaml 11 个顶层键
+[OK]   config configs/caption/vit_transformer.yaml 11 个顶层键
+[OK]   config configs/data/food500.yaml       6 个顶层键
+[OK]   config configs/data/nutrition5k.yaml   5 个顶层键
+[OK]   config configs/experiment/ablation.yaml 7 个顶层键
+[OK]   config configs/experiment/baseline.yaml 14 个顶层键
+[OK]   config configs/nutrition/cnn_multitask.yaml 12 个顶层键
+[OK]   config configs/vlm/qwen2vl_lora.yaml   14 个顶层键
+[OK]   config configs/vlm/qwen2vl_lora_4060.yaml 14 个顶层键
+[WARN] 标注目录                                   不存在: /root/foodlens/annotations/annotations；先按 docs/data_pending_questions.md 准备数据
+[WARN] 图像根目录                                  不存在: /root/foodlens/images；先按 docs/data_pending_questions.md 准备数据
+[OK]   可写 logs/                               /root/foodlens/FoodLens/logs
+[OK]   可写 results/                            /root/foodlens/FoodLens/results
+[OK]   可写 checkpoints/                        /root/foodlens/FoodLens/checkpoints
+------------------------------------------------------------------------------
+OK 21 | WARN 8 | FAIL 0
+报告已写入: /root/foodlens/FoodLens/results/env_report.json

@@ -1,0 +1,46 @@
+{
+  "base": "http://123.57.42.89/Dataset_ict/ISIA_Food500_Dir/",
+  "parts": {
+    "ISIA_Food500.z01": {
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    "ISIA_Food500.z02": {
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    "ISIA_Food500.z03": {
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    "ISIA_Food500.z04": {
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    "ISIA_Food500.z05": {
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    "ISIA_Food500.z06": {
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    "ISIA_Food500.z07": {
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    "ISIA_Food500.z08": {
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    "ISIA_Food500.z09": {
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    "ISIA_Food500.z10": {
+      "error": "<HTTPError 404: 'Not Found'>"
+    },
+    "metadata_ISIAFood_500.zip": {
+      "error": "<HTTPError 404: 'Not Found'>"
+    }
+  },
+  "dir_listing": {
+    "status": 200,
+    "bytes": 541,
+    "has_z01": false,
+    "head": "<html>\r\n<head><title>Index of /Dataset_ict/ISIA_Food500_Dir/</title></head>\r\n<body>\r\n<h1>Index of /Dataset_ict/ISIA_Food500_Dir/</h1><hr><pre><a href=\"../\">../</a>\r\n<a href=\"dataset/\">dataset/</a>                                           10-Oct-2024 16:59                   -\r\n<a href=\"code.zip\">code.zip</a>                                           31-Aug-2020 17:06               12496\r\n<a href=\""
+  },
+  "total_bytes": 0,
+  "total_GB": 0.0
+}

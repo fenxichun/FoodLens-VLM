@@ -1,0 +1,10 @@
+== adapter 大小
+71M	/root/pack_t2b_v2/adapters/E6_qlora_s42
+71M	/root/pack_t2b_v2/adapters/E6_r16_s42
+141M	/root/pack_t2b_v2/adapters/E6_r32_s42
+== 覆盖 /mnt/foodlens/modelII（含修复后的 QLoRA adapter）
+fx              5.0G  3.0G  2.0G  60% /mnt
+== 回传包 v2
+-rw-r--r-- 1 root root 261M Nov 17 22:57 /root/task2_modelII_deliver_v2.tgz
+5df87bf7f8261cb770a3d6cc3fb1c434  /root/task2_modelII_deliver_v2.tgz
+== PACK DONE 2026-11-17 22:57:33

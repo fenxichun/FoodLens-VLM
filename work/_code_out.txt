@@ -1,0 +1,13 @@
+rc=0
+README.md
+configs
+conftest.py
+data
+docs
+models
+requirements.txt
+scripts
+src
+tests
+2.3M	FoodLens
+

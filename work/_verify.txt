@@ -1,0 +1,152 @@
+[compileall] all_ok=True
+
+[import] 41 modules, failed=0
+
+[config] OK  configs\caption\resnet_gru.yaml  keys=11
+[config] OK  configs\caption\resnet_transformer.yaml  keys=11
+[config] OK  configs\caption\vit_transformer.yaml  keys=11
+[config] OK  configs\data\food500.yaml  keys=6
+[config] OK  configs\data\nutrition5k.yaml  keys=5
+[config] OK  configs\experiment\ablation.yaml  keys=7
+[config] OK  configs\experiment\baseline.yaml  keys=14
+[config] OK  configs\nutrition\cnn_multitask.yaml  keys=12
+[config] OK  configs\vlm\qwen2vl_lora.yaml  keys=14
+
+[tree]
+FoodLens/
+├── checkpoints/
+│   ├── caption/
+│   │   └── .gitkeep
+│   ├── nutrition/
+│   │   └── .gitkeep
+│   └── vlm/
+│       └── .gitkeep
+├── configs/
+│   ├── caption/
+│   │   ├── resnet_gru.yaml
+│   │   ├── resnet_transformer.yaml
+│   │   └── vit_transformer.yaml
+│   ├── data/
+│   │   ├── food500.yaml
+│   │   └── nutrition5k.yaml
+│   ├── experiment/
+│   │   ├── ablation.yaml
+│   │   └── baseline.yaml
+│   ├── nutrition/
+│   │   └── cnn_multitask.yaml
+│   └── vlm/
+│       └── qwen2vl_lora.yaml
+├── data/
+│   ├── metadata/
+│   │   ├── .gitkeep
+│   │   ├── class_frequencies.json
+│   │   ├── class_scope.json
+│   │   ├── label_map.json
+│   │   └── split_stats.json
+│   ├── processed/
+│   │   ├── food500/
+│   │   │   └── .gitkeep
+│   │   └── nutrition5k/
+│   │       ├── .gitkeep
+│   │       ├── test.jsonl
+│   │       ├── train.jsonl
+│   │       └── val.jsonl
+│   └── raw/
+│       ├── food500/
+│       │   └── .gitkeep
+│       └── nutrition5k/
+│           └── .gitkeep
+├── docs/
+│   ├── .gitkeep
+│   ├── data_pending_questions.md
+│   └── design_notes.md
+├── logs/
+│   └── .gitkeep
+├── models/
+│   ├── caption/
+│   │   ├── __init__.py
+│   │   ├── attention.py
+│   │   ├── encoder.py
+│   │   ├── gru_decoder.py
+│   │   ├── resnet_gru.py
+│   │   ├── resnet_transformer.py
+│   │   ├── transformer_decoder.py
+│   │   └── vit_transformer.py
+│   ├── nutrition/
+│   │   ├── __init__.py
+│   │   ├── backbone.py
+│   │   ├── cnn_multitask.py
+│   │   ├── ingredient_head.py
+│   │   ├── nutrition_head.py
+│   │   └── weight_head.py
+│   ├── vlm/
+│   │   ├── __init__.py
+│   │   ├── json_generator.py
+│   │   ├── lora_trainer.py
+│   │   └── qwen_loader.py
+│   └── __init__.py
+├── results/
+│   ├── data_audit/
+│   │   └── 20261110_234717/
+│   │       ├── audit_summary.json
+│   │       ├── audit_test.json
+│   │       ├── audit_test.md
+│   │       ├── audit_train.json
+│   │       ├── audit_train.md
+│   │       ├── audit_val.json
+│   │       ├── audit_val.md
+│   │       └── class_scope.json
+│   ├── .gitkeep
+│   └── env_report.json
+├── scripts/
+│   ├── audit_data.py
+│   ├── check_environment.py
+│   ├── evaluate_caption.py
+│   ├── evaluate_nutrition.py
+│   ├── evaluate_qwen2vl.py
+│   ├── predict.py
+│   ├── prepare_data.py
+│   ├── train_caption.py
+│   ├── train_nutrition.py
+│   └── train_qwen2vl.py
+├── src/
+│   ├── data/
+│   │   ├── __init__.py
+│   │   ├── data_audit.py
+│   │   ├── food500_dataset.py
+│   │   ├── label_mapping.py
+│   │   ├── nutrition5k_dataset.py
+│   │   └── transforms.py
+│   ├── evaluation/
+│   │   ├── __init__.py
+│   │   ├── caption_metrics.py
+│   │   ├── classification_metrics.py
+│   │   ├── json_metrics.py
+│   │   ├── pipelines.py
+│   │   └── regression_metrics.py
+│   ├── training/
+│   │   ├── __init__.py
+│   │   ├── checkpoint.py
+│   │   ├── losses.py
+│   │   ├── optimizer.py
+│   │   └── trainer.py
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   ├── cli.py
+│   │   ├── config.py
+│   │   ├── device.py
+│   │   ├── logger.py
+│   │   └── seed.py
+│   └── __init__.py
+├── tests/
+│   ├── __init__.py
+│   ├── test_config.py
+│   ├── test_dataset.py
+│   ├── test_json_generator.py
+│   ├── test_label_mapping.py
+│   └── test_models.py
+├── .env.example
+├── .gitignore
+├── conftest.py
+├── README.md
+└── requirements.txt

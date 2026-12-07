@@ -1,0 +1,47 @@
+2026-11-17 21:58:11 | INFO    | foodlens | ======================================================================
+2026-11-17 21:58:11 | INFO    | foodlens | 启动任务: evaluate_qwen2vl | run=eval_E6_qlora_fixed
+2026-11-17 21:58:11 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/vlm/qwen2vl_lora.yaml
+2026-11-17 21:58:11 | INFO    | foodlens | run                : eval_E6_qlora_fixed
+2026-11-17 21:58:11 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/vlm/qwen2vl_lora.yaml
+2026-11-17 21:58:11 | INFO    | foodlens | seed               : 42
+2026-11-17 21:58:11 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 21:58:11 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 21:58:11 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 21:58:11 | INFO    | foodlens | device             : cuda
+2026-11-17 21:58:11 | INFO    | foodlens | cuda_available     : True
+2026-11-17 21:58:11 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 21:58:11 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 21:58:11 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 21:58:11 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 21:58:11 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 21:58:11 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 21:58:11 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 21:58:11 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 21:58:11 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 21:58:13 | INFO    | foodlens.models.vlm.loader | processor 已加载: /root/.cache/huggingface/Qwen2-VL-2B-Instruct（max_pixels=200704）
+`Qwen2VLRotaryEmbedding` can now be fully parameterized by passing the model config through the `config` argument. All other arguments will be removed in v4.46
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.36s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.40it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.23it/s]
+2026-11-17 21:58:17 | INFO    | foodlens.models.vlm.loader | 已执行 prepare_model_for_kbit_training（LayerNorm 上转 fp32 + 冻结非 LoRA 参数）
+2026-11-17 21:58:17 | INFO    | foodlens.models.vlm.loader | 模型已加载: /root/.cache/huggingface/Qwen2-VL-2B-Instruct（dtype=bf16, 4bit=True, grad_ckpt=False）
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.01` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.001` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `1` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+2026-11-17 22:02:38 | INFO    | foodlens | 已生成 50/506
+2026-11-17 22:07:01 | INFO    | foodlens | 已生成 100/506
+2026-11-17 22:11:28 | INFO    | foodlens | 已生成 150/506
+2026-11-17 22:16:57 | INFO    | foodlens | 已生成 200/506
+2026-11-17 22:22:02 | INFO    | foodlens | 已生成 250/506
+2026-11-17 22:27:04 | INFO    | foodlens | 已生成 300/506
+2026-11-17 22:32:29 | INFO    | foodlens | 已生成 350/506
+2026-11-17 22:37:29 | INFO    | foodlens | 已生成 400/506
+2026-11-17 22:42:45 | INFO    | foodlens | 已生成 450/506
+2026-11-17 22:48:06 | INFO    | foodlens | 已生成 500/506
+2026-11-17 22:48:49 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_qwen2vl/eval_E6_qlora_fixed/test_metrics.json
+2026-11-17 22:48:49 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_qwen2vl/eval_E6_qlora_fixed/test_diagnostics.json
+2026-11-17 22:48:49 | INFO    | foodlens | 解析成功率 1.000 | JSON 合法率 1.000 | 幻觉率 0.000
+2026-11-17 22:48:49 | INFO    | foodlens | micro-F1 0.090275 | macro-F1 0.010956
+lens | 解析成功率 1.000 | JSON 合法率 1.000 | 幻觉率 0.000
+2026-11-17 22:48:49 | INFO    | foodlens | micro-F1 0.090275 | macro-F1 0.010956

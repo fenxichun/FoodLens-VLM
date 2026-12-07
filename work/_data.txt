@@ -1,0 +1,10 @@
+lines 2338
+top keys ['schema_version', 'dish_id', 'image', 'split', 'target', 'target_text', 'metadata']
+schema_version 'nutrition5k-student-v1'
+dish_id 'dish_1559149615'
+image 'images/train/dish_1559149615.png'
+split 'train'
+target dict ['items', 'total_weight_g', 'total_calories_kcal', 'protein_g', 'fat_g', 'carbohydrate_g']
+target_text '{"items":[{"name":"bacon","weight_g":23.0}],"total_weight_g":23.0,"total_calories_kcal":124.4,"protein_g":8.5,"fat_g":9
+metadata dict ['mass_warning', 'visibility_source', 'visible_item_mass_coverage']
+raw first 600: {"schema_version":"nutrition5k-student-v1","dish_id":"dish_1559149615","image":"images/train/dish_1559149615.png","split":"train","target":{"items":[{"name":"bacon","weight_g":23.0}],"total_weight_g":23.0,"total_calories_kcal":124.4,"protein_g":8.5,"fat_g":9.7,"carbohydrate_g":0.3},"target_text":"{\"items\":[{\"name\":\"bacon\",\"weight_g\":23.0}],\"total_weight_g\":23.0,\"total_calories_kcal\":124.4,\"protein_g\":8.5,\"fat_g\":9.7,\"carbohydrate_g\":0.3}","metadata":{"mass_warning":false,"visibility_source":"derived_taxonomy_v1","visible_item_mass_coverage":1.0}}

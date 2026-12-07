@@ -1,0 +1,74 @@
+{
+  "images": {
+    "MB": 1245.7,
+    "files": 3258
+  },
+  "annotations": {
+    "MB": 2.5,
+    "files": 3
+  },
+  "FoodLens": {
+    "MB": 2.7,
+    "files": 355
+  },
+  "homework": {
+    "MB": 1806.9,
+    "files": 659
+  },
+  "image_caption_代码": {
+    "MB": 0.2,
+    "files": 1
+  },
+  "work": {
+    "MB": 0.1,
+    "files": 58
+  },
+  "FoodLens_has_git": true,
+  "FoodLens/data": {
+    "MB": 1.44,
+    "files": 12
+  },
+  "FoodLens/configs": {
+    "MB": 0.02,
+    "files": 9
+  },
+  "FoodLens/scripts": {
+    "MB": 0.12,
+    "files": 20
+  },
+  "FoodLens/tests": {
+    "MB": 0.1,
+    "files": 14
+  },
+  "FoodLens/models": {
+    "MB": 0.19,
+    "files": 38
+  },
+  "FoodLens/src": {
+    "MB": 0.37,
+    "files": 48
+  },
+  "FoodLens/checkpoints": {
+    "MB": 0.0,
+    "files": 3
+  },
+  "FoodLens/results": {
+    "MB": 0.03,
+    "files": 10
+  },
+  "FoodLens/logs": {
+    "MB": 0.0,
+    "files": 1
+  },
+  "images/images": {
+    "MB": 1245.7,
+    "files": 3258
+  },
+  "top_files": [
+    "image_caption_paddlepaddle代码.txt",
+    "图像描述生成2026.pdf",
+    "开题报告_FoodLens_v4.md",
+    "开题报告_FoodLens_v4.pdf",
+    "要求说明2026.pdf"
+  ]
+}

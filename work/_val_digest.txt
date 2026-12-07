@@ -1,0 +1,15 @@
+M1_A1_s42              tau=0.20 micro=0.2815 m109=0.2038 m118=0.1855 | wMAE=65.0(base 119.9) calMAE=92.7 | cov F1: {'f': 0.472, 'i': 0.353, 'p': 0.224, 's': 0.296} | cov MAE_w: {'full': 55, 'inco': 48, 'part': 70, 'seve': 180}
+M1_A1_s2026            tau=0.20 micro=0.2878 m109=0.1995 m118=0.1840 | wMAE=71.1(base 119.9) calMAE=96.5 | cov F1: {'f': 0.451, 'i': 0.31, 'p': 0.244, 's': 0.277} | cov MAE_w: {'full': 52, 'inco': 55, 'part': 83, 'seve': 154}
+E8_A0_s42              tau=0.15 micro=0.2880 m109=0.1958 m118=0.1782 | wMAE=69.4(base 119.9) calMAE=90.2 | cov F1: {'f': 0.435, 'i': 0.321, 'p': 0.25, 's': 0.271} | cov MAE_w: {'full': 52, 'inco': 42, 'part': 83, 'seve': 137}
+E8_A2_s42              tau=0.80 micro=0.1836 m109=0.0875 m118=0.0797 | wMAE=93.3(base 119.9) calMAE=107.4 | cov F1: {'f': 0.013, 'i': 0.214, 'p': 0.19, 's': 0.0} | cov MAE_w: {'full': 92, 'inco': 76, 'part': 94, 'seve': 186}
+E8_A3_s42              tau=0.20 micro=0.3657 m109=0.2754 m118=0.2506 | wMAE=63.9(base 119.9) calMAE=94.9 | cov F1: {'f': 0.586, 'i': 0.348, 'p': 0.321, 's': 0.348} | cov MAE_w: {'full': 48, 'inco': 49, 'part': 74, 'seve': 140}
+E7_cov_weighted_s42    tau=0.20 micro=0.2840 m109=0.1758 m118=0.1629 | wMAE=66.9(base 119.9) calMAE=98.3 | cov F1: {'f': 0.433, 'i': 0.325, 'p': 0.243, 's': 0.318} | cov MAE_w: {'full': 50, 'inco': 53, 'part': 77, 'seve': 150}
+E4_transfer_s42        tau=0.15 micro=0.2745 m109=0.1956 m118=0.1860 | wMAE=59.8(base 119.9) calMAE=95.0 | cov F1: {'f': 0.408, 'i': 0.282, 'p': 0.244, 's': 0.235} | cov MAE_w: {'full': 43, 'inco': 51, 'part': 67, 'seve': 183}
+
+M1_A1_s42              epochs=29 best_micro=0.2815@ep23 params=None
+M1_A1_s2026            epochs=30 best_micro=0.2878@ep26 params=None
+E8_A0_s42              epochs=30 best_micro=0.2880@ep28 params=None
+E8_A2_s42              epochs=11 best_micro=0.1836@ep5 params=None
+E8_A3_s42              epochs=26 best_micro=0.3657@ep20 params=None
+E7_cov_weighted_s42    epochs=30 best_micro=0.2840@ep27 params=None
+E4_transfer_s42        epochs=21 best_micro=0.2745@ep15 params=None

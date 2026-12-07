@@ -1,0 +1,20 @@
+{
+  "BLEU-1": 0.396507,
+  "BLEU-2": 0.139995,
+  "BLEU-3": 0.098341,
+  "BLEU-4": 0.114396,
+  "bleu_brevity_penalty": 0.762071,
+  "ROUGE-L": 0.289765,
+  "CIDEr-D": 0.690712,
+  "SPICE": 0.152912,
+  "num_samples": 4938,
+  "num_references": 1.0,
+  "avg_prediction_length": 14.576,
+  "score": 0.152912,
+  "score_name": "SPICE",
+  "split": "test",
+  "checkpoint": "/root/foodlens/FoodLens/checkpoints/caption/resnet_gru/best.pt",
+  "beam_size": 3,
+  "max_length": 30,
+  "model": "resnet_gru"
+}

@@ -1,0 +1,9 @@
+pytest MISSING
+yaml 6.0.2
+PIL 11.1.0
+torchvision 0.23.0+cu126
+numpy 1.26.4
+transformers 4.39.3
+peft MISSING
+tqdm 4.67.1
+scipy 1.13.1

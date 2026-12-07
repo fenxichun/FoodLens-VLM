@@ -1,0 +1,213 @@
+2026-11-17 18:35:04 | INFO    | foodlens | ======================================================================
+2026-11-17 18:35:04 | INFO    | foodlens | 启动任务: train_qwen2vl | run=E6_qlora_s42
+2026-11-17 18:35:04 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/vlm/qwen2vl_lora.yaml
+2026-11-17 18:35:04 | INFO    | foodlens | 命令行覆盖: {"train.batch_size": 4, "train.grad_accum": 4, "model.load_in_4bit": true, "checkpoint.dir": "checkpoints/vlm/E6_qlora_s42"}
+2026-11-17 18:35:04 | INFO    | foodlens | run                : E6_qlora_s42
+2026-11-17 18:35:04 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/vlm/qwen2vl_lora.yaml
+2026-11-17 18:35:04 | INFO    | foodlens | seed               : 42
+2026-11-17 18:35:04 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 18:35:04 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 18:35:04 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 18:35:04 | INFO    | foodlens | device             : cuda
+2026-11-17 18:35:04 | INFO    | foodlens | cuda_available     : True
+2026-11-17 18:35:04 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 18:35:04 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 18:35:04 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 18:35:04 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 18:35:04 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 18:35:04 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 18:35:04 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 18:35:04 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 18:35:04 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 18:35:06 | INFO    | foodlens.models.vlm.loader | processor 已加载: /root/.cache/huggingface/Qwen2-VL-2B-Instruct（max_pixels=200704）
+`Qwen2VLRotaryEmbedding` can now be fully parameterized by passing the model config through the `config` argument. All other arguments will be removed in v4.46
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.36s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.39it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.22it/s]
+2026-11-17 18:35:10 | INFO    | foodlens.models.vlm.loader | 模型已加载: /root/.cache/huggingface/Qwen2-VL-2B-Instruct（dtype=bf16, 4bit=True, grad_ckpt=True）
+2026-11-17 18:35:10 | INFO    | foodlens.models.vlm.loader | 视觉塔已冻结（391 个参数张量）
+trainable params: 18,464,768 || all params: 2,227,450,368 || trainable%: 0.8290
+2026-11-17 18:35:10 | INFO    | foodlens.models.vlm.loader | LoRA 已挂载: r=16, alpha=32, 可训练占比 1.4882%
+2026-11-17 18:35:10 | INFO    | foodlens | 模型结构: {'class': 'PeftModelForCausalLM', 'num_hidden_layers': 28, 'hidden_size': 1536, 'num_attention_heads': 12, 'num_key_value_heads': 2, 'vocab_size': 151936, 'max_position_embeddings': 32768}
+2026-11-17 18:35:10 | INFO    | foodlens | 可训练参数: {'total': 1240740352, 'trainable': 18464768, 'trainable_ratio': 0.01488206}
+2026-11-17 18:35:10 | INFO    | foodlens | 训练样本: 2338
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`...
+2026-11-17 18:35:19 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 10 | loss 6.5426 | peak 6.51 GB | 9.4s
+2026-11-17 18:35:28 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 20 | loss 4.5988 | peak 6.51 GB | 17.7s
+2026-11-17 18:35:36 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 30 | loss 4.1048 | peak 6.51 GB | 25.9s
+2026-11-17 18:35:44 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 40 | loss 0.8675 | peak 6.51 GB | 34.2s
+2026-11-17 18:35:52 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 50 | loss 2.8197 | peak 6.51 GB | 42.4s
+2026-11-17 18:36:01 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 60 | loss 1.7259 | peak 6.66 GB | 50.7s
+2026-11-17 18:36:09 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 70 | loss 0.8115 | peak 6.66 GB | 58.9s
+2026-11-17 18:36:17 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 80 | loss 1.1134 | peak 6.66 GB | 67.1s
+2026-11-17 18:36:25 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 90 | loss 0.7339 | peak 6.66 GB | 75.4s
+2026-11-17 18:36:34 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 100 | loss 0.6024 | peak 6.66 GB | 83.6s
+2026-11-17 18:36:42 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 110 | loss 0.4859 | peak 6.66 GB | 91.8s
+2026-11-17 18:36:50 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 120 | loss 0.4517 | peak 6.66 GB | 100.1s
+2026-11-17 18:36:58 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 130 | loss 3.1713 | peak 6.66 GB | 108.4s
+2026-11-17 18:37:07 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 140 | loss 0.4659 | peak 6.66 GB | 116.6s
+2026-11-17 18:37:15 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 150 | loss 0.5845 | peak 6.66 GB | 124.9s
+2026-11-17 18:37:23 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 160 | loss 0.5951 | peak 6.66 GB | 133.2s
+2026-11-17 18:37:31 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 170 | loss 0.9536 | peak 6.66 GB | 141.4s
+2026-11-17 18:37:40 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 180 | loss 0.8004 | peak 6.66 GB | 149.7s
+2026-11-17 18:37:48 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 190 | loss 0.4175 | peak 6.66 GB | 157.9s
+2026-11-17 18:37:56 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 200 | loss 0.8929 | peak 6.66 GB | 166.2s
+2026-11-17 18:38:05 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 210 | loss 0.5813 | peak 6.66 GB | 174.7s
+2026-11-17 18:38:16 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 220 | loss 1.1371 | peak 6.66 GB | 185.6s
+2026-11-17 18:38:27 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 230 | loss 1.0991 | peak 6.66 GB | 196.5s
+2026-11-17 18:38:37 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 240 | loss 0.4923 | peak 6.66 GB | 207.4s
+2026-11-17 18:38:48 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 250 | loss 0.6202 | peak 6.66 GB | 218.3s
+2026-11-17 18:38:59 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 260 | loss 1.0146 | peak 6.66 GB | 229.3s
+2026-11-17 18:39:10 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 270 | loss 2.2783 | peak 6.66 GB | 240.4s
+2026-11-17 18:39:22 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 280 | loss 1.3330 | peak 6.66 GB | 251.5s
+2026-11-17 18:39:33 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 290 | loss 0.6360 | peak 6.66 GB | 262.5s
+2026-11-17 18:39:44 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 300 | loss 0.8884 | peak 6.66 GB | 273.5s
+2026-11-17 18:39:54 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 310 | loss 0.4208 | peak 6.66 GB | 284.4s
+2026-11-17 18:40:06 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 320 | loss 1.1805 | peak 6.66 GB | 295.5s
+2026-11-17 18:40:17 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 330 | loss 0.6762 | peak 6.89 GB | 306.8s
+2026-11-17 18:40:28 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 340 | loss 1.3435 | peak 6.89 GB | 317.8s
+2026-11-17 18:40:39 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 350 | loss 0.6363 | peak 6.89 GB | 328.8s
+2026-11-17 18:40:50 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 360 | loss 0.7749 | peak 6.89 GB | 340.0s
+2026-11-17 18:41:01 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 370 | loss 1.1193 | peak 6.89 GB | 351.1s
+2026-11-17 18:41:12 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 380 | loss 1.5118 | peak 6.89 GB | 362.1s
+2026-11-17 18:41:23 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 390 | loss 1.1127 | peak 6.89 GB | 373.3s
+2026-11-17 18:41:34 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 400 | loss 0.3552 | peak 6.89 GB | 384.2s
+2026-11-17 18:41:45 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 410 | loss 0.8886 | peak 6.89 GB | 395.1s
+2026-11-17 18:41:56 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 420 | loss 0.8749 | peak 6.89 GB | 406.1s
+2026-11-17 18:42:07 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 430 | loss 0.9284 | peak 6.89 GB | 417.2s
+2026-11-17 18:42:18 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 440 | loss 0.4207 | peak 6.89 GB | 428.0s
+2026-11-17 18:42:29 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 450 | loss 2.2806 | peak 6.89 GB | 439.0s
+2026-11-17 18:42:40 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 460 | loss 1.8868 | peak 6.89 GB | 450.3s
+2026-11-17 18:42:51 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 470 | loss 0.5808 | peak 6.89 GB | 461.4s
+2026-11-17 18:43:02 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 480 | loss 1.5415 | peak 6.89 GB | 472.4s
+2026-11-17 18:43:13 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 490 | loss 0.9271 | peak 6.89 GB | 483.3s
+2026-11-17 18:43:24 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 500 | loss 0.8484 | peak 6.89 GB | 494.3s
+2026-11-17 18:43:35 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 510 | loss 0.9632 | peak 6.89 GB | 505.2s
+2026-11-17 18:43:46 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 520 | loss 0.8016 | peak 6.89 GB | 516.3s
+2026-11-17 18:43:57 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 530 | loss 0.7675 | peak 6.89 GB | 527.4s
+2026-11-17 18:44:09 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 540 | loss 1.3372 | peak 6.89 GB | 538.5s
+2026-11-17 18:44:20 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 550 | loss 1.3036 | peak 6.89 GB | 549.6s
+2026-11-17 18:44:31 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 560 | loss 0.3787 | peak 6.89 GB | 560.5s
+2026-11-17 18:44:41 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 570 | loss 0.3958 | peak 6.89 GB | 571.4s
+2026-11-17 18:44:52 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 | step 580 | loss 0.6497 | peak 6.89 GB | 582.2s
+2026-11-17 18:44:57 | INFO    | foodlens.models.vlm.lora_trainer | epoch 0 完成 | loss 1.3651
+2026-11-17 18:44:58 | INFO    | foodlens | LoRA adapter 已保存: /root/foodlens/FoodLens/checkpoints/vlm/E6_qlora_s42/adapter_epoch0（loss=1.3651）
+2026-11-17 18:45:09 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 10 | loss 1.9046 | peak 6.89 GB | 11.4s
+2026-11-17 18:45:21 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 20 | loss 1.8102 | peak 6.89 GB | 22.6s
+2026-11-17 18:45:32 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 30 | loss 1.6083 | peak 6.89 GB | 33.5s
+2026-11-17 18:45:43 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 40 | loss 1.0975 | peak 6.89 GB | 44.7s
+2026-11-17 18:45:54 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 50 | loss 0.3963 | peak 6.89 GB | 55.6s
+2026-11-17 18:46:05 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 60 | loss 0.8910 | peak 6.89 GB | 66.5s
+2026-11-17 18:46:16 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 70 | loss 1.4953 | peak 6.89 GB | 77.5s
+2026-11-17 18:46:26 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 80 | loss 0.3714 | peak 6.89 GB | 88.4s
+2026-11-17 18:46:37 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 90 | loss 1.7393 | peak 6.89 GB | 99.5s
+2026-11-17 18:46:49 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 100 | loss 1.9878 | peak 6.89 GB | 110.6s
+2026-11-17 18:47:00 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 110 | loss 1.0665 | peak 6.89 GB | 121.7s
+2026-11-17 18:47:11 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 120 | loss 0.5303 | peak 6.89 GB | 132.7s
+2026-11-17 18:47:22 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 130 | loss 0.8904 | peak 6.89 GB | 143.8s
+2026-11-17 18:47:33 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 140 | loss 0.9932 | peak 6.89 GB | 154.9s
+2026-11-17 18:47:44 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 150 | loss 0.3983 | peak 6.89 GB | 165.8s
+2026-11-17 18:47:55 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 160 | loss 0.5486 | peak 6.89 GB | 177.0s
+2026-11-17 18:48:06 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 170 | loss 0.6138 | peak 6.89 GB | 187.9s
+2026-11-17 18:48:17 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 180 | loss 2.8560 | peak 6.89 GB | 199.1s
+2026-11-17 18:48:28 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 190 | loss 0.3972 | peak 6.89 GB | 210.2s
+2026-11-17 18:48:39 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 200 | loss 0.8626 | peak 6.89 GB | 221.1s
+2026-11-17 18:48:50 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 210 | loss 0.5761 | peak 6.89 GB | 232.2s
+2026-11-17 18:49:01 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 220 | loss 0.8180 | peak 6.89 GB | 243.3s
+2026-11-17 18:49:12 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 230 | loss 0.8379 | peak 6.89 GB | 254.1s
+2026-11-17 18:49:23 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 240 | loss 2.4771 | peak 6.89 GB | 265.1s
+2026-11-17 18:49:34 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 250 | loss 0.4188 | peak 6.89 GB | 276.0s
+2026-11-17 18:49:45 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 260 | loss 0.4545 | peak 6.89 GB | 287.2s
+2026-11-17 18:49:56 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 270 | loss 1.9516 | peak 6.89 GB | 298.3s
+2026-11-17 18:50:07 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 280 | loss 0.8530 | peak 6.89 GB | 309.3s
+2026-11-17 18:50:18 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 290 | loss 0.8581 | peak 6.89 GB | 320.3s
+2026-11-17 18:50:29 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 300 | loss 1.2019 | peak 6.89 GB | 331.2s
+2026-11-17 18:50:40 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 310 | loss 0.6781 | peak 6.89 GB | 342.1s
+2026-11-17 18:50:51 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 320 | loss 1.4655 | peak 6.89 GB | 353.0s
+2026-11-17 18:51:02 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 330 | loss 0.7621 | peak 6.89 GB | 364.1s
+2026-11-17 18:51:13 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 340 | loss 0.9342 | peak 6.89 GB | 375.0s
+2026-11-17 18:51:24 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 350 | loss 0.8473 | peak 6.89 GB | 386.1s
+2026-11-17 18:51:35 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 360 | loss 1.0340 | peak 6.89 GB | 397.0s
+2026-11-17 18:51:46 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 370 | loss 0.5182 | peak 6.89 GB | 407.9s
+2026-11-17 18:51:57 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 380 | loss 1.3658 | peak 6.89 GB | 419.0s
+2026-11-17 18:52:08 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 390 | loss 1.5334 | peak 6.89 GB | 429.9s
+2026-11-17 18:52:19 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 400 | loss 1.2256 | peak 6.89 GB | 440.9s
+2026-11-17 18:52:30 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 410 | loss 2.9332 | peak 6.89 GB | 451.9s
+2026-11-17 18:52:41 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 420 | loss 0.9683 | peak 6.89 GB | 462.9s
+2026-11-17 18:52:52 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 430 | loss 1.5994 | peak 6.89 GB | 474.0s
+2026-11-17 18:53:03 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 440 | loss 1.0095 | peak 6.89 GB | 484.9s
+2026-11-17 18:53:14 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 450 | loss 1.4396 | peak 6.89 GB | 495.8s
+2026-11-17 18:53:25 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 460 | loss 2.9390 | peak 6.89 GB | 506.8s
+2026-11-17 18:53:36 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 470 | loss 0.7978 | peak 6.89 GB | 517.9s
+2026-11-17 18:53:47 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 480 | loss 0.4746 | peak 6.89 GB | 528.8s
+2026-11-17 18:53:58 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 490 | loss 0.9089 | peak 6.89 GB | 539.7s
+2026-11-17 18:54:09 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 500 | loss 2.8315 | peak 6.89 GB | 550.5s
+2026-11-17 18:54:20 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 510 | loss 1.2565 | peak 6.89 GB | 561.6s
+2026-11-17 18:54:30 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 520 | loss 0.8255 | peak 6.89 GB | 572.4s
+2026-11-17 18:54:41 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 530 | loss 2.2411 | peak 6.89 GB | 583.4s
+2026-11-17 18:54:52 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 540 | loss 0.8596 | peak 6.89 GB | 594.4s
+2026-11-17 18:55:04 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 550 | loss 0.7861 | peak 6.89 GB | 605.6s
+2026-11-17 18:55:15 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 560 | loss 0.4175 | peak 6.89 GB | 616.6s
+2026-11-17 18:55:25 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 570 | loss 1.0257 | peak 6.89 GB | 627.4s
+2026-11-17 18:55:37 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 | step 580 | loss 1.0848 | peak 6.89 GB | 638.5s
+2026-11-17 18:55:41 | INFO    | foodlens.models.vlm.lora_trainer | epoch 1 完成 | loss 1.1199
+2026-11-17 18:55:42 | INFO    | foodlens | LoRA adapter 已保存: /root/foodlens/FoodLens/checkpoints/vlm/E6_qlora_s42/adapter_epoch1（loss=1.1199）
+2026-11-17 18:55:54 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 10 | loss 0.9249 | peak 6.89 GB | 11.4s
+2026-11-17 18:56:05 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 20 | loss 0.7691 | peak 6.89 GB | 22.6s
+2026-11-17 18:56:16 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 30 | loss 0.9540 | peak 6.89 GB | 33.5s
+2026-11-17 18:56:27 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 40 | loss 1.0059 | peak 6.89 GB | 44.4s
+2026-11-17 18:56:38 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 50 | loss 1.0199 | peak 6.89 GB | 55.3s
+2026-11-17 18:56:48 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 60 | loss 0.3434 | peak 6.89 GB | 66.1s
+2026-11-17 18:57:00 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 70 | loss 0.8238 | peak 6.89 GB | 77.3s
+2026-11-17 18:57:10 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 80 | loss 0.3517 | peak 6.89 GB | 88.0s
+2026-11-17 18:57:21 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 90 | loss 0.9804 | peak 6.89 GB | 99.0s
+2026-11-17 18:57:32 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 100 | loss 0.7691 | peak 6.89 GB | 109.9s
+2026-11-17 18:57:43 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 110 | loss 0.2973 | peak 6.89 GB | 120.9s
+2026-11-17 18:57:54 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 120 | loss 2.7037 | peak 6.89 GB | 132.1s
+2026-11-17 18:58:05 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 130 | loss 0.2702 | peak 6.89 GB | 143.1s
+2026-11-17 18:58:16 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 140 | loss 0.8615 | peak 6.89 GB | 154.0s
+2026-11-17 18:58:27 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 150 | loss 0.9820 | peak 6.89 GB | 165.0s
+2026-11-17 18:58:38 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 160 | loss 0.9805 | peak 6.89 GB | 176.1s
+2026-11-17 18:58:49 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 170 | loss 1.6486 | peak 6.89 GB | 187.0s
+2026-11-17 18:59:00 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 180 | loss 1.1016 | peak 6.89 GB | 198.0s
+2026-11-17 18:59:11 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 190 | loss 1.2599 | peak 6.89 GB | 209.1s
+2026-11-17 18:59:22 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 200 | loss 2.0249 | peak 6.89 GB | 220.0s
+2026-11-17 18:59:33 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 210 | loss 1.0269 | peak 6.89 GB | 231.0s
+2026-11-17 18:59:44 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 220 | loss 0.4192 | peak 6.89 GB | 242.0s
+2026-11-17 18:59:56 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 230 | loss 0.8322 | peak 6.89 GB | 253.2s
+2026-11-17 19:00:07 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 240 | loss 1.8742 | peak 6.89 GB | 264.2s
+2026-11-17 19:00:17 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 250 | loss 1.6385 | peak 6.89 GB | 275.0s
+2026-11-17 19:00:28 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 260 | loss 0.9212 | peak 6.89 GB | 285.8s
+2026-11-17 19:00:39 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 270 | loss 0.4391 | peak 6.89 GB | 296.5s
+2026-11-17 19:00:50 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 280 | loss 1.3905 | peak 6.89 GB | 307.5s
+2026-11-17 19:01:01 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 290 | loss 0.4780 | peak 6.89 GB | 318.4s
+2026-11-17 19:01:12 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 300 | loss 2.0668 | peak 6.89 GB | 329.4s
+2026-11-17 19:01:23 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 310 | loss 0.4739 | peak 6.89 GB | 340.4s
+2026-11-17 19:01:34 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 320 | loss 0.8896 | peak 6.89 GB | 351.4s
+2026-11-17 19:01:45 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 330 | loss 0.8210 | peak 6.89 GB | 362.4s
+2026-11-17 19:01:56 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 340 | loss 0.3356 | peak 6.89 GB | 373.4s
+2026-11-17 19:02:07 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 350 | loss 0.6211 | peak 6.89 GB | 384.2s
+2026-11-17 19:02:18 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 360 | loss 0.5762 | peak 6.89 GB | 395.2s
+2026-11-17 19:02:28 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 370 | loss 0.8330 | peak 6.89 GB | 406.2s
+2026-11-17 19:02:40 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 380 | loss 1.5847 | peak 6.89 GB | 417.3s
+2026-11-17 19:02:51 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 390 | loss 0.6932 | peak 6.89 GB | 428.3s
+2026-11-17 19:03:02 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 400 | loss 1.2682 | peak 6.89 GB | 439.4s
+2026-11-17 19:03:13 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 410 | loss 0.8983 | peak 6.89 GB | 450.5s
+2026-11-17 19:03:24 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 420 | loss 0.7591 | peak 6.89 GB | 461.4s
+2026-11-17 19:03:35 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 430 | loss 0.8506 | peak 6.89 GB | 472.4s
+2026-11-17 19:03:46 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 440 | loss 0.3695 | peak 6.89 GB | 483.5s
+2026-11-17 19:03:57 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 450 | loss 1.1806 | peak 6.89 GB | 494.5s
+2026-11-17 19:04:08 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 460 | loss 1.6095 | peak 6.89 GB | 505.5s
+2026-11-17 19:04:19 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 470 | loss 1.7416 | peak 6.89 GB | 516.4s
+2026-11-17 19:04:30 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 480 | loss 1.2495 | peak 6.89 GB | 527.2s
+2026-11-17 19:04:41 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 490 | loss 0.8939 | peak 6.89 GB | 538.2s
+2026-11-17 19:04:51 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 500 | loss 1.0649 | peak 6.89 GB | 549.1s
+2026-11-17 19:05:03 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 510 | loss 0.9233 | peak 6.89 GB | 560.2s
+2026-11-17 19:05:14 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 520 | loss 1.8907 | peak 6.89 GB | 571.3s
+2026-11-17 19:05:25 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 530 | loss 0.4934 | peak 6.89 GB | 582.3s
+2026-11-17 19:05:36 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 540 | loss 0.4062 | peak 6.89 GB | 593.2s
+2026-11-17 19:05:47 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 550 | loss 0.4305 | peak 6.89 GB | 604.2s
+2026-11-17 19:05:58 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 560 | loss 1.2917 | peak 6.89 GB | 615.3s
+2026-11-17 19:06:08 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 570 | loss 1.8045 | peak 6.89 GB | 626.2s
+2026-11-17 19:06:19 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 | step 580 | loss 0.7758 | peak 6.89 GB | 637.1s
+2026-11-17 19:06:24 | INFO    | foodlens.models.vlm.lora_trainer | epoch 2 完成 | loss 1.0646
+2026-11-17 19:06:25 | INFO    | foodlens | LoRA adapter 已保存: /root/foodlens/FoodLens/checkpoints/vlm/E6_qlora_s42/adapter_epoch2（loss=1.0646）
+2026-11-17 19:06:25 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/train_qwen2vl/E6_qlora_s42/train_summary.json

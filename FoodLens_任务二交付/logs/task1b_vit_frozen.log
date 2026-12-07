@@ -1,0 +1,322 @@
+2026-11-17 12:53:07 | INFO    | foodlens | ======================================================================
+2026-11-17 12:53:07 | INFO    | foodlens | 启动任务: train_caption | run=E2b_vit_frozen_s42
+2026-11-17 12:53:07 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/caption/vit_transformer.yaml
+2026-11-17 12:53:07 | INFO    | foodlens | 命令行覆盖: {"train.num_workers": 8, "model.encoder.freeze": true, "optimizer.lr": 0.0003, "checkpoint.dir": "checkpoints/caption/vit_frozen"}
+2026-11-17 12:53:07 | INFO    | foodlens | run                : E2b_vit_frozen_s42
+2026-11-17 12:53:07 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/caption/vit_transformer.yaml
+2026-11-17 12:53:07 | INFO    | foodlens | seed               : 42
+2026-11-17 12:53:07 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 12:53:07 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 12:53:07 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 12:53:07 | INFO    | foodlens | device             : cuda
+2026-11-17 12:53:07 | INFO    | foodlens | cuda_available     : True
+2026-11-17 12:53:07 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 12:53:07 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 12:53:07 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 12:53:07 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 12:53:07 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 12:53:07 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 12:53:07 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 12:53:07 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 12:53:07 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 12:53:07 | INFO    | foodlens | 词表大小: 3253（pad=0, start=1, end=2）
+2026-11-17 12:53:07 | INFO    | foodlens | train 数据集: 18877 条
+2026-11-17 12:53:07 | INFO    | foodlens | val 数据集: 1000 条
+2026-11-17 12:53:09 | INFO    | foodlens | 模型: vit_transformer | 参数 {'total': 105445096, 'trainable': 18877440, 'trainable_ratio': 0.179026}
+2026-11-17 12:53:14 | INFO    | foodlens | epoch 0 | step 50/590 | loss 7.0331 | lr 2.593e-05 | 5.6s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 12:53:19 | INFO    | foodlens | epoch 0 | step 100/590 | loss 5.7426 | lr 5.136e-05 | 10.6s
+2026-11-17 12:53:23 | INFO    | foodlens | epoch 0 | step 150/590 | loss 5.2222 | lr 7.678e-05 | 14.6s
+2026-11-17 12:53:28 | INFO    | foodlens | epoch 0 | step 200/590 | loss 4.5576 | lr 1.022e-04 | 19.2s
+2026-11-17 12:53:32 | INFO    | foodlens | epoch 0 | step 250/590 | loss 4.3636 | lr 1.276e-04 | 23.7s
+2026-11-17 12:53:36 | INFO    | foodlens | epoch 0 | step 300/590 | loss 4.3242 | lr 1.531e-04 | 27.8s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 12:53:41 | INFO    | foodlens | epoch 0 | step 350/590 | loss 4.1847 | lr 1.785e-04 | 32.3s
+2026-11-17 12:53:46 | INFO    | foodlens | epoch 0 | step 400/590 | loss 4.1055 | lr 2.039e-04 | 37.1s
+2026-11-17 12:53:49 | INFO    | foodlens | epoch 0 | step 450/590 | loss 3.8558 | lr 2.293e-04 | 40.8s
+2026-11-17 12:53:54 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=0, step=500）
+2026-11-17 12:53:54 | INFO    | foodlens | epoch 0 | step 500/590 | loss 3.9405 | lr 2.547e-04 | 45.5s
+2026-11-17 12:53:58 | INFO    | foodlens | epoch 0 | step 550/590 | loss 4.0418 | lr 2.802e-04 | 49.1s
+2026-11-17 12:54:12 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=0, step=590）
+2026-11-17 12:54:13 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=0, step=590）
+2026-11-17 12:54:13 | INFO    | foodlens | epoch 0 完成 | train_loss 4.9193 | val {'BLEU-1': 0.3357, 'BLEU-2': 0.1079, 'BLEU-3': 0.0879, 'BLEU-4': 0.0915, 'bleu_brevity_penalty': 0.6999, 'ROUGE-L': 0.2377, 'CIDEr-D': 0.2568, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 14.019, 'score': 0.2568}
+2026-11-17 12:54:18 | INFO    | foodlens | epoch 1 | step 50/590 | loss 3.5049 | lr 3.000e-04 | 5.2s
+2026-11-17 12:54:22 | INFO    | foodlens | epoch 1 | step 100/590 | loss 3.5865 | lr 2.999e-04 | 9.5s
+2026-11-17 12:54:27 | INFO    | foodlens | epoch 1 | step 150/590 | loss 3.2142 | lr 2.999e-04 | 14.2s
+2026-11-17 12:54:30 | INFO    | foodlens | epoch 1 | step 200/590 | loss 3.4672 | lr 2.998e-04 | 17.4s
+2026-11-17 12:54:34 | INFO    | foodlens | epoch 1 | step 250/590 | loss 3.2591 | lr 2.996e-04 | 20.9s
+2026-11-17 12:54:38 | INFO    | foodlens | epoch 1 | step 300/590 | loss 3.2782 | lr 2.995e-04 | 25.2s
+2026-11-17 12:54:42 | INFO    | foodlens | epoch 1 | step 350/590 | loss 3.2761 | lr 2.993e-04 | 29.5s
+2026-11-17 12:54:46 | INFO    | foodlens | epoch 1 | step 400/590 | loss 3.0758 | lr 2.991e-04 | 33.1s
+2026-11-17 12:54:48 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=1, step=1000）
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 12:54:51 | INFO    | foodlens | epoch 1 | step 450/590 | loss 3.1893 | lr 2.988e-04 | 37.7s
+2026-11-17 12:54:55 | INFO    | foodlens | epoch 1 | step 500/590 | loss 3.2529 | lr 2.985e-04 | 42.4s
+2026-11-17 12:54:59 | INFO    | foodlens | epoch 1 | step 550/590 | loss 3.1466 | lr 2.982e-04 | 45.9s
+2026-11-17 12:55:12 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=1, step=1180）
+2026-11-17 12:55:13 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=1, step=1180）
+2026-11-17 12:55:13 | INFO    | foodlens | epoch 1 完成 | train_loss 3.3493 | val {'BLEU-1': 0.3792, 'BLEU-2': 0.1251, 'BLEU-3': 0.0934, 'BLEU-4': 0.1009, 'bleu_brevity_penalty': 0.7078, 'ROUGE-L': 0.2664, 'CIDEr-D': 0.4384, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 14.136, 'score': 0.4384}
+2026-11-17 12:55:19 | INFO    | foodlens | epoch 2 | step 50/590 | loss 2.9260 | lr 2.976e-04 | 5.7s
+2026-11-17 12:55:23 | INFO    | foodlens | epoch 2 | step 100/590 | loss 2.8367 | lr 2.972e-04 | 9.5s
+2026-11-17 12:55:26 | INFO    | foodlens | epoch 2 | step 150/590 | loss 3.0357 | lr 2.968e-04 | 13.3s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 12:55:30 | INFO    | foodlens | epoch 2 | step 200/590 | loss 2.9979 | lr 2.964e-04 | 16.9s
+2026-11-17 12:55:34 | INFO    | foodlens | epoch 2 | step 250/590 | loss 2.7483 | lr 2.959e-04 | 21.0s
+2026-11-17 12:55:38 | INFO    | foodlens | epoch 2 | step 300/590 | loss 2.8267 | lr 2.954e-04 | 24.7s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 12:55:40 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=2, step=1500）
+2026-11-17 12:55:42 | INFO    | foodlens | epoch 2 | step 350/590 | loss 2.8703 | lr 2.949e-04 | 29.2s
+2026-11-17 12:55:46 | INFO    | foodlens | epoch 2 | step 400/590 | loss 2.7391 | lr 2.943e-04 | 33.3s
+2026-11-17 12:55:50 | INFO    | foodlens | epoch 2 | step 450/590 | loss 2.8059 | lr 2.937e-04 | 37.1s
+2026-11-17 12:55:54 | INFO    | foodlens | epoch 2 | step 500/590 | loss 2.8338 | lr 2.931e-04 | 40.8s
+2026-11-17 12:55:59 | INFO    | foodlens | epoch 2 | step 550/590 | loss 2.8874 | lr 2.925e-04 | 45.7s
+2026-11-17 12:56:13 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=2, step=1770）
+2026-11-17 12:56:14 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=2, step=1770）
+2026-11-17 12:56:14 | INFO    | foodlens | epoch 2 完成 | train_loss 2.9238 | val {'BLEU-1': 0.3891, 'BLEU-2': 0.1256, 'BLEU-3': 0.0943, 'BLEU-4': 0.1026, 'bleu_brevity_penalty': 0.7135, 'ROUGE-L': 0.2746, 'CIDEr-D': 0.5672, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 14.221, 'score': 0.5672}
+2026-11-17 12:56:19 | INFO    | foodlens | epoch 3 | step 50/590 | loss 2.5343 | lr 2.913e-04 | 5.4s
+2026-11-17 12:56:24 | INFO    | foodlens | epoch 3 | step 100/590 | loss 2.7871 | lr 2.905e-04 | 10.2s
+2026-11-17 12:56:28 | INFO    | foodlens | epoch 3 | step 150/590 | loss 2.5839 | lr 2.898e-04 | 14.4s
+2026-11-17 12:56:33 | INFO    | foodlens | epoch 3 | step 200/590 | loss 2.7193 | lr 2.890e-04 | 19.3s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 12:56:36 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=3, step=2000）
+2026-11-17 12:56:37 | INFO    | foodlens | epoch 3 | step 250/590 | loss 2.5377 | lr 2.882e-04 | 23.2s
+2026-11-17 12:56:41 | INFO    | foodlens | epoch 3 | step 300/590 | loss 2.6826 | lr 2.874e-04 | 27.3s
+2026-11-17 12:56:45 | INFO    | foodlens | epoch 3 | step 350/590 | loss 2.7950 | lr 2.866e-04 | 31.4s
+2026-11-17 12:56:49 | INFO    | foodlens | epoch 3 | step 400/590 | loss 2.5828 | lr 2.857e-04 | 35.3s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 12:56:53 | INFO    | foodlens | epoch 3 | step 450/590 | loss 2.7004 | lr 2.848e-04 | 39.1s
+2026-11-17 12:56:57 | INFO    | foodlens | epoch 3 | step 500/590 | loss 2.7190 | lr 2.838e-04 | 43.3s
+2026-11-17 12:57:01 | INFO    | foodlens | epoch 3 | step 550/590 | loss 2.4597 | lr 2.829e-04 | 47.3s
+2026-11-17 12:57:14 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=3, step=2360）
+2026-11-17 12:57:15 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=3, step=2360）
+2026-11-17 12:57:15 | INFO    | foodlens | epoch 3 完成 | train_loss 2.6604 | val {'BLEU-1': 0.4226, 'BLEU-2': 0.1474, 'BLEU-3': 0.1078, 'BLEU-4': 0.1051, 'bleu_brevity_penalty': 0.6454, 'ROUGE-L': 0.2856, 'CIDEr-D': 0.6591, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 13.229, 'score': 0.6591}
+2026-11-17 12:57:21 | INFO    | foodlens | epoch 4 | step 50/590 | loss 2.5086 | lr 2.811e-04 | 5.6s
+2026-11-17 12:57:25 | INFO    | foodlens | epoch 4 | step 100/590 | loss 2.5675 | lr 2.801e-04 | 9.5s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 12:57:29 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=4, step=2500）
+2026-11-17 12:57:29 | INFO    | foodlens | epoch 4 | step 150/590 | loss 2.4266 | lr 2.790e-04 | 14.3s
+2026-11-17 12:57:34 | INFO    | foodlens | epoch 4 | step 200/590 | loss 2.4412 | lr 2.779e-04 | 18.4s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 12:57:38 | INFO    | foodlens | epoch 4 | step 250/590 | loss 2.4364 | lr 2.768e-04 | 22.5s
+2026-11-17 12:57:42 | INFO    | foodlens | epoch 4 | step 300/590 | loss 2.4935 | lr 2.757e-04 | 26.7s
+2026-11-17 12:57:45 | INFO    | foodlens | epoch 4 | step 350/590 | loss 2.3718 | lr 2.746e-04 | 30.3s
+2026-11-17 12:57:50 | INFO    | foodlens | epoch 4 | step 400/590 | loss 2.4896 | lr 2.734e-04 | 34.6s
+2026-11-17 12:57:54 | INFO    | foodlens | epoch 4 | step 450/590 | loss 2.6438 | lr 2.722e-04 | 38.6s
+2026-11-17 12:57:58 | INFO    | foodlens | epoch 4 | step 500/590 | loss 2.3316 | lr 2.710e-04 | 42.4s
+2026-11-17 12:58:01 | INFO    | foodlens | epoch 4 | step 550/590 | loss 2.4798 | lr 2.697e-04 | 46.1s
+2026-11-17 12:58:15 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=4, step=2950）
+2026-11-17 12:58:16 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=4, step=2950）
+2026-11-17 12:58:16 | INFO    | foodlens | epoch 4 完成 | train_loss 2.4579 | val {'BLEU-1': 0.4187, 'BLEU-2': 0.147, 'BLEU-3': 0.1083, 'BLEU-4': 0.107, 'bleu_brevity_penalty': 0.6587, 'ROUGE-L': 0.2854, 'CIDEr-D': 0.6989, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 13.419, 'score': 0.6989}
+2026-11-17 12:58:22 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=5, step=3000）
+2026-11-17 12:58:22 | INFO    | foodlens | epoch 5 | step 50/590 | loss 2.2941 | lr 2.674e-04 | 6.0s
+2026-11-17 12:58:26 | INFO    | foodlens | epoch 5 | step 100/590 | loss 2.4299 | lr 2.661e-04 | 9.8s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 12:58:30 | INFO    | foodlens | epoch 5 | step 150/590 | loss 2.1921 | lr 2.648e-04 | 13.9s
+2026-11-17 12:58:34 | INFO    | foodlens | epoch 5 | step 200/590 | loss 2.1778 | lr 2.634e-04 | 18.3s
+2026-11-17 12:58:38 | INFO    | foodlens | epoch 5 | step 250/590 | loss 2.1698 | lr 2.620e-04 | 22.4s
+2026-11-17 12:58:43 | INFO    | foodlens | epoch 5 | step 300/590 | loss 2.2524 | lr 2.606e-04 | 26.6s
+2026-11-17 12:58:47 | INFO    | foodlens | epoch 5 | step 350/590 | loss 2.2100 | lr 2.592e-04 | 31.2s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 12:58:52 | INFO    | foodlens | epoch 5 | step 400/590 | loss 2.3720 | lr 2.577e-04 | 35.7s
+2026-11-17 12:58:55 | INFO    | foodlens | epoch 5 | step 450/590 | loss 2.3040 | lr 2.563e-04 | 39.2s
+2026-11-17 12:58:59 | INFO    | foodlens | epoch 5 | step 500/590 | loss 2.3554 | lr 2.548e-04 | 42.8s
+2026-11-17 12:59:03 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=5, step=3500）
+2026-11-17 12:59:03 | INFO    | foodlens | epoch 5 | step 550/590 | loss 2.2051 | lr 2.533e-04 | 47.1s
+2026-11-17 12:59:17 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=5, step=3540）
+2026-11-17 12:59:18 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=5, step=3540）
+2026-11-17 12:59:18 | INFO    | foodlens | epoch 5 完成 | train_loss 2.2788 | val {'BLEU-1': 0.4117, 'BLEU-2': 0.1427, 'BLEU-3': 0.1013, 'BLEU-4': 0.1112, 'bleu_brevity_penalty': 0.7214, 'ROUGE-L': 0.2903, 'CIDEr-D': 0.7028, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 14.339, 'score': 0.7028}
+2026-11-17 12:59:23 | INFO    | foodlens | epoch 6 | step 50/590 | loss 2.0025 | lr 2.505e-04 | 5.3s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 12:59:28 | INFO    | foodlens | epoch 6 | step 100/590 | loss 2.0759 | lr 2.490e-04 | 9.6s
+2026-11-17 12:59:31 | INFO    | foodlens | epoch 6 | step 150/590 | loss 2.0075 | lr 2.474e-04 | 13.4s
+2026-11-17 12:59:35 | INFO    | foodlens | epoch 6 | step 200/590 | loss 1.9681 | lr 2.458e-04 | 17.4s
+2026-11-17 12:59:40 | INFO    | foodlens | epoch 6 | step 250/590 | loss 2.1667 | lr 2.442e-04 | 21.8s
+2026-11-17 12:59:43 | INFO    | foodlens | epoch 6 | step 300/590 | loss 2.0591 | lr 2.425e-04 | 25.5s
+2026-11-17 12:59:47 | INFO    | foodlens | epoch 6 | step 350/590 | loss 2.1998 | lr 2.409e-04 | 29.2s
+2026-11-17 12:59:51 | INFO    | foodlens | epoch 6 | step 400/590 | loss 2.2651 | lr 2.392e-04 | 33.4s
+2026-11-17 12:59:56 | INFO    | foodlens | epoch 6 | step 450/590 | loss 2.1522 | lr 2.375e-04 | 38.0s
+2026-11-17 12:59:58 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=6, step=4000）
+2026-11-17 13:00:00 | INFO    | foodlens | epoch 6 | step 500/590 | loss 2.1453 | lr 2.358e-04 | 42.1s
+2026-11-17 13:00:04 | INFO    | foodlens | epoch 6 | step 550/590 | loss 2.1509 | lr 2.341e-04 | 46.1s
+2026-11-17 13:00:18 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=6, step=4130）
+2026-11-17 13:00:19 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=6, step=4130）
+2026-11-17 13:00:19 | INFO    | foodlens | epoch 6 完成 | train_loss 2.1109 | val {'BLEU-1': 0.4079, 'BLEU-2': 0.1435, 'BLEU-3': 0.1014, 'BLEU-4': 0.1122, 'bleu_brevity_penalty': 0.729, 'ROUGE-L': 0.2883, 'CIDEr-D': 0.7173, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 14.453, 'score': 0.7173}
+2026-11-17 13:00:24 | INFO    | foodlens | epoch 7 | step 50/590 | loss 1.9072 | lr 2.310e-04 | 5.4s
+2026-11-17 13:00:29 | INFO    | foodlens | epoch 7 | step 100/590 | loss 1.9344 | lr 2.292e-04 | 9.5s
+2026-11-17 13:00:32 | INFO    | foodlens | epoch 7 | step 150/590 | loss 1.9633 | lr 2.274e-04 | 13.4s
+2026-11-17 13:00:36 | INFO    | foodlens | epoch 7 | step 200/590 | loss 1.9816 | lr 2.256e-04 | 17.4s
+2026-11-17 13:00:40 | INFO    | foodlens | epoch 7 | step 250/590 | loss 1.9507 | lr 2.238e-04 | 21.3s
+2026-11-17 13:00:44 | INFO    | foodlens | epoch 7 | step 300/590 | loss 1.9549 | lr 2.220e-04 | 25.0s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:00:48 | INFO    | foodlens | epoch 7 | step 350/590 | loss 2.0567 | lr 2.202e-04 | 28.8s
+2026-11-17 13:00:50 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=7, step=4500）
+2026-11-17 13:00:53 | INFO    | foodlens | epoch 7 | step 400/590 | loss 1.9231 | lr 2.183e-04 | 33.6s
+2026-11-17 13:00:56 | INFO    | foodlens | epoch 7 | step 450/590 | loss 1.9747 | lr 2.164e-04 | 36.8s
+2026-11-17 13:01:00 | INFO    | foodlens | epoch 7 | step 500/590 | loss 1.9240 | lr 2.146e-04 | 40.5s
+2026-11-17 13:01:03 | INFO    | foodlens | epoch 7 | step 550/590 | loss 2.1057 | lr 2.127e-04 | 44.0s
+2026-11-17 13:01:17 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=7, step=4720）
+2026-11-17 13:01:18 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=7, step=4720）
+2026-11-17 13:01:18 | INFO    | foodlens | epoch 7 完成 | train_loss 1.9499 | val {'BLEU-1': 0.4165, 'BLEU-2': 0.1461, 'BLEU-3': 0.1043, 'BLEU-4': 0.112, 'bleu_brevity_penalty': 0.7095, 'ROUGE-L': 0.2936, 'CIDEr-D': 0.7364, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 14.162, 'score': 0.7364}
+2026-11-17 13:01:23 | INFO    | foodlens | epoch 8 | step 50/590 | loss 1.6835 | lr 2.092e-04 | 5.4s
+2026-11-17 13:01:27 | INFO    | foodlens | epoch 8 | step 100/590 | loss 1.6979 | lr 2.073e-04 | 9.4s
+2026-11-17 13:01:31 | INFO    | foodlens | epoch 8 | step 150/590 | loss 1.6728 | lr 2.054e-04 | 13.6s
+2026-11-17 13:01:36 | INFO    | foodlens | epoch 8 | step 200/590 | loss 1.7993 | lr 2.034e-04 | 17.9s
+2026-11-17 13:01:40 | INFO    | foodlens | epoch 8 | step 250/590 | loss 1.7253 | lr 2.015e-04 | 22.4s
+2026-11-17 13:01:43 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=8, step=5000）
+2026-11-17 13:01:45 | INFO    | foodlens | epoch 8 | step 300/590 | loss 1.7805 | lr 1.995e-04 | 26.9s
+2026-11-17 13:01:49 | INFO    | foodlens | epoch 8 | step 350/590 | loss 1.8322 | lr 1.975e-04 | 30.8s
+2026-11-17 13:01:52 | INFO    | foodlens | epoch 8 | step 400/590 | loss 1.8361 | lr 1.956e-04 | 34.6s
+2026-11-17 13:01:57 | INFO    | foodlens | epoch 8 | step 450/590 | loss 1.6549 | lr 1.936e-04 | 38.8s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:02:01 | INFO    | foodlens | epoch 8 | step 500/590 | loss 2.0636 | lr 1.916e-04 | 43.0s
+2026-11-17 13:02:05 | INFO    | foodlens | epoch 8 | step 550/590 | loss 1.8010 | lr 1.896e-04 | 47.0s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:02:19 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=8, step=5310）
+2026-11-17 13:02:20 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=8, step=5310）
+2026-11-17 13:02:20 | INFO    | foodlens | epoch 8 完成 | train_loss 1.7928 | val {'BLEU-1': 0.4049, 'BLEU-2': 0.1424, 'BLEU-3': 0.0992, 'BLEU-4': 0.1194, 'bleu_brevity_penalty': 0.7905, 'ROUGE-L': 0.2963, 'CIDEr-D': 0.7405, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 15.401, 'score': 0.7405}
+2026-11-17 13:02:25 | INFO    | foodlens | epoch 9 | step 50/590 | loss 1.6833 | lr 1.859e-04 | 5.8s
+2026-11-17 13:02:29 | INFO    | foodlens | epoch 9 | step 100/590 | loss 1.5682 | lr 1.839e-04 | 9.3s
+2026-11-17 13:02:33 | INFO    | foodlens | epoch 9 | step 150/590 | loss 1.7804 | lr 1.819e-04 | 13.6s
+2026-11-17 13:02:37 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=9, step=5500）
+2026-11-17 13:02:38 | INFO    | foodlens | epoch 9 | step 200/590 | loss 1.6697 | lr 1.798e-04 | 18.1s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:02:42 | INFO    | foodlens | epoch 9 | step 250/590 | loss 1.4767 | lr 1.778e-04 | 22.4s
+2026-11-17 13:02:46 | INFO    | foodlens | epoch 9 | step 300/590 | loss 1.6291 | lr 1.757e-04 | 26.4s
+2026-11-17 13:02:50 | INFO    | foodlens | epoch 9 | step 350/590 | loss 1.7632 | lr 1.737e-04 | 30.2s
+2026-11-17 13:02:54 | INFO    | foodlens | epoch 9 | step 400/590 | loss 1.7039 | lr 1.716e-04 | 34.0s
+2026-11-17 13:02:57 | INFO    | foodlens | epoch 9 | step 450/590 | loss 1.6719 | lr 1.696e-04 | 37.9s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:03:01 | INFO    | foodlens | epoch 9 | step 500/590 | loss 1.7808 | lr 1.675e-04 | 41.5s
+2026-11-17 13:03:04 | INFO    | foodlens | epoch 9 | step 550/590 | loss 1.7287 | lr 1.654e-04 | 45.0s
+2026-11-17 13:03:19 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=9, step=5900）
+2026-11-17 13:03:19 | INFO    | foodlens | epoch 9 完成 | train_loss 1.6465 | val {'BLEU-1': 0.4037, 'BLEU-2': 0.1408, 'BLEU-3': 0.0989, 'BLEU-4': 0.1169, 'bleu_brevity_penalty': 0.7765, 'ROUGE-L': 0.2938, 'CIDEr-D': 0.7366, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 15.181, 'score': 0.7366}
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:03:25 | INFO    | foodlens | epoch 10 | step 50/590 | loss 1.3505 | lr 1.617e-04 | 6.1s
+2026-11-17 13:03:30 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=10, step=6000）
+2026-11-17 13:03:30 | INFO    | foodlens | epoch 10 | step 100/590 | loss 1.5755 | lr 1.596e-04 | 11.0s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:03:34 | INFO    | foodlens | epoch 10 | step 150/590 | loss 1.5301 | lr 1.575e-04 | 14.5s
+2026-11-17 13:03:38 | INFO    | foodlens | epoch 10 | step 200/590 | loss 1.4965 | lr 1.555e-04 | 18.8s
+2026-11-17 13:03:42 | INFO    | foodlens | epoch 10 | step 250/590 | loss 1.4879 | lr 1.534e-04 | 22.7s
+2026-11-17 13:03:46 | INFO    | foodlens | epoch 10 | step 300/590 | loss 1.4313 | lr 1.513e-04 | 27.3s
+2026-11-17 13:03:51 | INFO    | foodlens | epoch 10 | step 350/590 | loss 1.6108 | lr 1.492e-04 | 31.7s
+2026-11-17 13:03:55 | INFO    | foodlens | epoch 10 | step 400/590 | loss 1.5136 | lr 1.471e-04 | 36.0s
+2026-11-17 13:03:58 | INFO    | foodlens | epoch 10 | step 450/590 | loss 1.4893 | lr 1.451e-04 | 39.4s
+2026-11-17 13:04:02 | INFO    | foodlens | epoch 10 | step 500/590 | loss 1.5936 | lr 1.430e-04 | 43.3s
+2026-11-17 13:04:06 | INFO    | foodlens | epoch 10 | step 550/590 | loss 1.5982 | lr 1.409e-04 | 47.3s
+2026-11-17 13:04:20 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=10, step=6490）
+2026-11-17 13:04:21 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=10, step=6490）
+2026-11-17 13:04:21 | INFO    | foodlens | epoch 10 完成 | train_loss 1.5068 | val {'BLEU-1': 0.4272, 'BLEU-2': 0.1506, 'BLEU-3': 0.107, 'BLEU-4': 0.1135, 'bleu_brevity_penalty': 0.7005, 'ROUGE-L': 0.2959, 'CIDEr-D': 0.7528, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 14.029, 'score': 0.7528}
+2026-11-17 13:04:24 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=11, step=6500）
+2026-11-17 13:04:27 | INFO    | foodlens | epoch 11 | step 50/590 | loss 1.3041 | lr 1.372e-04 | 5.7s
+2026-11-17 13:04:31 | INFO    | foodlens | epoch 11 | step 100/590 | loss 1.4344 | lr 1.351e-04 | 9.7s
+2026-11-17 13:04:34 | INFO    | foodlens | epoch 11 | step 150/590 | loss 1.4412 | lr 1.330e-04 | 13.2s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:04:38 | INFO    | foodlens | epoch 11 | step 200/590 | loss 1.3777 | lr 1.310e-04 | 17.4s
+2026-11-17 13:04:43 | INFO    | foodlens | epoch 11 | step 250/590 | loss 1.3636 | lr 1.289e-04 | 21.6s
+2026-11-17 13:04:46 | INFO    | foodlens | epoch 11 | step 300/590 | loss 1.2094 | lr 1.269e-04 | 25.5s
+2026-11-17 13:04:51 | INFO    | foodlens | epoch 11 | step 350/590 | loss 1.3500 | lr 1.248e-04 | 30.1s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:04:55 | INFO    | foodlens | epoch 11 | step 400/590 | loss 1.4284 | lr 1.228e-04 | 34.4s
+2026-11-17 13:04:59 | INFO    | foodlens | epoch 11 | step 450/590 | loss 1.4551 | lr 1.207e-04 | 37.9s
+2026-11-17 13:05:03 | INFO    | foodlens | epoch 11 | step 500/590 | loss 1.4009 | lr 1.187e-04 | 42.0s
+2026-11-17 13:05:05 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=11, step=7000）
+2026-11-17 13:05:08 | INFO    | foodlens | epoch 11 | step 550/590 | loss 1.4531 | lr 1.167e-04 | 46.8s
+2026-11-17 13:05:22 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=11, step=7080）
+2026-11-17 13:05:22 | INFO    | foodlens | epoch 11 完成 | train_loss 1.3801 | val {'BLEU-1': 0.416, 'BLEU-2': 0.1448, 'BLEU-3': 0.1006, 'BLEU-4': 0.1163, 'bleu_brevity_penalty': 0.7547, 'ROUGE-L': 0.2974, 'CIDEr-D': 0.7421, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 14.845, 'score': 0.7421}
+2026-11-17 13:05:28 | INFO    | foodlens | epoch 12 | step 50/590 | loss 1.2545 | lr 1.130e-04 | 6.0s
+2026-11-17 13:05:32 | INFO    | foodlens | epoch 12 | step 100/590 | loss 1.2346 | lr 1.110e-04 | 10.0s
+2026-11-17 13:05:36 | INFO    | foodlens | epoch 12 | step 150/590 | loss 1.3271 | lr 1.090e-04 | 13.7s
+2026-11-17 13:05:40 | INFO    | foodlens | epoch 12 | step 200/590 | loss 1.2707 | lr 1.070e-04 | 18.3s
+2026-11-17 13:05:44 | INFO    | foodlens | epoch 12 | step 250/590 | loss 1.2324 | lr 1.051e-04 | 21.8s
+2026-11-17 13:05:48 | INFO    | foodlens | epoch 12 | step 300/590 | loss 1.2541 | lr 1.031e-04 | 25.7s
+2026-11-17 13:05:51 | INFO    | foodlens | epoch 12 | step 350/590 | loss 1.1846 | lr 1.011e-04 | 29.4s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:05:55 | INFO    | foodlens | epoch 12 | step 400/590 | loss 1.2759 | lr 9.917e-05 | 33.0s
+2026-11-17 13:05:57 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=12, step=7500）
+2026-11-17 13:05:59 | INFO    | foodlens | epoch 12 | step 450/590 | loss 1.3014 | lr 9.723e-05 | 37.1s
+2026-11-17 13:06:03 | INFO    | foodlens | epoch 12 | step 500/590 | loss 1.2897 | lr 9.530e-05 | 41.1s
+2026-11-17 13:06:07 | INFO    | foodlens | epoch 12 | step 550/590 | loss 1.2330 | lr 9.338e-05 | 44.7s
+2026-11-17 13:06:21 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=12, step=7670）
+2026-11-17 13:06:21 | INFO    | foodlens | epoch 12 完成 | train_loss 1.2649 | val {'BLEU-1': 0.3997, 'BLEU-2': 0.1393, 'BLEU-3': 0.0956, 'BLEU-4': 0.1184, 'bleu_brevity_penalty': 0.806, 'ROUGE-L': 0.2919, 'CIDEr-D': 0.7106, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 15.647, 'score': 0.7106}
+2026-11-17 13:06:28 | INFO    | foodlens | epoch 13 | step 50/590 | loss 1.2103 | lr 8.995e-05 | 6.3s
+2026-11-17 13:06:32 | INFO    | foodlens | epoch 13 | step 100/590 | loss 1.1328 | lr 8.806e-05 | 10.4s
+2026-11-17 13:06:36 | INFO    | foodlens | epoch 13 | step 150/590 | loss 1.0558 | lr 8.619e-05 | 15.1s
+2026-11-17 13:06:40 | INFO    | foodlens | epoch 13 | step 200/590 | loss 1.0800 | lr 8.432e-05 | 19.1s
+2026-11-17 13:06:44 | INFO    | foodlens | epoch 13 | step 250/590 | loss 1.2319 | lr 8.247e-05 | 22.9s
+2026-11-17 13:06:48 | INFO    | foodlens | epoch 13 | step 300/590 | loss 1.1926 | lr 8.064e-05 | 26.9s
+2026-11-17 13:06:51 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=13, step=8000）
+2026-11-17 13:06:52 | INFO    | foodlens | epoch 13 | step 350/590 | loss 1.2617 | lr 7.882e-05 | 30.9s
+2026-11-17 13:06:56 | INFO    | foodlens | epoch 13 | step 400/590 | loss 1.1656 | lr 7.701e-05 | 34.9s
+2026-11-17 13:07:00 | INFO    | foodlens | epoch 13 | step 450/590 | loss 1.2422 | lr 7.522e-05 | 38.6s
+2026-11-17 13:07:04 | INFO    | foodlens | epoch 13 | step 500/590 | loss 1.1331 | lr 7.344e-05 | 42.4s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:07:08 | INFO    | foodlens | epoch 13 | step 550/590 | loss 1.1957 | lr 7.168e-05 | 46.3s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:07:22 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=13, step=8260）
+2026-11-17 13:07:22 | INFO    | foodlens | epoch 13 完成 | train_loss 1.1649 | val {'BLEU-1': 0.4032, 'BLEU-2': 0.1367, 'BLEU-3': 0.0954, 'BLEU-4': 0.1157, 'bleu_brevity_penalty': 0.7885, 'ROUGE-L': 0.2925, 'CIDEr-D': 0.7099, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 15.37, 'score': 0.7099}
+2026-11-17 13:07:28 | INFO    | foodlens | epoch 14 | step 50/590 | loss 0.9976 | lr 6.854e-05 | 5.9s
+2026-11-17 13:07:32 | INFO    | foodlens | epoch 14 | step 100/590 | loss 1.0373 | lr 6.683e-05 | 9.9s
+2026-11-17 13:07:35 | INFO    | foodlens | epoch 14 | step 150/590 | loss 1.0233 | lr 6.513e-05 | 13.4s
+2026-11-17 13:07:39 | INFO    | foodlens | epoch 14 | step 200/590 | loss 1.0358 | lr 6.344e-05 | 17.3s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:07:43 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=14, step=8500）
+2026-11-17 13:07:44 | INFO    | foodlens | epoch 14 | step 250/590 | loss 1.0374 | lr 6.177e-05 | 21.6s
+2026-11-17 13:07:47 | INFO    | foodlens | epoch 14 | step 300/590 | loss 1.1924 | lr 6.013e-05 | 25.4s
+2026-11-17 13:07:52 | INFO    | foodlens | epoch 14 | step 350/590 | loss 1.1026 | lr 5.849e-05 | 29.8s
+2026-11-17 13:07:56 | INFO    | foodlens | epoch 14 | step 400/590 | loss 1.1543 | lr 5.688e-05 | 34.1s
+2026-11-17 13:08:00 | INFO    | foodlens | epoch 14 | step 450/590 | loss 1.1354 | lr 5.529e-05 | 38.3s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:08:04 | INFO    | foodlens | epoch 14 | step 500/590 | loss 1.1345 | lr 5.371e-05 | 42.1s
+2026-11-17 13:08:09 | INFO    | foodlens | epoch 14 | step 550/590 | loss 1.0602 | lr 5.215e-05 | 46.5s
+2026-11-17 13:08:23 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=14, step=8850）
+2026-11-17 13:08:23 | INFO    | foodlens | epoch 14 完成 | train_loss 1.0828 | val {'BLEU-1': 0.4013, 'BLEU-2': 0.1378, 'BLEU-3': 0.0957, 'BLEU-4': 0.1167, 'bleu_brevity_penalty': 0.7919, 'ROUGE-L': 0.2915, 'CIDEr-D': 0.7091, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 15.424, 'score': 0.7091}
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:08:28 | INFO    | foodlens | epoch 15 | step 50/590 | loss 0.9090 | lr 4.940e-05 | 5.2s
+2026-11-17 13:08:32 | INFO    | foodlens | epoch 15 | step 100/590 | loss 1.0297 | lr 4.790e-05 | 8.8s
+2026-11-17 13:08:36 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=15, step=9000）
+2026-11-17 13:08:36 | INFO    | foodlens | epoch 15 | step 150/590 | loss 0.9719 | lr 4.642e-05 | 13.2s
+2026-11-17 13:08:40 | INFO    | foodlens | epoch 15 | step 200/590 | loss 1.0517 | lr 4.496e-05 | 16.8s
+2026-11-17 13:08:44 | INFO    | foodlens | epoch 15 | step 250/590 | loss 1.0044 | lr 4.352e-05 | 20.6s
+2026-11-17 13:08:47 | INFO    | foodlens | epoch 15 | step 300/590 | loss 1.0016 | lr 4.210e-05 | 24.4s
+/usr/local/lib/python3.10/dist-packages/PIL/TiffImagePlugin.py:950: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+2026-11-17 13:08:52 | INFO    | foodlens | epoch 15 | step 350/590 | loss 1.1287 | lr 4.071e-05 | 28.9s
+2026-11-17 13:08:56 | INFO    | foodlens | epoch 15 | step 400/590 | loss 1.0647 | lr 3.933e-05 | 32.7s
+2026-11-17 13:09:00 | INFO    | foodlens | epoch 15 | step 450/590 | loss 1.0016 | lr 3.798e-05 | 37.4s
+2026-11-17 13:09:04 | INFO    | foodlens | epoch 15 | step 500/590 | loss 1.0740 | lr 3.665e-05 | 41.3s
+2026-11-17 13:09:08 | INFO    | foodlens | epoch 15 | step 550/590 | loss 1.0188 | lr 3.534e-05 | 45.1s
+2026-11-17 13:09:22 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/last.pt（epoch=15, step=9440）
+2026-11-17 13:09:22 | INFO    | foodlens | epoch 15 完成 | train_loss 1.0152 | val {'BLEU-1': 0.4036, 'BLEU-2': 0.1372, 'BLEU-3': 0.0956, 'BLEU-4': 0.1157, 'bleu_brevity_penalty': 0.7872, 'ROUGE-L': 0.2918, 'CIDEr-D': 0.7175, 'num_samples': 1000.0, 'num_references': 1.0, 'avg_prediction_length': 15.35, 'score': 0.7175}
+2026-11-17 13:09:22 | WARNING | foodlens | 连续 5 轮未改进（monitor=score），提前停止
+2026-11-17 13:09:22 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/train_caption/E2b_vit_frozen_s42/train_summary.json
+2026-11-17 13:09:22 | INFO    | foodlens | 训练结束：best score = 0.752815

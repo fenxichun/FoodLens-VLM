@@ -1,0 +1,178 @@
+[
+  {
+    "dish_id": "dish_1556575327",
+    "stage": "direct",
+    "parse_error": null,
+    "raw_length": 227,
+    "structure_valid": true,
+    "structure_errors": [],
+    "num_clipped": 0,
+    "clipped": [],
+    "closed_set_hit_rate": 1.0,
+    "unmatched_names": [],
+    "macro_consistency": {
+      "applicable": true,
+      "computed_kcal": 26.7,
+      "reported_kcal": 52.0,
+      "relative_error": 0.4865,
+      "within_tolerance": false,
+      "tolerance": 0.3
+    },
+    "sum_vs_total_relative_error": 0.0,
+    "num_items": 3
+  },
+  {
+    "dish_id": "dish_1557862345",
+    "stage": "direct",
+    "parse_error": null,
+    "raw_length": 223,
+    "structure_valid": true,
+    "structure_errors": [],
+    "num_clipped": 0,
+    "clipped": [],
+    "closed_set_hit_rate": 1.0,
+    "unmatched_names": [],
+    "macro_consistency": {
+      "applicable": true,
+      "computed_kcal": 89.0,
+      "reported_kcal": 112.0,
+      "relative_error": 0.2054,
+      "within_tolerance": true,
+      "tolerance": 0.3
+    },
+    "sum_vs_total_relative_error": 0.0,
+    "num_items": 3
+  },
+  {
+    "dish_id": "dish_1557862696",
+    "stage": "direct",
+    "parse_error": null,
+    "raw_length": 190,
+    "structure_valid": true,
+    "structure_errors": [],
+    "num_clipped": 0,
+    "clipped": [],
+    "closed_set_hit_rate": 1.0,
+    "unmatched_names": [],
+    "macro_consistency": {
+      "applicable": true,
+      "computed_kcal": 89.8,
+      "reported_kcal": 101.0,
+      "relative_error": 0.1109,
+      "within_tolerance": true,
+      "tolerance": 0.3
+    },
+    "sum_vs_total_relative_error": 0.0,
+    "num_items": 2
+  },
+  {
+    "dish_id": "dish_1557862738",
+    "stage": "direct",
+    "parse_error": null,
+    "raw_length": 223,
+    "structure_valid": true,
+    "structure_errors": [],
+    "num_clipped": 0,
+    "clipped": [],
+    "closed_set_hit_rate": 1.0,
+    "unmatched_names": [],
+    "macro_consistency": {
+      "applicable": true,
+      "computed_kcal": 89.0,
+      "reported_kcal": 150.0,
+      "relative_error": 0.4067,
+      "within_tolerance": false,
+      "tolerance": 0.3
+    },
+    "sum_vs_total_relative_error": 0.0083,
+    "num_items": 3
+  },
+  {
+    "dish_id": "dish_1557862783",
+    "stage": "direct",
+    "parse_error": null,
+    "raw_length": 187,
+    "structure_valid": true,
+    "structure_errors": [],
+    "num_clipped": 0,
+    "clipped": [],
+    "closed_set_hit_rate": 1.0,
+    "unmatched_names": [],
+    "macro_consistency": {
+      "applicable": true,
+      "computed_kcal": 170.0,
+      "reported_kcal": 190.0,
+      "relative_error": 0.1053,
+      "within_tolerance": true,
+      "tolerance": 0.3
+    },
+    "sum_vs_total_relative_error": 0.0,
+    "num_items": 2
+  },
+  {
+    "dish_id": "dish_1557936555",
+    "stage": "direct",
+    "parse_error": null,
+    "raw_length": 155,
+    "structure_valid": true,
+    "structure_errors": [],
+    "num_clipped": 0,
+    "clipped": [],
+    "closed_set_hit_rate": 1.0,
+    "unmatched_names": [],
+    "macro_consistency": {
+      "applicable": true,
+      "computed_kcal": 114.0,
+      "reported_kcal": 100.0,
+      "relative_error": 0.14,
+      "within_tolerance": true,
+      "tolerance": 0.3
+    },
+    "sum_vs_total_relative_error": 0.0,
+    "num_items": 1
+  },
+  {
+    "dish_id": "dish_1557936599",
+    "stage": "direct",
+    "parse_error": null,
+    "raw_length": 145,
+    "structure_valid": true,
+    "structure_errors": [],
+    "num_clipped": 0,
+    "clipped": [],
+    "closed_set_hit_rate": 1.0,
+    "unmatched_names": [],
+    "macro_consistency": {
+      "applicable": true,
+      "computed_kcal": 25.8,
+      "reported_kcal": 19.0,
+      "relative_error": 0.3579,
+      "within_tolerance": false,
+      "tolerance": 0.3
+    },
+    "sum_vs_total_relative_error": 0.0,
+    "num_items": 1
+  },
+  {
+    "dish_id": "dish_1557936645",
+    "stage": "direct",
+    "parse_error": null,
+    "raw_length": 149,
+    "structure_valid": true,
+    "structure_errors": [],
+    "num_clipped": 0,
+    "clipped": [],
+    "closed_set_hit_rate": 1.0,
+    "unmatched_names": [],
+    "macro_consistency": {
+      "applicable": true,
+      "computed_kcal": 28.1,
+      "reported_kcal": 25.0,
+      "relative_error": 0.124,
+      "within_tolerance": true,
+      "tolerance": 0.3
+    },
+    "sum_vs_total_relative_error": 0.0,
+    "num_items": 1
+  }
+]

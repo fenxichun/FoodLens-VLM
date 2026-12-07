@@ -1,0 +1,3181 @@
+{
+  "run": "E8_A2_s42",
+  "model": "cnn_multitask",
+  "seed": 42,
+  "epochs_run": 11,
+  "best_score": 0.183565,
+  "threshold_grid": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "history": [
+    {
+      "train": {
+        "loss": 13.662204433242106,
+        "loss_cls": 3.770484133936637,
+        "loss_weight": 1.8646864168556252,
+        "loss_nutrition": 8.027033807478775
+      },
+      "val": {
+        "num_samples": 414,
+        "threshold": 0.15,
+        "threshold_selection": {
+          "threshold": 0.15,
+          "micro_f1": 0.157711
+        },
+        "ingredient": {
+          "micro_f1": 0.157711,
+          "micro_precision": 0.114286,
+          "micro_recall": 0.254361,
+          "macro_f1_main": 0.057673,
+          "num_classes_main": 91,
+          "macro_f1_auxiliary": 0.052482,
+          "num_classes_auxiliary": 100,
+          "macro_f1_unseen": 0.0,
+          "num_classes_unseen": 5,
+          "macro_f1": 0.057673,
+          "macro_scope": "main",
+          "macro_num_classes": 91
+        },
+        "micro_f1": 0.157711,
+        "macro_f1": 0.057673,
+        "by_coverage_f1": {
+          "full>=0.99": {
+            "num_samples": 136,
+            "micro_f1": 0.071918,
+            "macro_f1": 0.025259
+          },
+          "incomplete 0.5-0.9": {
+            "num_samples": 51,
+            "micro_f1": 0.212608,
+            "macro_f1": 0.055589
+          },
+          "partial 0.9-0.99": {
+            "num_samples": 220,
+            "micro_f1": 0.175143,
+            "macro_f1": 0.057054
+          },
+          "severe <0.5": {
+            "num_samples": 7,
+            "micro_f1": 0.051282,
+            "macro_f1": 0.020202
+          }
+        },
+        "item_counts": {
+          "predicted_items_mean": 9.5531,
+          "true_items_mean": 4.2923,
+          "abs_diff_mean": 5.5072,
+          "bias": 5.2609,
+          "num_samples": 414
+        },
+        "regression": {
+          "total_weight_g": {
+            "supervised_space": {
+              "mae": 0.4365,
+              "mse": 0.2874,
+              "rmse": 0.5361,
+              "medae": 0.3997,
+              "r2": 0.4169,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 97.5271,
+              "mse": 20700.6476,
+              "rmse": 143.8772,
+              "medae": 60.0955,
+              "r2": 0.1571,
+              "n": 414
+            },
+            "baseline_mean_mae": 119.9242,
+            "baseline_median_mae": 124.3937,
+            "improvement_vs_mean_%": 18.68,
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 62.9157,
+                "mse": 6810.5559,
+                "rmse": 82.5261,
+                "medae": 51.869,
+                "r2": 0.4333,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 106.7859,
+                "mse": 19951.0378,
+                "rmse": 141.2481,
+                "medae": 61.8599,
+                "r2": 0.1494,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 111.8511,
+                "mse": 26560.5029,
+                "rmse": 162.9739,
+                "medae": 75.0852,
+                "r2": -0.0619,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 252.3355,
+                "mse": 111859.849,
+                "rmse": 334.4546,
+                "medae": 303.3741,
+                "r2": -0.5691,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "total_calories_kcal": {
+            "supervised_space": {
+              "mae": 0.6939,
+              "mse": 0.7028,
+              "rmse": 0.8383,
+              "medae": 0.6153,
+              "r2": 0.0582,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 168.5405,
+              "mse": 56534.317,
+              "rmse": 237.7695,
+              "medae": 119.8084,
+              "r2": -0.3554,
+              "n": 414
+            },
+            "baseline_mean_mae": 160.5768,
+            "baseline_median_mae": 169.507,
+            "improvement_vs_mean_%": -4.96,
+            "by_calorie_bucket": {
+              "bucket_1": {
+                "mae": 59.5456,
+                "mse": 5478.1476,
+                "rmse": 74.0145,
+                "medae": 51.5155,
+                "r2": -3.276,
+                "n": 104,
+                "range": "[-inf, 132.3)"
+              },
+              "bucket_2": {
+                "mae": 44.8011,
+                "mse": 3044.6783,
+                "rmse": 55.1786,
+                "medae": 40.6293,
+                "r2": -0.8108,
+                "n": 103,
+                "range": "[132.3, 269.0)"
+              },
+              "bucket_3": {
+                "mae": 160.0785,
+                "mse": 27250.0006,
+                "rmse": 165.0757,
+                "medae": 158.9218,
+                "r2": -20.9863,
+                "n": 103,
+                "range": "[269.0, 400.0)"
+              },
+              "bucket_4": {
+                "mae": 408.4655,
+                "mse": 189568.538,
+                "rmse": 435.3947,
+                "medae": 363.4189,
+                "r2": -7.2016,
+                "n": 104,
+                "range": "[400.0, inf)"
+              }
+            },
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 105.5384,
+                "mse": 21045.6782,
+                "rmse": 145.0713,
+                "medae": 70.0752,
+                "r2": -0.003,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 203.4679,
+                "mse": 79159.519,
+                "rmse": 281.353,
+                "medae": 133.2922,
+                "r2": -0.4761,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 200.8497,
+                "mse": 74200.5116,
+                "rmse": 272.3977,
+                "medae": 149.3785,
+                "r2": -0.6996,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 122.6767,
+                "mse": 25963.8521,
+                "rmse": 161.133,
+                "medae": 129.8726,
+                "r2": -0.4551,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "protein_g": {
+            "supervised_space": {
+              "mae": 16.354,
+              "mse": 572.9736,
+              "rmse": 23.9369,
+              "medae": 9.7214,
+              "r2": -0.452,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 16.354,
+              "mse": 572.9736,
+              "rmse": 23.9369,
+              "medae": 9.7214,
+              "r2": -0.452,
+              "n": 414
+            },
+            "baseline_mean_mae": 15.2233,
+            "baseline_median_mae": 16.5727,
+            "improvement_vs_mean_%": -7.43
+          },
+          "fat_g": {
+            "supervised_space": {
+              "mae": 10.2879,
+              "mse": 224.4797,
+              "rmse": 14.9826,
+              "medae": 5.8795,
+              "r2": -0.4253,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 10.2879,
+              "mse": 224.4797,
+              "rmse": 14.9826,
+              "medae": 5.8795,
+              "r2": -0.4253,
+              "n": 414
+            },
+            "baseline_mean_mae": 9.6542,
+            "baseline_median_mae": 10.0855,
+            "improvement_vs_mean_%": -6.56
+          },
+          "carbohydrate_g": {
+            "supervised_space": {
+              "mae": 12.4334,
+              "mse": 338.1049,
+              "rmse": 18.3876,
+              "medae": 7.0232,
+              "r2": -0.4346,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 12.4334,
+              "mse": 338.1049,
+              "rmse": 18.3876,
+              "medae": 7.0232,
+              "r2": -0.4346,
+              "n": 414
+            },
+            "baseline_mean_mae": 11.6326,
+            "baseline_median_mae": 11.1244,
+            "improvement_vs_mean_%": -6.88
+          }
+        }
+      },
+      "micro_f1": 0.157711
+    },
+    {
+      "train": {
+        "loss": 7.937398924391121,
+        "loss_cls": 1.0323466802632533,
+        "loss_weight": 0.5376849383804103,
+        "loss_nutrition": 6.367367280253597
+      },
+      "val": {
+        "num_samples": 414,
+        "threshold": 0.15,
+        "threshold_selection": {
+          "threshold": 0.15,
+          "micro_f1": 0.134683
+        },
+        "ingredient": {
+          "micro_f1": 0.134683,
+          "micro_precision": 0.102946,
+          "micro_recall": 0.19471,
+          "macro_f1_main": 0.074927,
+          "num_classes_main": 91,
+          "macro_f1_auxiliary": 0.068184,
+          "num_classes_auxiliary": 100,
+          "macro_f1_unseen": 0.0,
+          "num_classes_unseen": 5,
+          "macro_f1": 0.074927,
+          "macro_scope": "main",
+          "macro_num_classes": 91
+        },
+        "micro_f1": 0.134683,
+        "macro_f1": 0.074927,
+        "by_coverage_f1": {
+          "full>=0.99": {
+            "num_samples": 136,
+            "micro_f1": 0.062827,
+            "macro_f1": 0.029223
+          },
+          "incomplete 0.5-0.9": {
+            "num_samples": 51,
+            "micro_f1": 0.148874,
+            "macro_f1": 0.07212
+          },
+          "partial 0.9-0.99": {
+            "num_samples": 220,
+            "micro_f1": 0.144828,
+            "macro_f1": 0.058953
+          },
+          "severe <0.5": {
+            "num_samples": 7,
+            "micro_f1": 0.0,
+            "macro_f1": 0.0
+          }
+        },
+        "item_counts": {
+          "predicted_items_mean": 8.1184,
+          "true_items_mean": 4.2923,
+          "abs_diff_mean": 9.1594,
+          "bias": 3.8261,
+          "num_samples": 414
+        },
+        "regression": {
+          "total_weight_g": {
+            "supervised_space": {
+              "mae": 0.5054,
+              "mse": 0.398,
+              "rmse": 0.6309,
+              "medae": 0.4344,
+              "r2": 0.1925,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 101.6993,
+              "mse": 22423.2088,
+              "rmse": 149.7438,
+              "medae": 67.4361,
+              "r2": 0.087,
+              "n": 414
+            },
+            "baseline_mean_mae": 119.9242,
+            "baseline_median_mae": 124.3937,
+            "improvement_vs_mean_%": 15.2,
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 66.0292,
+                "mse": 8124.5246,
+                "rmse": 90.1361,
+                "medae": 50.3817,
+                "r2": 0.324,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 110.3641,
+                "mse": 21725.3743,
+                "rmse": 147.3953,
+                "medae": 97.5052,
+                "r2": 0.0738,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 116.0362,
+                "mse": 27825.9042,
+                "rmse": 166.811,
+                "medae": 78.6529,
+                "r2": -0.1125,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 281.0001,
+                "mse": 135511.4425,
+                "rmse": 368.1188,
+                "medae": 329.9229,
+                "r2": -0.9008,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "total_calories_kcal": {
+            "supervised_space": {
+              "mae": 0.5762,
+              "mse": 0.5414,
+              "rmse": 0.7358,
+              "medae": 0.4627,
+              "r2": 0.2745,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 137.2397,
+              "mse": 38895.1841,
+              "rmse": 197.2186,
+              "medae": 89.6657,
+              "r2": 0.0675,
+              "n": 414
+            },
+            "baseline_mean_mae": 160.5768,
+            "baseline_median_mae": 169.507,
+            "improvement_vs_mean_%": 14.53,
+            "by_calorie_bucket": {
+              "bucket_1": {
+                "mae": 65.7664,
+                "mse": 7446.9588,
+                "rmse": 86.2958,
+                "medae": 51.6204,
+                "r2": -4.8128,
+                "n": 104,
+                "range": "[-inf, 132.3)"
+              },
+              "bucket_2": {
+                "mae": 50.9645,
+                "mse": 4161.4122,
+                "rmse": 64.509,
+                "medae": 40.1427,
+                "r2": -1.475,
+                "n": 103,
+                "range": "[132.3, 269.0)"
+              },
+              "bucket_3": {
+                "mae": 102.4802,
+                "mse": 13320.6586,
+                "rmse": 115.4152,
+                "medae": 94.6247,
+                "r2": -9.7476,
+                "n": 103,
+                "range": "[269.0, 400.0)"
+              },
+              "bucket_4": {
+                "mae": 328.5838,
+                "mse": 130071.8192,
+                "rmse": 360.6547,
+                "medae": 289.1747,
+                "r2": -4.6275,
+                "n": 104,
+                "range": "[400.0, inf)"
+              }
+            },
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 92.0042,
+                "mse": 15779.2391,
+                "rmse": 125.6154,
+                "medae": 59.6404,
+                "r2": 0.248,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 186.8632,
+                "mse": 61275.7224,
+                "rmse": 247.5393,
+                "medae": 125.9721,
+                "r2": -0.1426,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 154.8688,
+                "mse": 48752.6633,
+                "rmse": 220.8001,
+                "medae": 102.4665,
+                "r2": -0.1167,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 100.4973,
+                "mse": 15140.2749,
+                "rmse": 123.0458,
+                "medae": 70.1526,
+                "r2": 0.1515,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "protein_g": {
+            "supervised_space": {
+              "mae": 14.7123,
+              "mse": 480.7215,
+              "rmse": 21.9254,
+              "medae": 8.2759,
+              "r2": -0.2182,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 14.7123,
+              "mse": 480.7215,
+              "rmse": 21.9254,
+              "medae": 8.2759,
+              "r2": -0.2182,
+              "n": 414
+            },
+            "baseline_mean_mae": 15.2233,
+            "baseline_median_mae": 16.5727,
+            "improvement_vs_mean_%": 3.36
+          },
+          "fat_g": {
+            "supervised_space": {
+              "mae": 9.004,
+              "mse": 176.3953,
+              "rmse": 13.2814,
+              "medae": 5.3452,
+              "r2": -0.12,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 9.004,
+              "mse": 176.3953,
+              "rmse": 13.2814,
+              "medae": 5.3452,
+              "r2": -0.12,
+              "n": 414
+            },
+            "baseline_mean_mae": 9.6542,
+            "baseline_median_mae": 10.0855,
+            "improvement_vs_mean_%": 6.73
+          },
+          "carbohydrate_g": {
+            "supervised_space": {
+              "mae": 11.4632,
+              "mse": 288.5761,
+              "rmse": 16.9875,
+              "medae": 7.1942,
+              "r2": -0.2244,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 11.4632,
+              "mse": 288.5761,
+              "rmse": 16.9875,
+              "medae": 7.1942,
+              "r2": -0.2244,
+              "n": 414
+            },
+            "baseline_mean_mae": 11.6326,
+            "baseline_median_mae": 11.1244,
+            "improvement_vs_mean_%": 1.46
+          }
+        }
+      },
+      "micro_f1": 0.134683
+    },
+    {
+      "train": {
+        "loss": 6.993310782111945,
+        "loss_cls": 0.9143325064914465,
+        "loss_weight": 0.4035732959380407,
+        "loss_nutrition": 5.675405008554255
+      },
+      "val": {
+        "num_samples": 414,
+        "threshold": 0.45,
+        "threshold_selection": {
+          "threshold": 0.45,
+          "micro_f1": 0.166101
+        },
+        "ingredient": {
+          "micro_f1": 0.166101,
+          "micro_precision": 0.112555,
+          "micro_recall": 0.316826,
+          "macro_f1_main": 0.091169,
+          "num_classes_main": 91,
+          "macro_f1_auxiliary": 0.082964,
+          "num_classes_auxiliary": 100,
+          "macro_f1_unseen": 0.0,
+          "num_classes_unseen": 5,
+          "macro_f1": 0.091169,
+          "macro_scope": "main",
+          "macro_num_classes": 91
+        },
+        "micro_f1": 0.166101,
+        "macro_f1": 0.091169,
+        "by_coverage_f1": {
+          "full>=0.99": {
+            "num_samples": 136,
+            "micro_f1": 0.058925,
+            "macro_f1": 0.024458
+          },
+          "incomplete 0.5-0.9": {
+            "num_samples": 51,
+            "micro_f1": 0.194767,
+            "macro_f1": 0.112311
+          },
+          "partial 0.9-0.99": {
+            "num_samples": 220,
+            "micro_f1": 0.171167,
+            "macro_f1": 0.087231
+          },
+          "severe <0.5": {
+            "num_samples": 7,
+            "micro_f1": 0.0,
+            "macro_f1": 0.0
+          }
+        },
+        "item_counts": {
+          "predicted_items_mean": 12.0821,
+          "true_items_mean": 4.2923,
+          "abs_diff_mean": 11.9734,
+          "bias": 7.7899,
+          "num_samples": 414
+        },
+        "regression": {
+          "total_weight_g": {
+            "supervised_space": {
+              "mae": 0.406,
+              "mse": 0.2807,
+              "rmse": 0.5298,
+              "medae": 0.3213,
+              "r2": 0.4304,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 91.1726,
+              "mse": 16965.5971,
+              "rmse": 130.2521,
+              "medae": 60.0133,
+              "r2": 0.3092,
+              "n": 414
+            },
+            "baseline_mean_mae": 119.9242,
+            "baseline_median_mae": 124.3937,
+            "improvement_vs_mean_%": 23.97,
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 67.3376,
+                "mse": 8970.3371,
+                "rmse": 94.7119,
+                "medae": 45.0017,
+                "r2": 0.2536,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 99.1282,
+                "mse": 14329.2741,
+                "rmse": 119.7049,
+                "medae": 104.9593,
+                "r2": 0.3891,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 98.4942,
+                "mse": 20384.7492,
+                "rmse": 142.7752,
+                "medae": 67.7755,
+                "r2": 0.185,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 266.1832,
+                "mse": 84050.5058,
+                "rmse": 289.9147,
+                "medae": 231.7578,
+                "r2": -0.179,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "total_calories_kcal": {
+            "supervised_space": {
+              "mae": 0.5254,
+              "mse": 0.5045,
+              "rmse": 0.7103,
+              "medae": 0.3902,
+              "r2": 0.324,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 121.1508,
+              "mse": 29258.4988,
+              "rmse": 171.0512,
+              "medae": 82.3998,
+              "r2": 0.2985,
+              "n": 414
+            },
+            "baseline_mean_mae": 160.5768,
+            "baseline_median_mae": 169.507,
+            "improvement_vs_mean_%": 24.55,
+            "by_calorie_bucket": {
+              "bucket_1": {
+                "mae": 85.6243,
+                "mse": 14824.9931,
+                "rmse": 121.7579,
+                "medae": 51.3497,
+                "r2": -10.5717,
+                "n": 104,
+                "range": "[-inf, 132.3)"
+              },
+              "bucket_2": {
+                "mae": 78.4792,
+                "mse": 8487.2283,
+                "rmse": 92.1262,
+                "medae": 72.9298,
+                "r2": -4.0478,
+                "n": 103,
+                "range": "[132.3, 269.0)"
+              },
+              "bucket_3": {
+                "mae": 76.7233,
+                "mse": 10444.3236,
+                "rmse": 102.1975,
+                "medae": 60.4727,
+                "r2": -7.4269,
+                "n": 103,
+                "range": "[269.0, 400.0)"
+              },
+              "bucket_4": {
+                "mae": 242.939,
+                "mse": 82896.8208,
+                "rmse": 287.9181,
+                "medae": 214.9077,
+                "r2": -2.5865,
+                "n": 104,
+                "range": "[400.0, inf)"
+              }
+            },
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 101.0346,
+                "mse": 18310.4263,
+                "rmse": 135.316,
+                "medae": 69.2831,
+                "r2": 0.1273,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 153.0627,
+                "mse": 45005.9395,
+                "rmse": 212.146,
+                "medae": 99.8785,
+                "r2": 0.1608,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 127.0198,
+                "mse": 32914.3133,
+                "rmse": 181.423,
+                "medae": 85.3552,
+                "r2": 0.2461,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 95.0257,
+                "mse": 12335.5265,
+                "rmse": 111.0654,
+                "medae": 84.8282,
+                "r2": 0.3087,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "protein_g": {
+            "supervised_space": {
+              "mae": 14.1464,
+              "mse": 449.5292,
+              "rmse": 21.2021,
+              "medae": 8.3937,
+              "r2": -0.1391,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 14.1464,
+              "mse": 449.5292,
+              "rmse": 21.2021,
+              "medae": 8.3937,
+              "r2": -0.1391,
+              "n": 414
+            },
+            "baseline_mean_mae": 15.2233,
+            "baseline_median_mae": 16.5727,
+            "improvement_vs_mean_%": 7.07
+          },
+          "fat_g": {
+            "supervised_space": {
+              "mae": 8.3645,
+              "mse": 161.3155,
+              "rmse": 12.701,
+              "medae": 4.7791,
+              "r2": -0.0242,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 8.3645,
+              "mse": 161.3155,
+              "rmse": 12.701,
+              "medae": 4.7791,
+              "r2": -0.0242,
+              "n": 414
+            },
+            "baseline_mean_mae": 9.6542,
+            "baseline_median_mae": 10.0855,
+            "improvement_vs_mean_%": 13.36
+          },
+          "carbohydrate_g": {
+            "supervised_space": {
+              "mae": 9.9887,
+              "mse": 232.242,
+              "rmse": 15.2395,
+              "medae": 6.0468,
+              "r2": 0.0146,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 9.9887,
+              "mse": 232.242,
+              "rmse": 15.2395,
+              "medae": 6.0468,
+              "r2": 0.0146,
+              "n": 414
+            },
+            "baseline_mean_mae": 11.6326,
+            "baseline_median_mae": 11.1244,
+            "improvement_vs_mean_%": 14.13
+          }
+        }
+      },
+      "micro_f1": 0.166101
+    },
+    {
+      "train": {
+        "loss": 6.495494066292246,
+        "loss_cls": 0.863504340765413,
+        "loss_weight": 0.3608034975871354,
+        "loss_nutrition": 5.271186234300416
+      },
+      "val": {
+        "num_samples": 414,
+        "threshold": 0.55,
+        "threshold_selection": {
+          "threshold": 0.55,
+          "micro_f1": 0.174384
+        },
+        "ingredient": {
+          "micro_f1": 0.174384,
+          "micro_precision": 0.126457,
+          "micro_recall": 0.28081,
+          "macro_f1_main": 0.100784,
+          "num_classes_main": 91,
+          "macro_f1_auxiliary": 0.091713,
+          "num_classes_auxiliary": 100,
+          "macro_f1_unseen": 0.0,
+          "num_classes_unseen": 5,
+          "macro_f1": 0.100784,
+          "macro_scope": "main",
+          "macro_num_classes": 91
+        },
+        "micro_f1": 0.174384,
+        "macro_f1": 0.100784,
+        "by_coverage_f1": {
+          "full>=0.99": {
+            "num_samples": 136,
+            "micro_f1": 0.042895,
+            "macro_f1": 0.02094
+          },
+          "incomplete 0.5-0.9": {
+            "num_samples": 51,
+            "micro_f1": 0.206625,
+            "macro_f1": 0.115168
+          },
+          "partial 0.9-0.99": {
+            "num_samples": 220,
+            "micro_f1": 0.176904,
+            "macro_f1": 0.088104
+          },
+          "severe <0.5": {
+            "num_samples": 7,
+            "micro_f1": 0.0,
+            "macro_f1": 0.0
+          }
+        },
+        "item_counts": {
+          "predicted_items_mean": 9.5314,
+          "true_items_mean": 4.2923,
+          "abs_diff_mean": 9.9734,
+          "bias": 5.2391,
+          "num_samples": 414
+        },
+        "regression": {
+          "total_weight_g": {
+            "supervised_space": {
+              "mae": 0.413,
+              "mse": 0.2728,
+              "rmse": 0.5223,
+              "medae": 0.3417,
+              "r2": 0.4464,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 91.6109,
+              "mse": 15071.7041,
+              "rmse": 122.7669,
+              "medae": 76.3221,
+              "r2": 0.3863,
+              "n": 414
+            },
+            "baseline_mean_mae": 119.9242,
+            "baseline_median_mae": 124.3937,
+            "improvement_vs_mean_%": 23.61,
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 88.6792,
+                "mse": 11936.4517,
+                "rmse": 109.2541,
+                "medae": 82.9473,
+                "r2": 0.0068,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 76.8365,
+                "mse": 10977.0902,
+                "rmse": 104.7716,
+                "medae": 50.7078,
+                "r2": 0.532,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 92.8507,
+                "mse": 16381.6821,
+                "rmse": 127.9909,
+                "medae": 76.0408,
+                "r2": 0.345,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 217.2493,
+                "mse": 64646.6308,
+                "rmse": 254.257,
+                "medae": 223.7635,
+                "r2": 0.0932,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "total_calories_kcal": {
+            "supervised_space": {
+              "mae": 0.5011,
+              "mse": 0.4261,
+              "rmse": 0.6528,
+              "medae": 0.4127,
+              "r2": 0.429,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 124.0716,
+              "mse": 26760.3629,
+              "rmse": 163.5859,
+              "medae": 91.7897,
+              "r2": 0.3584,
+              "n": 414
+            },
+            "baseline_mean_mae": 160.5768,
+            "baseline_median_mae": 169.507,
+            "improvement_vs_mean_%": 22.73,
+            "by_calorie_bucket": {
+              "bucket_1": {
+                "mae": 105.5868,
+                "mse": 21403.8166,
+                "rmse": 146.3004,
+                "medae": 77.8418,
+                "r2": -15.7069,
+                "n": 104,
+                "range": "[-inf, 132.3)"
+              },
+              "bucket_2": {
+                "mae": 116.2645,
+                "mse": 18721.8961,
+                "rmse": 136.828,
+                "medae": 102.4337,
+                "r2": -10.1349,
+                "n": 103,
+                "range": "[132.3, 269.0)"
+              },
+              "bucket_3": {
+                "mae": 86.4334,
+                "mse": 11102.7487,
+                "rmse": 105.3696,
+                "medae": 72.3893,
+                "r2": -7.9581,
+                "n": 103,
+                "range": "[269.0, 400.0)"
+              },
+              "bucket_4": {
+                "mae": 187.5649,
+                "mse": 55585.1434,
+                "rmse": 235.765,
+                "medae": 181.834,
+                "r2": -1.4049,
+                "n": 104,
+                "range": "[400.0, inf)"
+              }
+            },
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 111.6424,
+                "mse": 20130.967,
+                "rmse": 141.8836,
+                "medae": 100.0241,
+                "r2": 0.0406,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 145.9128,
+                "mse": 36219.9339,
+                "rmse": 190.3154,
+                "medae": 101.441,
+                "r2": 0.3246,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 126.3706,
+                "mse": 28660.1841,
+                "rmse": 169.2932,
+                "medae": 85.4095,
+                "r2": 0.3435,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 134.1744,
+                "mse": 26931.6578,
+                "rmse": 164.1087,
+                "medae": 98.4352,
+                "r2": -0.5094,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "protein_g": {
+            "supervised_space": {
+              "mae": 13.1764,
+              "mse": 379.2318,
+              "rmse": 19.4739,
+              "medae": 8.5307,
+              "r2": 0.039,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 13.1764,
+              "mse": 379.2318,
+              "rmse": 19.4739,
+              "medae": 8.5307,
+              "r2": 0.039,
+              "n": 414
+            },
+            "baseline_mean_mae": 15.2233,
+            "baseline_median_mae": 16.5727,
+            "improvement_vs_mean_%": 13.45
+          },
+          "fat_g": {
+            "supervised_space": {
+              "mae": 7.9698,
+              "mse": 134.74,
+              "rmse": 11.6078,
+              "medae": 5.268,
+              "r2": 0.1445,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 7.9698,
+              "mse": 134.74,
+              "rmse": 11.6078,
+              "medae": 5.268,
+              "r2": 0.1445,
+              "n": 414
+            },
+            "baseline_mean_mae": 9.6542,
+            "baseline_median_mae": 10.0855,
+            "improvement_vs_mean_%": 17.45
+          },
+          "carbohydrate_g": {
+            "supervised_space": {
+              "mae": 10.1302,
+              "mse": 215.7728,
+              "rmse": 14.6892,
+              "medae": 7.1814,
+              "r2": 0.0845,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 10.1302,
+              "mse": 215.7728,
+              "rmse": 14.6892,
+              "medae": 7.1814,
+              "r2": 0.0845,
+              "n": 414
+            },
+            "baseline_mean_mae": 11.6326,
+            "baseline_median_mae": 11.1244,
+            "improvement_vs_mean_%": 12.92
+          }
+        }
+      },
+      "micro_f1": 0.174384
+    },
+    {
+      "train": {
+        "loss": 6.036030690623105,
+        "loss_cls": 0.7700726174302495,
+        "loss_weight": 0.3227936120893427,
+        "loss_nutrition": 4.943164436301173
+      },
+      "val": {
+        "num_samples": 414,
+        "threshold": 0.8,
+        "threshold_selection": {
+          "threshold": 0.8,
+          "micro_f1": 0.183565
+        },
+        "ingredient": {
+          "micro_f1": 0.183565,
+          "micro_precision": 0.144141,
+          "micro_recall": 0.252673,
+          "macro_f1_main": 0.087531,
+          "num_classes_main": 91,
+          "macro_f1_auxiliary": 0.079653,
+          "num_classes_auxiliary": 100,
+          "macro_f1_unseen": 0.0,
+          "num_classes_unseen": 5,
+          "macro_f1": 0.087531,
+          "macro_scope": "main",
+          "macro_num_classes": 91
+        },
+        "micro_f1": 0.183565,
+        "macro_f1": 0.087531,
+        "by_coverage_f1": {
+          "full>=0.99": {
+            "num_samples": 136,
+            "micro_f1": 0.013201,
+            "macro_f1": 0.005432
+          },
+          "incomplete 0.5-0.9": {
+            "num_samples": 51,
+            "micro_f1": 0.214425,
+            "macro_f1": 0.119169
+          },
+          "partial 0.9-0.99": {
+            "num_samples": 220,
+            "micro_f1": 0.189913,
+            "macro_f1": 0.083091
+          },
+          "severe <0.5": {
+            "num_samples": 7,
+            "micro_f1": 0.0,
+            "macro_f1": 0.0
+          }
+        },
+        "item_counts": {
+          "predicted_items_mean": 7.5242,
+          "true_items_mean": 4.2923,
+          "abs_diff_mean": 8.1304,
+          "bias": 3.2319,
+          "num_samples": 414
+        },
+        "regression": {
+          "total_weight_g": {
+            "supervised_space": {
+              "mae": 0.4017,
+              "mse": 0.2602,
+              "rmse": 0.5101,
+              "medae": 0.3119,
+              "r2": 0.472,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 93.285,
+              "mse": 15527.5529,
+              "rmse": 124.6096,
+              "medae": 74.978,
+              "r2": 0.3677,
+              "n": 414
+            },
+            "baseline_mean_mae": 119.9242,
+            "baseline_median_mae": 124.3937,
+            "improvement_vs_mean_%": 22.21,
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 92.448,
+                "mse": 13237.8057,
+                "rmse": 115.0557,
+                "medae": 81.5834,
+                "r2": -0.1015,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 76.1276,
+                "mse": 9682.3188,
+                "rmse": 98.3988,
+                "medae": 58.5146,
+                "r2": 0.5872,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 94.8253,
+                "mse": 17349.2466,
+                "rmse": 131.7165,
+                "medae": 72.9872,
+                "r2": 0.3064,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 186.1399,
+                "mse": 45347.5461,
+                "rmse": 212.9496,
+                "medae": 163.5385,
+                "r2": 0.3639,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "total_calories_kcal": {
+            "supervised_space": {
+              "mae": 0.4225,
+              "mse": 0.3035,
+              "rmse": 0.5509,
+              "medae": 0.3462,
+              "r2": 0.5933,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 107.4068,
+              "mse": 23032.5704,
+              "rmse": 151.7649,
+              "medae": 73.5479,
+              "r2": 0.4478,
+              "n": 414
+            },
+            "baseline_mean_mae": 160.5768,
+            "baseline_median_mae": 169.507,
+            "improvement_vs_mean_%": 33.11,
+            "by_calorie_bucket": {
+              "bucket_1": {
+                "mae": 60.6384,
+                "mse": 7676.0304,
+                "rmse": 87.613,
+                "medae": 40.266,
+                "r2": -4.9916,
+                "n": 104,
+                "range": "[-inf, 132.3)"
+              },
+              "bucket_2": {
+                "mae": 79.0353,
+                "mse": 10580.2962,
+                "rmse": 102.8606,
+                "medae": 61.7834,
+                "r2": -5.2927,
+                "n": 103,
+                "range": "[132.3, 269.0)"
+              },
+              "bucket_3": {
+                "mae": 97.7419,
+                "mse": 13981.5669,
+                "rmse": 118.2437,
+                "medae": 88.3975,
+                "r2": -10.2808,
+                "n": 103,
+                "range": "[269.0, 400.0)"
+              },
+              "bucket_4": {
+                "mae": 191.8458,
+                "mse": 59685.6259,
+                "rmse": 244.3064,
+                "medae": 177.7841,
+                "r2": -1.5823,
+                "n": 104,
+                "range": "[400.0, inf)"
+              }
+            },
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 82.6726,
+                "mse": 13338.6818,
+                "rmse": 115.4932,
+                "medae": 59.7915,
+                "r2": 0.3643,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 126.5854,
+                "mse": 31296.7587,
+                "rmse": 176.9089,
+                "medae": 85.5517,
+                "r2": 0.4164,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 118.6051,
+                "mse": 27392.6992,
+                "rmse": 165.5074,
+                "medae": 86.8175,
+                "r2": 0.3726,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 96.2797,
+                "mse": 14127.8463,
+                "rmse": 118.8606,
+                "medae": 99.6437,
+                "r2": 0.2082,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "protein_g": {
+            "supervised_space": {
+              "mae": 11.9469,
+              "mse": 349.2665,
+              "rmse": 18.6887,
+              "medae": 6.5131,
+              "r2": 0.1149,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 11.9469,
+              "mse": 349.2665,
+              "rmse": 18.6887,
+              "medae": 6.5131,
+              "r2": 0.1149,
+              "n": 414
+            },
+            "baseline_mean_mae": 15.2233,
+            "baseline_median_mae": 16.5727,
+            "improvement_vs_mean_%": 21.52
+          },
+          "fat_g": {
+            "supervised_space": {
+              "mae": 7.3923,
+              "mse": 132.5948,
+              "rmse": 11.515,
+              "medae": 4.2931,
+              "r2": 0.1581,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 7.3923,
+              "mse": 132.5948,
+              "rmse": 11.515,
+              "medae": 4.2931,
+              "r2": 0.1581,
+              "n": 414
+            },
+            "baseline_mean_mae": 9.6542,
+            "baseline_median_mae": 10.0855,
+            "improvement_vs_mean_%": 23.43
+          },
+          "carbohydrate_g": {
+            "supervised_space": {
+              "mae": 9.6717,
+              "mse": 196.3571,
+              "rmse": 14.0127,
+              "medae": 6.7087,
+              "r2": 0.1669,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 9.6717,
+              "mse": 196.3571,
+              "rmse": 14.0127,
+              "medae": 6.7087,
+              "r2": 0.1669,
+              "n": 414
+            },
+            "baseline_mean_mae": 11.6326,
+            "baseline_median_mae": 11.1244,
+            "improvement_vs_mean_%": 16.86
+          }
+        }
+      },
+      "micro_f1": 0.183565
+    },
+    {
+      "train": {
+        "loss": 5.716336588863637,
+        "loss_cls": 0.7456482319723754,
+        "loss_weight": 0.29029387533282297,
+        "loss_nutrition": 4.680394504904441
+      },
+      "val": {
+        "num_samples": 414,
+        "threshold": 0.8,
+        "threshold_selection": {
+          "threshold": 0.8,
+          "micro_f1": 0.152039
+        },
+        "ingredient": {
+          "micro_f1": 0.152039,
+          "micro_precision": 0.128705,
+          "micro_recall": 0.185706,
+          "macro_f1_main": 0.087843,
+          "num_classes_main": 91,
+          "macro_f1_auxiliary": 0.079937,
+          "num_classes_auxiliary": 100,
+          "macro_f1_unseen": 0.0,
+          "num_classes_unseen": 5,
+          "macro_f1": 0.087843,
+          "macro_scope": "main",
+          "macro_num_classes": 91
+        },
+        "micro_f1": 0.152039,
+        "macro_f1": 0.087843,
+        "by_coverage_f1": {
+          "full>=0.99": {
+            "num_samples": 136,
+            "micro_f1": 0.013289,
+            "macro_f1": 0.008466
+          },
+          "incomplete 0.5-0.9": {
+            "num_samples": 51,
+            "micro_f1": 0.194416,
+            "macro_f1": 0.10238
+          },
+          "partial 0.9-0.99": {
+            "num_samples": 220,
+            "micro_f1": 0.152288,
+            "macro_f1": 0.072981
+          },
+          "severe <0.5": {
+            "num_samples": 7,
+            "micro_f1": 0.153846,
+            "macro_f1": 0.055556
+          }
+        },
+        "item_counts": {
+          "predicted_items_mean": 6.1932,
+          "true_items_mean": 4.2923,
+          "abs_diff_mean": 7.9444,
+          "bias": 1.901,
+          "num_samples": 414
+        },
+        "regression": {
+          "total_weight_g": {
+            "supervised_space": {
+              "mae": 0.34,
+              "mse": 0.1905,
+              "rmse": 0.4365,
+              "medae": 0.2765,
+              "r2": 0.6135,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 78.458,
+              "mse": 14542.2821,
+              "rmse": 120.5914,
+              "medae": 48.1335,
+              "r2": 0.4079,
+              "n": 414
+            },
+            "baseline_mean_mae": 119.9242,
+            "baseline_median_mae": 124.3937,
+            "improvement_vs_mean_%": 34.58,
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 59.4566,
+                "mse": 7035.4637,
+                "rmse": 83.8777,
+                "medae": 40.5174,
+                "r2": 0.4146,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 74.5081,
+                "mse": 9898.3798,
+                "rmse": 99.4906,
+                "medae": 55.2776,
+                "r2": 0.578,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 86.4065,
+                "mse": 18168.9929,
+                "rmse": 134.7924,
+                "medae": 53.5653,
+                "r2": 0.2736,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 226.5935,
+                "mse": 80240.8434,
+                "rmse": 283.2681,
+                "medae": 207.7026,
+                "r2": -0.1256,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "total_calories_kcal": {
+            "supervised_space": {
+              "mae": 0.4338,
+              "mse": 0.3189,
+              "rmse": 0.5647,
+              "medae": 0.3588,
+              "r2": 0.5726,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 110.5467,
+              "mse": 25074.614,
+              "rmse": 158.3497,
+              "medae": 77.1281,
+              "r2": 0.3988,
+              "n": 414
+            },
+            "baseline_mean_mae": 160.5768,
+            "baseline_median_mae": 169.507,
+            "improvement_vs_mean_%": 31.16,
+            "by_calorie_bucket": {
+              "bucket_1": {
+                "mae": 57.9055,
+                "mse": 6319.8878,
+                "rmse": 79.4977,
+                "medae": 47.294,
+                "r2": -3.933,
+                "n": 104,
+                "range": "[-inf, 132.3)"
+              },
+              "bucket_2": {
+                "mae": 73.3371,
+                "mse": 10085.9539,
+                "rmse": 100.4288,
+                "medae": 45.893,
+                "r2": -4.9987,
+                "n": 103,
+                "range": "[132.3, 269.0)"
+              },
+              "bucket_3": {
+                "mae": 93.1398,
+                "mse": 13020.6689,
+                "rmse": 114.1081,
+                "medae": 80.9198,
+                "r2": -9.5055,
+                "n": 103,
+                "range": "[269.0, 400.0)"
+              },
+              "bucket_4": {
+                "mae": 217.2791,
+                "mse": 70611.9206,
+                "rmse": 265.729,
+                "medae": 194.983,
+                "r2": -2.055,
+                "n": 104,
+                "range": "[400.0, inf)"
+              }
+            },
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 78.4216,
+                "mse": 11443.6776,
+                "rmse": 106.9751,
+                "medae": 51.9377,
+                "r2": 0.4546,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 133.4475,
+                "mse": 31979.2952,
+                "rmse": 178.8276,
+                "medae": 101.3349,
+                "r2": 0.4037,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 124.7042,
+                "mse": 32029.6389,
+                "rmse": 178.9683,
+                "medae": 86.2507,
+                "r2": 0.2663,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 122.8922,
+                "mse": 21012.2072,
+                "rmse": 144.9559,
+                "medae": 137.5723,
+                "r2": -0.1776,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "protein_g": {
+            "supervised_space": {
+              "mae": 11.5828,
+              "mse": 334.7021,
+              "rmse": 18.2949,
+              "medae": 6.8714,
+              "r2": 0.1518,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 11.5828,
+              "mse": 334.7021,
+              "rmse": 18.2949,
+              "medae": 6.8714,
+              "r2": 0.1518,
+              "n": 414
+            },
+            "baseline_mean_mae": 15.2233,
+            "baseline_median_mae": 16.5727,
+            "improvement_vs_mean_%": 23.91
+          },
+          "fat_g": {
+            "supervised_space": {
+              "mae": 7.4003,
+              "mse": 124.1044,
+              "rmse": 11.1402,
+              "medae": 4.478,
+              "r2": 0.212,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 7.4003,
+              "mse": 124.1044,
+              "rmse": 11.1402,
+              "medae": 4.478,
+              "r2": 0.212,
+              "n": 414
+            },
+            "baseline_mean_mae": 9.6542,
+            "baseline_median_mae": 10.0855,
+            "improvement_vs_mean_%": 23.35
+          },
+          "carbohydrate_g": {
+            "supervised_space": {
+              "mae": 9.9556,
+              "mse": 193.4669,
+              "rmse": 13.9092,
+              "medae": 7.1306,
+              "r2": 0.1791,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 9.9556,
+              "mse": 193.4669,
+              "rmse": 13.9092,
+              "medae": 7.1306,
+              "r2": 0.1791,
+              "n": 414
+            },
+            "baseline_mean_mae": 11.6326,
+            "baseline_median_mae": 11.1244,
+            "improvement_vs_mean_%": 14.42
+          }
+        }
+      },
+      "micro_f1": 0.152039
+    },
+    {
+      "train": {
+        "loss": 5.33536038468086,
+        "loss_cls": 0.6776261625538992,
+        "loss_weight": 0.28096712800659,
+        "loss_nutrition": 4.376767052453843
+      },
+      "val": {
+        "num_samples": 414,
+        "threshold": 0.9,
+        "threshold_selection": {
+          "threshold": 0.9,
+          "micro_f1": 0.182879
+        },
+        "ingredient": {
+          "micro_f1": 0.182879,
+          "micro_precision": 0.145172,
+          "micro_recall": 0.247046,
+          "macro_f1_main": 0.094241,
+          "num_classes_main": 91,
+          "macro_f1_auxiliary": 0.08576,
+          "num_classes_auxiliary": 100,
+          "macro_f1_unseen": 0.0,
+          "num_classes_unseen": 5,
+          "macro_f1": 0.094241,
+          "macro_scope": "main",
+          "macro_num_classes": 91
+        },
+        "micro_f1": 0.182879,
+        "macro_f1": 0.094241,
+        "by_coverage_f1": {
+          "full>=0.99": {
+            "num_samples": 136,
+            "micro_f1": 0.013378,
+            "macro_f1": 0.009201
+          },
+          "incomplete 0.5-0.9": {
+            "num_samples": 51,
+            "micro_f1": 0.230576,
+            "macro_f1": 0.122734
+          },
+          "partial 0.9-0.99": {
+            "num_samples": 220,
+            "micro_f1": 0.181597,
+            "macro_f1": 0.080111
+          },
+          "severe <0.5": {
+            "num_samples": 7,
+            "micro_f1": 0.0,
+            "macro_f1": 0.0
+          }
+        },
+        "item_counts": {
+          "predicted_items_mean": 7.3043,
+          "true_items_mean": 4.2923,
+          "abs_diff_mean": 7.8575,
+          "bias": 3.0121,
+          "num_samples": 414
+        },
+        "regression": {
+          "total_weight_g": {
+            "supervised_space": {
+              "mae": 0.3267,
+              "mse": 0.1895,
+              "rmse": 0.4353,
+              "medae": 0.2582,
+              "r2": 0.6155,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 71.1768,
+              "mse": 12492.5668,
+              "rmse": 111.7702,
+              "medae": 48.9086,
+              "r2": 0.4913,
+              "n": 414
+            },
+            "baseline_mean_mae": 119.9242,
+            "baseline_median_mae": 124.3937,
+            "improvement_vs_mean_%": 40.65,
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 55.0274,
+                "mse": 6503.5057,
+                "rmse": 80.6443,
+                "medae": 38.3088,
+                "r2": 0.4588,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 69.3836,
+                "mse": 8123.5192,
+                "rmse": 90.1306,
+                "medae": 56.0484,
+                "r2": 0.6537,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 76.7025,
+                "mse": 14614.4473,
+                "rmse": 120.8902,
+                "medae": 54.5182,
+                "r2": 0.4157,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 224.3363,
+                "mse": 93995.4325,
+                "rmse": 306.5867,
+                "medae": 138.3713,
+                "r2": -0.3185,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "total_calories_kcal": {
+            "supervised_space": {
+              "mae": 0.4462,
+              "mse": 0.3102,
+              "rmse": 0.557,
+              "medae": 0.3739,
+              "r2": 0.5843,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 114.2499,
+              "mse": 27538.1722,
+              "rmse": 165.9463,
+              "medae": 74.1834,
+              "r2": 0.3398,
+              "n": 414
+            },
+            "baseline_mean_mae": 160.5768,
+            "baseline_median_mae": 169.507,
+            "improvement_vs_mean_%": 28.85,
+            "by_calorie_bucket": {
+              "bucket_1": {
+                "mae": 47.4709,
+                "mse": 4466.2113,
+                "rmse": 66.8297,
+                "medae": 31.7993,
+                "r2": -2.4861,
+                "n": 104,
+                "range": "[-inf, 132.3)"
+              },
+              "bucket_2": {
+                "mae": 62.2327,
+                "mse": 5713.4143,
+                "rmse": 75.5871,
+                "medae": 55.9962,
+                "r2": -2.3981,
+                "n": 103,
+                "range": "[132.3, 269.0)"
+              },
+              "bucket_3": {
+                "mae": 92.3348,
+                "mse": 12313.7433,
+                "rmse": 110.9673,
+                "medae": 94.1725,
+                "r2": -8.9352,
+                "n": 103,
+                "range": "[269.0, 400.0)"
+              },
+              "bucket_4": {
+                "mae": 254.2502,
+                "mse": 87303.0776,
+                "rmse": 295.4709,
+                "medae": 229.1339,
+                "r2": -2.7771,
+                "n": 104,
+                "range": "[400.0, inf)"
+              }
+            },
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 78.0149,
+                "mse": 12205.3946,
+                "rmse": 110.478,
+                "medae": 52.0189,
+                "r2": 0.4183,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 142.8502,
+                "mse": 37111.6127,
+                "rmse": 192.6437,
+                "medae": 99.3762,
+                "r2": 0.308,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 130.4264,
+                "mse": 35287.6124,
+                "rmse": 187.85,
+                "medae": 93.955,
+                "r2": 0.1917,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 101.4661,
+                "mse": 12128.9478,
+                "rmse": 110.1315,
+                "medae": 102.269,
+                "r2": 0.3202,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "protein_g": {
+            "supervised_space": {
+              "mae": 10.7189,
+              "mse": 285.3586,
+              "rmse": 16.8926,
+              "medae": 6.5559,
+              "r2": 0.2769,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 10.7189,
+              "mse": 285.3586,
+              "rmse": 16.8926,
+              "medae": 6.5559,
+              "r2": 0.2769,
+              "n": 414
+            },
+            "baseline_mean_mae": 15.2233,
+            "baseline_median_mae": 16.5727,
+            "improvement_vs_mean_%": 29.59
+          },
+          "fat_g": {
+            "supervised_space": {
+              "mae": 6.6361,
+              "mse": 97.2405,
+              "rmse": 9.8611,
+              "medae": 4.1646,
+              "r2": 0.3826,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 6.6361,
+              "mse": 97.2405,
+              "rmse": 9.8611,
+              "medae": 4.1646,
+              "r2": 0.3826,
+              "n": 414
+            },
+            "baseline_mean_mae": 9.6542,
+            "baseline_median_mae": 10.0855,
+            "improvement_vs_mean_%": 31.26
+          },
+          "carbohydrate_g": {
+            "supervised_space": {
+              "mae": 8.5518,
+              "mse": 171.3037,
+              "rmse": 13.0883,
+              "medae": 5.3905,
+              "r2": 0.2732,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 8.5518,
+              "mse": 171.3037,
+              "rmse": 13.0883,
+              "medae": 5.3905,
+              "r2": 0.2732,
+              "n": 414
+            },
+            "baseline_mean_mae": 11.6326,
+            "baseline_median_mae": 11.1244,
+            "improvement_vs_mean_%": 26.48
+          }
+        }
+      },
+      "micro_f1": 0.182879
+    },
+    {
+      "train": {
+        "loss": 5.049512003302268,
+        "loss_cls": 0.6147578556928704,
+        "loss_weight": 0.25658016545431955,
+        "loss_nutrition": 4.178173986431673
+      },
+      "val": {
+        "num_samples": 414,
+        "threshold": 0.9,
+        "threshold_selection": {
+          "threshold": 0.9,
+          "micro_f1": 0.158888
+        },
+        "ingredient": {
+          "micro_f1": 0.158888,
+          "micro_precision": 0.148748,
+          "micro_recall": 0.170512,
+          "macro_f1_main": 0.087488,
+          "num_classes_main": 91,
+          "macro_f1_auxiliary": 0.079614,
+          "num_classes_auxiliary": 100,
+          "macro_f1_unseen": 0.0,
+          "num_classes_unseen": 5,
+          "macro_f1": 0.087488,
+          "macro_scope": "main",
+          "macro_num_classes": 91
+        },
+        "micro_f1": 0.158888,
+        "macro_f1": 0.087488,
+        "by_coverage_f1": {
+          "full>=0.99": {
+            "num_samples": 136,
+            "micro_f1": 0.006873,
+            "macro_f1": 0.006897
+          },
+          "incomplete 0.5-0.9": {
+            "num_samples": 51,
+            "micro_f1": 0.199224,
+            "macro_f1": 0.10624
+          },
+          "partial 0.9-0.99": {
+            "num_samples": 220,
+            "micro_f1": 0.164354,
+            "macro_f1": 0.073935
+          },
+          "severe <0.5": {
+            "num_samples": 7,
+            "micro_f1": 0.0,
+            "macro_f1": 0.0
+          }
+        },
+        "item_counts": {
+          "predicted_items_mean": 4.9203,
+          "true_items_mean": 4.2923,
+          "abs_diff_mean": 6.5362,
+          "bias": 0.628,
+          "num_samples": 414
+        },
+        "regression": {
+          "total_weight_g": {
+            "supervised_space": {
+              "mae": 0.3502,
+              "mse": 0.2033,
+              "rmse": 0.4509,
+              "medae": 0.2913,
+              "r2": 0.5874,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 76.7089,
+              "mse": 14283.3174,
+              "rmse": 119.5128,
+              "medae": 47.9172,
+              "r2": 0.4184,
+              "n": 414
+            },
+            "baseline_mean_mae": 119.9242,
+            "baseline_median_mae": 124.3937,
+            "improvement_vs_mean_%": 36.04,
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 56.0076,
+                "mse": 7104.1699,
+                "rmse": 84.2862,
+                "medae": 33.1625,
+                "r2": 0.4089,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 79.3152,
+                "mse": 11491.9274,
+                "rmse": 107.2004,
+                "medae": 50.4911,
+                "r2": 0.5101,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 83.1621,
+                "mse": 16443.1956,
+                "rmse": 128.231,
+                "medae": 53.3389,
+                "r2": 0.3426,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 257.1018,
+                "mse": 106219.2801,
+                "rmse": 325.913,
+                "medae": 316.0344,
+                "r2": -0.49,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "total_calories_kcal": {
+            "supervised_space": {
+              "mae": 0.4559,
+              "mse": 0.3332,
+              "rmse": 0.5772,
+              "medae": 0.3633,
+              "r2": 0.5535,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 111.3693,
+              "mse": 24646.7129,
+              "rmse": 156.9927,
+              "medae": 76.0964,
+              "r2": 0.4091,
+              "n": 414
+            },
+            "baseline_mean_mae": 160.5768,
+            "baseline_median_mae": 169.507,
+            "improvement_vs_mean_%": 30.64,
+            "by_calorie_bucket": {
+              "bucket_1": {
+                "mae": 39.2146,
+                "mse": 3760.0292,
+                "rmse": 61.3191,
+                "medae": 23.5194,
+                "r2": -1.9349,
+                "n": 104,
+                "range": "[-inf, 132.3)"
+              },
+              "bucket_2": {
+                "mae": 71.4612,
+                "mse": 7574.8919,
+                "rmse": 87.0339,
+                "medae": 65.6384,
+                "r2": -3.5052,
+                "n": 103,
+                "range": "[132.3, 269.0)"
+              },
+              "bucket_3": {
+                "mae": 117.2922,
+                "mse": 19263.2693,
+                "rmse": 138.7922,
+                "medae": 118.0405,
+                "r2": -14.5423,
+                "n": 103,
+                "range": "[269.0, 400.0)"
+              },
+              "bucket_4": {
+                "mae": 217.1823,
+                "mse": 67772.745,
+                "rmse": 260.332,
+                "medae": 206.9562,
+                "r2": -1.9322,
+                "n": 104,
+                "range": "[400.0, inf)"
+              }
+            },
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 69.9685,
+                "mse": 9803.6308,
+                "rmse": 99.0133,
+                "medae": 46.3859,
+                "r2": 0.5328,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 148.1872,
+                "mse": 37578.5971,
+                "rmse": 193.852,
+                "medae": 112.1366,
+                "r2": 0.2993,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 129.2899,
+                "mse": 31296.4098,
+                "rmse": 176.9079,
+                "medae": 92.4411,
+                "r2": 0.2831,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 84.2629,
+                "mse": 9818.1037,
+                "rmse": 99.0863,
+                "medae": 83.3516,
+                "r2": 0.4497,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "protein_g": {
+            "supervised_space": {
+              "mae": 10.5096,
+              "mse": 272.9239,
+              "rmse": 16.5204,
+              "medae": 6.6656,
+              "r2": 0.3084,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 10.5096,
+              "mse": 272.9239,
+              "rmse": 16.5204,
+              "medae": 6.6656,
+              "r2": 0.3084,
+              "n": 414
+            },
+            "baseline_mean_mae": 15.2233,
+            "baseline_median_mae": 16.5727,
+            "improvement_vs_mean_%": 30.96
+          },
+          "fat_g": {
+            "supervised_space": {
+              "mae": 6.4419,
+              "mse": 93.2392,
+              "rmse": 9.656,
+              "medae": 4.0014,
+              "r2": 0.408,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 6.4419,
+              "mse": 93.2392,
+              "rmse": 9.656,
+              "medae": 4.0014,
+              "r2": 0.408,
+              "n": 414
+            },
+            "baseline_mean_mae": 9.6542,
+            "baseline_median_mae": 10.0855,
+            "improvement_vs_mean_%": 33.27
+          },
+          "carbohydrate_g": {
+            "supervised_space": {
+              "mae": 8.406,
+              "mse": 169.3823,
+              "rmse": 13.0147,
+              "medae": 4.9062,
+              "r2": 0.2813,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 8.406,
+              "mse": 169.3823,
+              "rmse": 13.0147,
+              "medae": 4.9062,
+              "r2": 0.2813,
+              "n": 414
+            },
+            "baseline_mean_mae": 11.6326,
+            "baseline_median_mae": 11.1244,
+            "improvement_vs_mean_%": 27.74
+          }
+        }
+      },
+      "micro_f1": 0.158888
+    },
+    {
+      "train": {
+        "loss": 4.8262212001125055,
+        "loss_cls": 0.5844402024450722,
+        "loss_weight": 0.24790138378420684,
+        "loss_nutrition": 3.9938796151897864
+      },
+      "val": {
+        "num_samples": 414,
+        "threshold": 0.85,
+        "threshold_selection": {
+          "threshold": 0.85,
+          "micro_f1": 0.181453
+        },
+        "ingredient": {
+          "micro_f1": 0.181453,
+          "micro_precision": 0.150482,
+          "micro_recall": 0.228475,
+          "macro_f1_main": 0.106191,
+          "num_classes_main": 91,
+          "macro_f1_auxiliary": 0.096634,
+          "num_classes_auxiliary": 100,
+          "macro_f1_unseen": 0.0,
+          "num_classes_unseen": 5,
+          "macro_f1": 0.106191,
+          "macro_scope": "main",
+          "macro_num_classes": 91
+        },
+        "micro_f1": 0.181453,
+        "macro_f1": 0.106191,
+        "by_coverage_f1": {
+          "full>=0.99": {
+            "num_samples": 136,
+            "micro_f1": 0.042105,
+            "macro_f1": 0.014652
+          },
+          "incomplete 0.5-0.9": {
+            "num_samples": 51,
+            "micro_f1": 0.210419,
+            "macro_f1": 0.117804
+          },
+          "partial 0.9-0.99": {
+            "num_samples": 220,
+            "micro_f1": 0.185799,
+            "macro_f1": 0.084927
+          },
+          "severe <0.5": {
+            "num_samples": 7,
+            "micro_f1": 0.0,
+            "macro_f1": 0.0
+          }
+        },
+        "item_counts": {
+          "predicted_items_mean": 6.5169,
+          "true_items_mean": 4.2923,
+          "abs_diff_mean": 7.4517,
+          "bias": 2.2246,
+          "num_samples": 414
+        },
+        "regression": {
+          "total_weight_g": {
+            "supervised_space": {
+              "mae": 0.351,
+              "mse": 0.2063,
+              "rmse": 0.4542,
+              "medae": 0.2727,
+              "r2": 0.5815,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 86.5278,
+              "mse": 14916.1546,
+              "rmse": 122.1317,
+              "medae": 60.3356,
+              "r2": 0.3926,
+              "n": 414
+            },
+            "baseline_mean_mae": 119.9242,
+            "baseline_median_mae": 124.3937,
+            "improvement_vs_mean_%": 27.85,
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 64.6451,
+                "mse": 7991.3342,
+                "rmse": 89.3943,
+                "medae": 41.282,
+                "r2": 0.335,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 73.9538,
+                "mse": 9651.6041,
+                "rmse": 98.2426,
+                "medae": 55.1007,
+                "r2": 0.5885,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 99.9553,
+                "mse": 19078.8904,
+                "rmse": 138.1264,
+                "medae": 79.9061,
+                "r2": 0.2372,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 181.2826,
+                "mse": 56982.6922,
+                "rmse": 238.7105,
+                "medae": 115.6138,
+                "r2": 0.2007,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "total_calories_kcal": {
+            "supervised_space": {
+              "mae": 0.4411,
+              "mse": 0.3425,
+              "rmse": 0.5852,
+              "medae": 0.3427,
+              "r2": 0.5411,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 120.1108,
+              "mse": 25219.0694,
+              "rmse": 158.8051,
+              "medae": 93.6571,
+              "r2": 0.3954,
+              "n": 414
+            },
+            "baseline_mean_mae": 160.5768,
+            "baseline_median_mae": 169.507,
+            "improvement_vs_mean_%": 25.2,
+            "by_calorie_bucket": {
+              "bucket_1": {
+                "mae": 94.584,
+                "mse": 20592.1036,
+                "rmse": 143.4995,
+                "medae": 62.4551,
+                "r2": -15.0733,
+                "n": 104,
+                "range": "[-inf, 132.3)"
+              },
+              "bucket_2": {
+                "mae": 115.2449,
+                "mse": 22549.857,
+                "rmse": 150.1661,
+                "medae": 80.5934,
+                "r2": -12.4116,
+                "n": 103,
+                "range": "[132.3, 269.0)"
+              },
+              "bucket_3": {
+                "mae": 133.077,
+                "mse": 24862.9725,
+                "rmse": 157.68,
+                "medae": 115.4527,
+                "r2": -19.0603,
+                "n": 103,
+                "range": "[269.0, 400.0)"
+              },
+              "bucket_4": {
+                "mae": 137.615,
+                "mse": 32842.2549,
+                "rmse": 181.2243,
+                "medae": 110.2946,
+                "r2": -0.4209,
+                "n": 104,
+                "range": "[400.0, inf)"
+              }
+            },
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 92.5625,
+                "mse": 15147.0783,
+                "rmse": 123.0735,
+                "medae": 74.5072,
+                "r2": 0.2781,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 99.1947,
+                "mse": 16712.4553,
+                "rmse": 129.2767,
+                "medae": 78.1184,
+                "r2": 0.6884,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 141.2971,
+                "mse": 33158.2933,
+                "rmse": 182.0942,
+                "medae": 115.6541,
+                "r2": 0.2405,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 141.8652,
+                "mse": 33361.761,
+                "rmse": 182.652,
+                "medae": 97.0474,
+                "r2": -0.8698,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "protein_g": {
+            "supervised_space": {
+              "mae": 9.9585,
+              "mse": 235.6997,
+              "rmse": 15.3525,
+              "medae": 6.5833,
+              "r2": 0.4027,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 9.9585,
+              "mse": 235.6997,
+              "rmse": 15.3525,
+              "medae": 6.5833,
+              "r2": 0.4027,
+              "n": 414
+            },
+            "baseline_mean_mae": 15.2233,
+            "baseline_median_mae": 16.5727,
+            "improvement_vs_mean_%": 34.58
+          },
+          "fat_g": {
+            "supervised_space": {
+              "mae": 6.6932,
+              "mse": 92.4143,
+              "rmse": 9.6132,
+              "medae": 4.4047,
+              "r2": 0.4132,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 6.6932,
+              "mse": 92.4143,
+              "rmse": 9.6132,
+              "medae": 4.4047,
+              "r2": 0.4132,
+              "n": 414
+            },
+            "baseline_mean_mae": 9.6542,
+            "baseline_median_mae": 10.0855,
+            "improvement_vs_mean_%": 30.67
+          },
+          "carbohydrate_g": {
+            "supervised_space": {
+              "mae": 9.0303,
+              "mse": 155.3224,
+              "rmse": 12.4628,
+              "medae": 7.0632,
+              "r2": 0.341,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 9.0303,
+              "mse": 155.3224,
+              "rmse": 12.4628,
+              "medae": 7.0632,
+              "r2": 0.341,
+              "n": 414
+            },
+            "baseline_mean_mae": 11.6326,
+            "baseline_median_mae": 11.1244,
+            "improvement_vs_mean_%": 22.37
+          }
+        }
+      },
+      "micro_f1": 0.181453
+    },
+    {
+      "train": {
+        "loss": 4.569600522977048,
+        "loss_cls": 0.5549785005067331,
+        "loss_weight": 0.2280012408671367,
+        "loss_nutrition": 3.786620760902163
+      },
+      "val": {
+        "num_samples": 414,
+        "threshold": 0.85,
+        "threshold_selection": {
+          "threshold": 0.85,
+          "micro_f1": 0.170868
+        },
+        "ingredient": {
+          "micro_f1": 0.170868,
+          "micro_precision": 0.141537,
+          "micro_recall": 0.215532,
+          "macro_f1_main": 0.102914,
+          "num_classes_main": 91,
+          "macro_f1_auxiliary": 0.093652,
+          "num_classes_auxiliary": 100,
+          "macro_f1_unseen": 0.0,
+          "num_classes_unseen": 5,
+          "macro_f1": 0.102914,
+          "macro_scope": "main",
+          "macro_num_classes": 91
+        },
+        "micro_f1": 0.170868,
+        "macro_f1": 0.102914,
+        "by_coverage_f1": {
+          "full>=0.99": {
+            "num_samples": 136,
+            "micro_f1": 0.014493,
+            "macro_f1": 0.007407
+          },
+          "incomplete 0.5-0.9": {
+            "num_samples": 51,
+            "micro_f1": 0.199087,
+            "macro_f1": 0.106427
+          },
+          "partial 0.9-0.99": {
+            "num_samples": 220,
+            "micro_f1": 0.175484,
+            "macro_f1": 0.082384
+          },
+          "severe <0.5": {
+            "num_samples": 7,
+            "micro_f1": 0.0,
+            "macro_f1": 0.0
+          }
+        },
+        "item_counts": {
+          "predicted_items_mean": 6.5362,
+          "true_items_mean": 4.2923,
+          "abs_diff_mean": 7.7415,
+          "bias": 2.244,
+          "num_samples": 414
+        },
+        "regression": {
+          "total_weight_g": {
+            "supervised_space": {
+              "mae": 0.3533,
+              "mse": 0.1905,
+              "rmse": 0.4364,
+              "medae": 0.3137,
+              "r2": 0.6135,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 82.6615,
+              "mse": 14089.3632,
+              "rmse": 118.6986,
+              "medae": 56.4469,
+              "r2": 0.4263,
+              "n": 414
+            },
+            "baseline_mean_mae": 119.9242,
+            "baseline_median_mae": 124.3937,
+            "improvement_vs_mean_%": 31.07,
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 67.3624,
+                "mse": 9281.8408,
+                "rmse": 96.3423,
+                "medae": 48.8951,
+                "r2": 0.2277,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 75.8161,
+                "mse": 10884.577,
+                "rmse": 104.3292,
+                "medae": 44.5177,
+                "r2": 0.536,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 91.5215,
+                "mse": 16957.6619,
+                "rmse": 130.2216,
+                "medae": 65.5056,
+                "r2": 0.322,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 151.3171,
+                "mse": 40695.2817,
+                "rmse": 201.7307,
+                "medae": 140.564,
+                "r2": 0.4292,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "total_calories_kcal": {
+            "supervised_space": {
+              "mae": 0.4296,
+              "mse": 0.2993,
+              "rmse": 0.5471,
+              "medae": 0.3534,
+              "r2": 0.5989,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 107.1614,
+              "mse": 22619.0657,
+              "rmse": 150.3964,
+              "medae": 80.2878,
+              "r2": 0.4577,
+              "n": 414
+            },
+            "baseline_mean_mae": 160.5768,
+            "baseline_median_mae": 169.507,
+            "improvement_vs_mean_%": 33.26,
+            "by_calorie_bucket": {
+              "bucket_1": {
+                "mae": 48.8709,
+                "mse": 6650.4647,
+                "rmse": 81.5504,
+                "medae": 28.9382,
+                "r2": -4.1911,
+                "n": 104,
+                "range": "[-inf, 132.3)"
+              },
+              "bucket_2": {
+                "mae": 74.9873,
+                "mse": 8785.1422,
+                "rmse": 93.7291,
+                "medae": 68.7875,
+                "r2": -4.225,
+                "n": 103,
+                "range": "[132.3, 269.0)"
+              },
+              "bucket_3": {
+                "mae": 118.1177,
+                "mse": 19424.5329,
+                "rmse": 139.3719,
+                "medae": 108.9192,
+                "r2": -14.6724,
+                "n": 103,
+                "range": "[269.0, 400.0)"
+              },
+              "bucket_4": {
+                "mae": 186.4654,
+                "mse": 55452.3878,
+                "rmse": 235.4833,
+                "medae": 158.602,
+                "r2": -1.3991,
+                "n": 104,
+                "range": "[400.0, inf)"
+              }
+            },
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 71.6794,
+                "mse": 11306.6494,
+                "rmse": 106.3327,
+                "medae": 45.4335,
+                "r2": 0.4611,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 116.7477,
+                "mse": 26729.956,
+                "rmse": 163.493,
+                "medae": 76.2798,
+                "r2": 0.5016,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 127.4543,
+                "mse": 29051.9625,
+                "rmse": 170.4464,
+                "medae": 99.6664,
+                "r2": 0.3346,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 88.9028,
+                "mse": 10275.6238,
+                "rmse": 101.3688,
+                "medae": 80.0095,
+                "r2": 0.4241,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "protein_g": {
+            "supervised_space": {
+              "mae": 9.6865,
+              "mse": 227.0463,
+              "rmse": 15.0681,
+              "medae": 6.5115,
+              "r2": 0.4246,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 9.6865,
+              "mse": 227.0463,
+              "rmse": 15.0681,
+              "medae": 6.5115,
+              "r2": 0.4246,
+              "n": 414
+            },
+            "baseline_mean_mae": 15.2233,
+            "baseline_median_mae": 16.5727,
+            "improvement_vs_mean_%": 36.37
+          },
+          "fat_g": {
+            "supervised_space": {
+              "mae": 6.2284,
+              "mse": 85.1485,
+              "rmse": 9.2276,
+              "medae": 3.8977,
+              "r2": 0.4594,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 6.2284,
+              "mse": 85.1485,
+              "rmse": 9.2276,
+              "medae": 3.8977,
+              "r2": 0.4594,
+              "n": 414
+            },
+            "baseline_mean_mae": 9.6542,
+            "baseline_median_mae": 10.0855,
+            "improvement_vs_mean_%": 35.49
+          },
+          "carbohydrate_g": {
+            "supervised_space": {
+              "mae": 8.1757,
+              "mse": 158.4102,
+              "rmse": 12.5861,
+              "medae": 4.8725,
+              "r2": 0.3279,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 8.1757,
+              "mse": 158.4102,
+              "rmse": 12.5861,
+              "medae": 4.8725,
+              "r2": 0.3279,
+              "n": 414
+            },
+            "baseline_mean_mae": 11.6326,
+            "baseline_median_mae": 11.1244,
+            "improvement_vs_mean_%": 29.72
+          }
+        }
+      },
+      "micro_f1": 0.170868
+    },
+    {
+      "train": {
+        "loss": 4.396779990379784,
+        "loss_cls": 0.49850496385243326,
+        "loss_weight": 0.22827582544399388,
+        "loss_nutrition": 3.669999195226142
+      },
+      "val": {
+        "num_samples": 414,
+        "threshold": 0.95,
+        "threshold_selection": {
+          "threshold": 0.95,
+          "micro_f1": 0.157083
+        },
+        "ingredient": {
+          "micro_f1": 0.157083,
+          "micro_precision": 0.138961,
+          "micro_recall": 0.180642,
+          "macro_f1_main": 0.089132,
+          "num_classes_main": 91,
+          "macro_f1_auxiliary": 0.08111,
+          "num_classes_auxiliary": 100,
+          "macro_f1_unseen": 0.0,
+          "num_classes_unseen": 5,
+          "macro_f1": 0.089132,
+          "macro_scope": "main",
+          "macro_num_classes": 91
+        },
+        "micro_f1": 0.157083,
+        "macro_f1": 0.089132,
+        "by_coverage_f1": {
+          "full>=0.99": {
+            "num_samples": 136,
+            "micro_f1": 0.0,
+            "macro_f1": 0.0
+          },
+          "incomplete 0.5-0.9": {
+            "num_samples": 51,
+            "micro_f1": 0.207107,
+            "macro_f1": 0.101343
+          },
+          "partial 0.9-0.99": {
+            "num_samples": 220,
+            "micro_f1": 0.155816,
+            "macro_f1": 0.071824
+          },
+          "severe <0.5": {
+            "num_samples": 7,
+            "micro_f1": 0.0,
+            "macro_f1": 0.0
+          }
+        },
+        "item_counts": {
+          "predicted_items_mean": 5.5797,
+          "true_items_mean": 4.2923,
+          "abs_diff_mean": 7.4034,
+          "bias": 1.2874,
+          "num_samples": 414
+        },
+        "regression": {
+          "total_weight_g": {
+            "supervised_space": {
+              "mae": 0.341,
+              "mse": 0.1803,
+              "rmse": 0.4246,
+              "medae": 0.2955,
+              "r2": 0.6343,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 78.5064,
+              "mse": 13118.7124,
+              "rmse": 114.5369,
+              "medae": 55.2396,
+              "r2": 0.4658,
+              "n": 414
+            },
+            "baseline_mean_mae": 119.9242,
+            "baseline_median_mae": 124.3937,
+            "improvement_vs_mean_%": 34.54,
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 61.2031,
+                "mse": 6728.0596,
+                "rmse": 82.0247,
+                "medae": 42.3425,
+                "r2": 0.4402,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 62.4782,
+                "mse": 6591.1979,
+                "rmse": 81.1862,
+                "medae": 43.2757,
+                "r2": 0.719,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 88.2347,
+                "mse": 16599.0109,
+                "rmse": 128.8371,
+                "medae": 62.5514,
+                "r2": 0.3364,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 225.7124,
+                "mse": 75456.7625,
+                "rmse": 274.6939,
+                "medae": 241.9739,
+                "r2": -0.0584,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "total_calories_kcal": {
+            "supervised_space": {
+              "mae": 0.4364,
+              "mse": 0.3361,
+              "rmse": 0.5797,
+              "medae": 0.3438,
+              "r2": 0.5496,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 117.3788,
+              "mse": 23960.3482,
+              "rmse": 154.7913,
+              "medae": 91.9749,
+              "r2": 0.4255,
+              "n": 414
+            },
+            "baseline_mean_mae": 160.5768,
+            "baseline_median_mae": 169.507,
+            "improvement_vs_mean_%": 26.9,
+            "by_calorie_bucket": {
+              "bucket_1": {
+                "mae": 95.0187,
+                "mse": 19164.2844,
+                "rmse": 138.4351,
+                "medae": 66.9073,
+                "r2": -13.9588,
+                "n": 104,
+                "range": "[-inf, 132.3)"
+              },
+              "bucket_2": {
+                "mae": 118.8047,
+                "mse": 23096.5606,
+                "rmse": 151.9755,
+                "medae": 94.142,
+                "r2": -12.7368,
+                "n": 103,
+                "range": "[132.3, 269.0)"
+              },
+              "bucket_3": {
+                "mae": 122.3156,
+                "mse": 23191.0603,
+                "rmse": 152.2861,
+                "medae": 94.3259,
+                "r2": -17.7114,
+                "n": 103,
+                "range": "[269.0, 400.0)"
+              },
+              "bucket_4": {
+                "mae": 133.4374,
+                "mse": 30373.7849,
+                "rmse": 174.2808,
+                "medae": 113.9484,
+                "r2": -0.3141,
+                "n": 104,
+                "range": "[400.0, inf)"
+              }
+            },
+            "by_coverage": {
+              "full>=0.99": {
+                "mae": 91.3297,
+                "mse": 14829.7621,
+                "rmse": 121.7775,
+                "medae": 72.4654,
+                "r2": 0.2932,
+                "n": 136,
+                "num_samples": 136
+              },
+              "incomplete 0.5-0.9": {
+                "mae": 90.7144,
+                "mse": 15047.7448,
+                "rmse": 122.6692,
+                "medae": 72.6455,
+                "r2": 0.7194,
+                "n": 51,
+                "num_samples": 51
+              },
+              "partial 0.9-0.99": {
+                "mae": 140.0633,
+                "mse": 31865.3375,
+                "rmse": 178.5086,
+                "medae": 113.0213,
+                "r2": 0.2701,
+                "n": 220,
+                "num_samples": 220
+              },
+              "severe <0.5": {
+                "mae": 104.804,
+                "mse": 17846.755,
+                "rmse": 133.5917,
+                "medae": 91.6053,
+                "r2": -0.0002,
+                "n": 7,
+                "num_samples": 7
+              }
+            }
+          },
+          "protein_g": {
+            "supervised_space": {
+              "mae": 9.631,
+              "mse": 229.2209,
+              "rmse": 15.14,
+              "medae": 6.4694,
+              "r2": 0.4191,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 9.631,
+              "mse": 229.2209,
+              "rmse": 15.14,
+              "medae": 6.4694,
+              "r2": 0.4191,
+              "n": 414
+            },
+            "baseline_mean_mae": 15.2233,
+            "baseline_median_mae": 16.5727,
+            "improvement_vs_mean_%": 36.74
+          },
+          "fat_g": {
+            "supervised_space": {
+              "mae": 6.5825,
+              "mse": 86.3799,
+              "rmse": 9.2941,
+              "medae": 4.7221,
+              "r2": 0.4516,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 6.5825,
+              "mse": 86.3799,
+              "rmse": 9.2941,
+              "medae": 4.7221,
+              "r2": 0.4516,
+              "n": 414
+            },
+            "baseline_mean_mae": 9.6542,
+            "baseline_median_mae": 10.0855,
+            "improvement_vs_mean_%": 31.82
+          },
+          "carbohydrate_g": {
+            "supervised_space": {
+              "mae": 8.8436,
+              "mse": 144.3631,
+              "rmse": 12.0151,
+              "medae": 6.8981,
+              "r2": 0.3875,
+              "n": 414
+            },
+            "original_space": {
+              "mae": 8.8436,
+              "mse": 144.3631,
+              "rmse": 12.0151,
+              "medae": 6.8981,
+              "r2": 0.3875,
+              "n": 414
+            },
+            "baseline_mean_mae": 11.6326,
+            "baseline_median_mae": 11.1244,
+            "improvement_vs_mean_%": 23.98
+          }
+        }
+      },
+      "micro_f1": 0.157083
+    }
+  ],
+  "calibration": {
+    "total_weight_g": {
+      "count": 2338,
+      "mean": 213.5962,
+      "median": 172.0,
+      "min": 5.0,
+      "max": 3051.0
+    },
+    "total_calories_kcal": {
+      "count": 2338,
+      "mean": 247.6716,
+      "median": 195.4,
+      "min": 1.8,
+      "max": 3943.3
+    },
+    "protein_g": {
+      "count": 2338,
+      "mean": 17.2024,
+      "median": 10.3,
+      "min": 0.1,
+      "max": 147.5
+    },
+    "fat_g": {
+      "count": 2338,
+      "mean": 12.3162,
+      "median": 8.4,
+      "min": 0.0,
+      "max": 106.3
+    },
+    "carbohydrate_g": {
+      "count": 2338,
+      "mean": 19.4434,
+      "median": 15.4,
+      "min": 0.0,
+      "max": 844.6
+    }
+  },
+  "checkpoint_dir": "/root/foodlens/FoodLens/checkpoints/nutrition/E8_A2_s42"
+}

@@ -1,0 +1,13 @@
+rc=0
+EXTRACTED
+24815
+test
+train
+19877
+4938
+total 4792
+-rw-rw-rw- 1 root root  964885 Nov 16 19:01 test.jsonl
+-rw-rw-rw- 1 root root 3739304 Nov 16 19:02 train.jsonl
+-rw-rw-rw- 1 root root  199185 Nov 16 19:02 val.jsonl
+2.9G	images
+

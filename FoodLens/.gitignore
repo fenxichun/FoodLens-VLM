@@ -1,0 +1,107 @@
+# =============================================================================
+# FoodLens .gitignore
+#
+# 原则：**目录骨架入库，目录内容不入库**。
+# git 的规则是"父目录被排除后，子文件无法再被重新包含"，所以这里对 data/ 这类
+# 需要保留结构的目录，先忽略其内容（data/raw/*），再显式放回目录本体与 .gitkeep。
+# =============================================================================
+
+# ---------- 数据（原始/规范化/元数据一律不入库） ----------
+/data/raw/*
+!/data/raw/.gitkeep
+!/data/raw/*/
+/data/raw/*/*
+!/data/raw/*/.gitkeep
+
+/data/processed/*
+!/data/processed/.gitkeep
+!/data/processed/*/
+/data/processed/*/*
+!/data/processed/*/.gitkeep
+
+/data/metadata/*
+!/data/metadata/.gitkeep
+
+# ---------- 模型产物 ----------
+/checkpoints/*
+!/checkpoints/.gitkeep
+!/checkpoints/*/
+/checkpoints/*/*
+!/checkpoints/*/.gitkeep
+
+/logs/*
+!/logs/.gitkeep
+
+/results/*
+!/results/.gitkeep
+
+# 权重与常见数据格式（防止有人把文件放到别的目录误提交）
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.h5
+*.npy
+*.npz
+*.pkl
+*.tar
+*.tar.gz
+*.zip
+*.7z
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.jsonl
+
+# ---------- 环境与密钥 ----------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.python-version
+
+# ---------- 测试与缓存 ----------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+
+# ---------- IDE / 系统 ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 日志与临时 ----------
+*.log
+tmp/
+.tmp/
+work/

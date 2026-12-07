@@ -1,0 +1,8 @@
+2026-11-11 00:22:14 | INFO    | foodlens | gpu_total_memory_gb : 8.0
+2026-11-11 00:22:14 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-11 00:22:14 | INFO    | foodlens | gpu_count          : 1
+2026-11-11 00:22:14 | INFO    | foodlens | bf16_supported     : True
+2026-11-11 00:22:14 | INFO    | foodlens | cpu_count          : 16
+2026-11-11 00:22:14 | INFO    | foodlens | git_commit         : 5f4e520
+璇嶈〃涓嶅瓨鍦? C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\data\metadata\food500_vocab.json
+鍏堣繍琛? python scripts/prepare_data.py --config configs/data/food500.yaml

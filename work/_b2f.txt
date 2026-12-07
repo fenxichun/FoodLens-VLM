@@ -1,0 +1,10 @@
+2026-11-17 13:09:22 | WARNING | foodlens | 连续 5 轮未改进（monitor=score），提前停止
+2026-11-17 13:09:22 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/train_caption/E2b_vit_frozen_s42/train_summary.json
+2026-11-17 13:09:22 | INFO    | foodlens | 训练结束：best score = 0.752815
+---
+E1_resnet_gru_s42
+E1_resnet_transformer_s42
+E1_vit_transformer_s42
+E2b_vit_frozen_s42
+
+json ok

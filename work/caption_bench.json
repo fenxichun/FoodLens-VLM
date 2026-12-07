@@ -1,0 +1,58 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.8.0+cu126",
+  "assumptions": {
+    "n_train": 19760,
+    "n_val": 4940,
+    "batch": 32,
+    "cap_tokens": 15,
+    "vocab": 5000,
+    "note": "Food-500 Cap 规模按官方仓库 19,760 / 4,940；实际数据需核实"
+  },
+  "structures": {
+    "A: ResNet101+GRU": {
+      "step_seconds": 0.2332,
+      "peak_alloc_GiB": 2.965,
+      "img_per_sec_train": 137.2,
+      "gen_batch_seconds_beam3": 0.211,
+      "train_epoch_min": 2.4,
+      "val_generate_min": 0.55,
+      "step_seconds_with_io": 0.8767,
+      "epoch_min_with_io": 9.61,
+      "epoch_min_no_io": 2.98,
+      "total_20ep_h": 3.2
+    },
+    "B1: ResNet101+Transformer": {
+      "step_seconds": 0.2228,
+      "peak_alloc_GiB": 3.159,
+      "img_per_sec_train": 143.6,
+      "gen_batch_seconds_beam3": 0.472,
+      "train_epoch_min": 2.3,
+      "val_generate_min": 1.22,
+      "step_seconds_with_io": 0.8663,
+      "epoch_min_with_io": 10.18,
+      "epoch_min_no_io": 3.55,
+      "total_20ep_h": 3.39
+    },
+    "B2: ViT-B/16+Transformer": {
+      "step_seconds": 0.3269,
+      "peak_alloc_GiB": 4.113,
+      "img_per_sec_train": 97.9,
+      "gen_batch_seconds_beam3": 0.637,
+      "train_epoch_min": 3.37,
+      "val_generate_min": 1.64,
+      "step_seconds_with_io": 0.9704,
+      "epoch_min_with_io": 11.67,
+      "epoch_min_no_io": 5.05,
+      "total_20ep_h": 3.89
+    }
+  },
+  "image_io": {
+    "batch_seconds": 0.6435,
+    "images": 32,
+    "bytes_per_img_kb": null
+  },
+  "metrics_seconds": 2.01,
+  "metrics_n": 4940,
+  "grand_total_20ep_3structures_h": 10.48
+}

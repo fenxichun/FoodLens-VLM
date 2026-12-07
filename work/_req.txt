@@ -1,0 +1,573 @@
+=== page 1 ===
+NNDL课程设计
+图像描述生成
+基于编解码框架的方法
+1
+2026/9/14
+
+=== page 2 ===
+n 任务介绍
+n 数据集
+n 评测指标
+n 主流模型
+n 实战
+n 作业
+视觉Transformer
+2
+大纲
+2026/9/14
+
+=== page 3 ===
+任务介绍
+3
+2026/9/14
+
+=== page 4 ===
+4
+任务介绍
+2026/9/14
+n自动为图片生成流畅关联的自然语言描述
+
+=== page 5 ===
+数据集
+5
+2026/9/14
+
+=== page 6 ===
+6
+数据集
+2026/9/14
+nPascal Sentence
+n 25%的描述没有动词，15%的描述包含如sit、stand、
+wear和look这类的静态动词
+nFlickr8k, Flickr30k
+n21%的描述没有动词或包含静态动词
+nMicrosoft COCO
+n使用最广泛的图像描述生成数据集
+nAIC-ICC
+n发布于2017 AI Challenger
+n210,000幅图像组成的训练集，30,000幅图像组成的验证
+集，30,000幅图像组成的测试集A和30,000幅图像组成的
+测试集B
+n每幅图像对应5个人工标注的中文句子描述
+
+=== page 7 ===
+评测指标
+7
+2026/9/14
+
+=== page 8 ===
+8
+BLEU (BiLingual Evaluation Understudy)
+2026/9/14
+nn-gram层面的准确率
+BLEU: A Method for Automatic Evaluation of Machine Translation. 2002
+n𝑎：候选句子（生成句子）
+n𝑏：参考句子集（真实句子集、标注句子集）
+n𝑤!：n-gram
+n𝑐"(𝑦!)：n-gram 𝑦!在句子𝑥中出现的次数
+
+=== page 9 ===
+9
+BLEU
+2026/9/14
+nn-gram层面的准确率
+n例子
+n参考句子1: The cat is playing on the desk.
+n参考句子2: The cat is on the table.
+n候选句子1: The cat is playing on the table.
+n候选句子2: the the the the the the the.
+n候选句子3: the
+
+=== page 10 ===
+10
+BLEU
+2026/9/14
+n简单计算召回率的问题
+n例子
+n参考句子1: I always do.
+n参考句子2: I invariably do.
+n参考句子3: I perpetually do.
+n候选句子1: I always invariably perpetually do.
+n候选句子2: I always do.
+n候选句子1的召回率比候选句子2要大，但是并不合理
+
+=== page 11 ===
+11
+BLEU
+2026/9/14
+nBLEU值
+n𝑝!就是𝐵𝐿𝐸𝑈!
+nBP为短句惩罚项，根据候选句子的长度c，选择一个
+最相近的参考句子的长度r
+
+=== page 12 ===
+12
+BLEU
+2026/9/14
+n一般计算BLEU-n，n取1到4
+n优点：容易计算
+n缺点
+n没有考虑n-gram的顺序
+n平等对待所有的n-gram
+n衡量的是句子之间的流畅性而非语义相似度
+
+=== page 13 ===
+13
+METEOR (Metric for Evaluation of Translation with Explicit ORdering)
+2026/9/14
+n考虑同义词的F值，鼓励连续词匹配
+n计算方法：
+n1. 在候选句子和参考句子之间做词到词的映射
+n首先列出所有可能的匹配
+n匹配原则：完全匹配、词根匹配、同义词匹配
+（WordNet）
+n然后在所有可能的匹配中选择一个匹配成功词最多
+的，如果两个匹配成功的词一样多，就选择其中交叉
+最少的那个
+METEOR: An Automatic Metric for MT Evaluation with Improved Correlation with Human Judgments. 2005
+
+=== page 14 ===
+14
+2026/9/14
+n2. 计算METEOR值，对于多个参考句子，取得分
+最高的作为最终结果
+nP为一元组的准确率，R为一元组的召回率
+n#𝑐ℎ𝑢𝑛𝑘𝑠指的是chunk的数量，chunk就是既在候选句
+子中相邻又在参考句子中相邻的被匹配的一元组聚集
+而成的单位
+nchunk例子
+n候选句子: the president spoke to the audience
+n参考句子: the president then spoke to the audience
+METEOR
+
+=== page 15 ===
+15
+2026/9/14
+n优点
+n词到词的映射方式，考虑了词的语义和位置因素
+n引入了chunk计数来进行任意长度的n-gram匹配，在
+句子结构上衡量了两个句子的相似程度
+n使用chunk的数量来确定的n-gram匹配，无需指定n的
+具体值
+n通过候选句子和参考句子的一对一匹配规避了多参考
+句子下召回率计算的问题，从而可以计算召回率
+n缺点
+n词匹配在实际运行的时候偏慢
+  
+METEOR
+
+=== page 16 ===
+16
+ROUGE (Recall Oriented Understudy of Gisting Evaluation)
+2026/9/14
+nn-gram层面的召回率
+n例子
+n参考句子: The cat is on the table.
+n候选句子: The cat is playing on the table.
+ROUGE: A Package for Automatic Evaluation of Summaries. 2004
+
+=== page 17 ===
+17
+ROUGE-L (F值)
+2026/9/14
+n计算方法
+n其中，LCS为最长公共子序列，𝛽= 𝑃"#$/𝑅"#$
+n多个参考句子时，单独计算所有的参考句子的ROUGE-L值，
+取最大的一个作为最终的结果
+n优点：使用的是最长公共子列，无需n-gram的完全匹配，
+且无需预先定义匹配的n-gram的长度；考虑了词序
+n缺点：仅仅参考了最长的公共子列，候选句子和参考句子
+中的其他相同的部分都被省略掉了
+
+=== page 18 ===
+18
+CIDEr
+2026/9/14
+nBLEU+向量空间模型
+  
+其中，g#(x)为句子x的n-gram形式的TF-IDF表示，
+对所有词预先执行stem操作，变成词根形式
+nCIDEr最终也是1到4 gram的结果的平均值
+CIDEr: Consensus-based Image Description Evaluation. 2014
+
+=== page 19 ===
+19
+CIDEr
+2026/9/14
+n优点
+nCIDEr引入了TF-IDF为n-gram进行加权，这样就避免
+评价候选句子时因为一些常见却不够有信息量的n-
+gram打上高分
+n参考句子: The book is on the top of the desk.
+n候选句子: The cat is on the top of the shelf.
+n缺点
+nCIDEr取词根的操作会让一些动词的原型和名词匹配
+成功
+n高置信度的词重复出现的长句的CIDEr得分也很高
+CIDEr: Consensus-based Image Description Evaluation. 2014
+
+=== page 20 ===
+20
+CIDEr-D
+2026/9/14
+n对于动词原形和名词匹配成功的问题，CIDEr-D
+不再取词根
+n对于包括高置信度的词的长句，CIDEr-D增加了
+惩罚生成句子和参考句子的长度差别的权重，并
+且通过对n-gram计数的截断操作不再计算生成句子
+中出现次数超过参考句子的n-gram
+nCIDEr-D也是计算1到4 gram的结果的平均值
+CIDEr: Consensus-based Image Description Evaluation. 2014
+
+=== page 21 ===
+21
+SPICE
+2026/9/14
+n以名词为中心的度量
+n候选句子和参考句子集的场景图相似度
+n场景图的物体、属性和关系都会分别转化为一元、二
+元、三元组组成的集合
+n{(girl), (court), (girl, young), (girl, standing), (court, tennis), 
+(girl, on-top-of, court)}
+SPICE: Semantic Propositional Image Caption Evaluation. 2016
+
+=== page 22 ===
+22
+SPICE
+2026/9/14
+n计算步骤
+n利用Stanford Scene Graph Parser将候选句子和参考句
+子集转化为场景图
+n比较候选句子和参考句子集中元组的precision、recall，
+最终计算出F1 score
+n优点
+n在语义而非n-gram层级度量
+n每个句子映射到场景图后可以从中提取出模型关于某
+些关系或者属性的识别能力
+n缺点
+n缺少n-gram来度量句子的流畅性
+n度量的准确性受到场景图解析器的制约
+
+=== page 23 ===
+主流模型
+23
+2026/9/14
+
+=== page 24 ===
+24
+传统的基于管道式结构的方法
+n1. 使用计算机视觉技术来对场景进行分类，检测图
+像中存在的对象，预测它们的属性以及它们之间的
+关系，识别发生的动作，将它们映射为一些基本的
+自然语言描述单元，例如单词、短语或其他结构化
+描述。
+n2.通过自然语言生成技术（例如，模板，n-gram，
+语法规则等）将这些单词或者短语进行组合，生成
+自然语言描述句子。 
+2026/9/14
+
+=== page 25 ===
+25
+传统的基于管道式结构的方法：问题
+n分阶段的方式限制了两个模态数据间的信息交互
+n高度依赖于预先定义的场景、对象、属性和动作的
+封闭语义类集
+n分阶段的模型存在误差累积问题，前面任务的误差
+在后面阶段会放大
+n训练误差不能前向传递
+2026/9/14
+
+=== page 26 ===
+27
+基于编解码框架的方法
+2026/9/14
+图像编码器
+文本解码器
+图像
+文本
+
+=== page 27 ===
+28
+编解码框架：一个例子
+2026/9/14
+Deep Visual-Semantic Alignments for Generating Image Descriptions. 2015
+
+=== page 28 ===
+29
+编解码框架：一个例子
+2026/9/14
+
+=== page 29 ===
+30
+编解码框架：一个例子
+2026/9/14
+
+=== page 30 ===
+31
+编解码框架：一个例子
+2026/9/14
+
+=== page 31 ===
+32
+编解码框架：一个例子
+2026/9/14
+
+=== page 32 ===
+33
+编解码框架：一个例子
+2026/9/14
+
+=== page 33 ===
+34
+编解码框架：一个例子
+2026/9/14
+采样
+
+=== page 34 ===
+35
+编解码框架：一个例子
+2026/9/14
+采样
+
+=== page 35 ===
+36
+编解码框架：一个例子
+2026/9/14
+<END>
+
+=== page 36 ===
+37
+编码器+解码器
+n整体表示+RNN
+n局部表示+注意力
+n局部表示、自注意力+注意力
+n局部表示、图网络+注意力
+n局部表示、Transformer编码器+Transformer解码器
+n视觉Transformer+Transformer解码器
+2026/9/14
+
+=== page 37 ===
+38
+图像编码器
+n整体表示编码器
+nCNN的倒数第二层（CNN整体表示）
+n视觉Transformer的<CLS>对应的表示（ViT整体表示）
+n局部表示编码器
+nCNN的最后一个卷积层（网格表示）
+n目标检测区域表示（区域表示）
+n视觉Transformer提取的块表示（块表示）
+2026/9/14
+
+=== page 38 ===
+39
+基于目标检测模型的区域表示
+n基于caffe的开源实现（原始实现）
+nhttps://github.com/peteanderson80/bottom-up-attention
+n基于pytorch的开源实现
+nhttps://github.com/facebookresearch/detectron2
+n 固定表示：
+36x(2048+4)
+n 自适应表示：
+Kx(2048+4)   
+(36<=K<=100)
+
+=== page 39 ===
+40
+视觉Transformer：总体框架
+2026/9/14
+An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale, Dosovitskiy et al. 2020
+
+=== page 40 ===
+41
+CNN整体表示+RNN
+2026/9/14
+Explain Images with Multimodal Recurrent Neural Networks.
+Deep Visual-Semantic Alignments for Generating Image Descriptions. 
+Show and Tell: A Neural Image Caption Generator.
+Long-term Recurrent Convolutional Networks for Visual Recognition and Description.
+Learning a Recurrent Visual Representation for Image Caption Generation.
+
+=== page 41 ===
+42
+训练模式
+2026/9/14
+n自回归模式
+n每一时刻解码器的输入词都是前一时刻解码器的预测词
+n模型训练初期，解码器往往无法生成有意义的序列，难
+以收敛
+nTeacher-Forcing模式
+n每一时刻解码器的输入词都是目标序列在该时刻的真实
+词
+n极大地加快模型的收敛速度
+n可并行训练
+n两种模式可混合使用
+
+=== page 42 ===
+43
+文本生成策略
+2026/9/14
+n直接采样
+n每次循环均采样概率最大的单词
+n这种贪心的选取词的策略在计算复杂度低，但是无法获
+得全局最优解，因为每次都选取概率最大的词并不能保证
+整个句子出现的概率最大。
+n束搜索（Beam Search）采样
+n假设窗口大小为 K，在 t 时刻有 K 个候选句子，在 t+1 时
+刻每个候选句子将采样概率值最大的前 K 个单词生成 K 
+个新的候选句子。如此，将生成 个新的候选句子，模型
+从中选择概率最大的前 K 个句子作为 t+1 时刻的候选句
+子。
+n尽管束搜索策略也无法保证获得全局最优解，但是K越
+大，搜索空间就越大，也就越有可能获得更高概率的句
+子。
+n当K=1时，束搜索策略等价于直接采样策略。
+
+=== page 43 ===
+44
+网格表示+注意力
+2026/9/14
+Show, Attend and Tell: Neural Image Caption Generation with Visual Attention. 2015
+n生成每个词时依赖不同的图像上下文向量
+n上下文向量是“注意”不同图像网格区域的结果
+
+=== page 44 ===
+45
+交叉注意力
+nQ、K、V不再来源于同一组输入，而是Q
+来源于一组输入，K和V来源于另一组输入
+
+=== page 45 ===
+46
+计算步骤1：Q、K、V
+2026/9/14
+
+=== page 46 ===
+47
+计算步骤2：注意力得分
+2026/9/14
+
+=== page 47 ===
+48
+计算步骤3：归一化注意力得分
+2026/9/14
+
+=== page 48 ===
+49
+计算步骤4：加权求和
+2026/9/14
+
+=== page 49 ===
+50
+区域表示+注意力
+2026/9/14
+n生成每个词时依赖不同的图像上下文向量
+n上下文向量是“注意”不同图像目标区域的结果
+Bottom-Up and Top-Down Attention for Image Captioning and Visual Question Answering. 2018
+
+=== page 50 ===
+51
+2026/9/14
+网格表示、Transformer编码器+Transformer解码器
+Image Captioning: Transforming Objects into Words. 2019
+Normalized and Geometry-Aware Self-Attention Network for Image Captioning. 2020
+Dual-Level Collaborative Transformer for Image Captioning. 2021
+
+=== page 51 ===
+52
+Transformer编码器
+2026/9/14
+n堆叠多个多头自注意力层+
+全连接层
+nMax 0, 𝑥𝑊% + 𝑏% 𝑊& + 𝑏&
+n位置编码
+n残差连接
+nLayer Normalization
+
+=== page 52 ===
+53
+Transformer编码器+解码器
+2026/9/14
+n掩码多头自注意力
+n只与之前单词做注
+意力计算
+n多头交叉注意力
+
+=== page 53 ===
+54
+2026/9/14
+掩码自注意力
+自注意力
+掩码自注意力
+
+=== page 54 ===
+55
+视觉Transformer+Transformer解码器
+2026/9/14
+CPTR: FULL TRANSFORMER NETWORK FOR IMAGE CAPTIONING. 2021
+
+=== page 55 ===
+作业
+56
+2026/9/14
+
+=== page 56 ===
+57
+FoodLens：必选任务
+2026/9/14
+任务一：食物图像描述生成
+n输入食物图像，输出自然语言描述。
+n数据集：Food-500 Cap
+n至少新实现下列模型结构中的两种：
+nCNN/ ViT整体表示+GRU
+n网格/区域表示、自注意力+注意力
+n网格/区域表示、Transformer编码器+Transformer解码器
+n网格/区域表示、图网络+ Transformer解码器
+n视觉Transformer+Transformer解码器
+n至少使用以下评测标准中的三个：
+nBLEU、METEOR、ROUGE-L、CIDEr-D、SPICE
+
+=== page 57 ===
+58
+FoodLens：必选任务
+2026/9/14
+任务二：食物图像到结构化膳食记录
+生成
+n输入食物图片，输出目标为满足预定义
+Schema的JSON，如右图所示JSON包含：
+nitems：食物原料名称字段
+ntotal_weight_g：总重量
+ntotal_calories_kcal：总热量
+nprotein_g、fat_g、carbohydrate_g：三大营养素
+n评测标准：任务一指标+F1、MSE
+n数据集：教学云平台
+n至少比较两种模型：
+n任务一中实现的图像描述模型
+n经过全量或参数高效微调的多模态预训练模型
+
+=== page 58 ===
+59
+FoodLens：选做任务
+2026/9/14
+n强化学习优化描述指标
+n使用强化学习直接优化 CIDEr-D、实体 F1 或综合奖励，比较其与交叉熵
+训练的差异。
+n引入 LLM-as-Judge
+n使用大模型评价描述的语义正确性、内容覆盖、幻觉和流畅度，并分析其
+与传统指标或人工评价的一致性。
+n单图像营养估计极限挑战
+n输入一张普通食物 RGB 图像，预测整道菜的总质量、总热量、蛋白质、
+脂肪和碳水。使用任务二提供的数据集或加入OmniFood8K等其他数据集
+进行评测。参考任务二的指标。
+n方法完全开放，可使用模型训练、估计深度、生成多视角、几何推断、
+RAG、知识图谱、大模型、外部 API、Agent 工作流、模型集成等等。
+n严禁任何形式的测试集泄漏、答案检索、人工修正、样本级硬编码或测试
+集调参。测试前须冻结完整系统，测试阶段仅允许输入规定的 RGB 图像
+并自动生成结果。
+
+=== page 59 ===
+谢谢
+650984062
+60
+2026/9/14
+

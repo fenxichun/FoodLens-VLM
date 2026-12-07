@@ -1,0 +1,410 @@
+..............FFFFF................................................F.... [ 81%]
+.F...........F..                                                         [100%]
+================================== FAILURES ===================================
+________________________ test_dataset_label_semantics _________________________
+
+nutrition_records = [{'dish_id': 'full', 'image': 'train/full.png', 'metadata': {'visible_item_mass_coverage': 1.0}, 'schema_version': 'te...vere', 'image': 'train/severe.png', 'metadata': {'visible_item_mass_coverage': 0.2}, 'schema_version': 'test-v1', ...}]
+tmp_path = WindowsPath('C:/Users/12992/AppData/Local/Temp/pytest-of-12992/pytest-1/test_dataset_label_semantics0')
+
+    def test_dataset_label_semantics(nutrition_records, tmp_path: Path) -> None:
+        dataset = Nutrition5kDataset(
+            records=nutrition_records,
+            image_root=tmp_path,
+            mapping=MAPPING,
+            fields=FIELDS,
+            transform=build_transforms({"image_size": 32}, train=False),
+        )
+        assert len(dataset) == 3
+    
+>       full = dataset[0]
+
+FoodLens\tests\test_dataset.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+FoodLens\src\data\nutrition5k_dataset.py:332: in __getitem__
+    sample = self.parse_sample(record)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.data.nutrition5k_dataset.Nutrition5kDataset object at 0x000002769F1FFE80>
+record = {'dish_id': 'full', 'image': 'train/full.png', 'metadata': {'visible_item_mass_coverage': 1.0}, 'schema_version': 'test-v1', ...}
+
+    def parse_sample(self, record: Mapping[str, Any]) -> NutritionSample:
+        """鎶婁竴鏉¤褰曡В鏋愪负涓棿琛ㄧず锛堜笉璇诲浘鍍忥紝渚夸簬鍗曟祴涓庡璁″鐢級銆?""
+        relative_image = str(self._field(record, "image"))
+        raw_items = list(self._field(record, "items") or [])
+        name_key = self.fields.get("item_name", "name")
+        weight_key = self.fields.get("item_weight", "weight_g")
+    
+        # 鍚屽悕椋熸潗鑱氬悎锛堝疄娴?0 鏉¤Е鍙戯紝瑙勫垯浠嶅疄鐜板苟璁板綍锛?
+        aggregated = aggregate_duplicate_items(
+            [item for item in raw_items if isinstance(item, Mapping)],
+            name_key=name_key,
+            weight_key=weight_key,
+            logger=LOGGER,
+        )
+        names: List[str] = []
+        weights: List[float] = []
+        for item in aggregated:
+            name = normalize_name(str(item.get(name_key, "")))
+            if not name:
+                continue
+            if name not in self.mapping:
+                # 涓嶉潤榛樹涪寮冿細鎹㈡槧灏勮〃瀵艰嚧鐨勬湭鐭ョ被蹇呴』鏆撮湶鍑烘潵
+                LOGGER.warning("璁板綍 %s 鍚槧灏勮〃澶栭鏉?%r锛屽凡璺宠繃", record.get("dish_id"), name)
+                continue
+            weight = item.get(weight_key)
+            names.append(name)
+            weights.append(float(weight) if weight is not None else float("nan"))
+    
+        regression: List[Optional[float]] = []
+        for key in NUTRITION_TARGET_KEYS:
+>           value = self._field(record, TARGET_FIELD_KEYS[key], None)
+E           NameError: name 'TARGET_FIELD_KEYS' is not defined
+
+FoodLens\src\data\nutrition5k_dataset.py:304: NameError
+_______________________ test_dataset_regression_targets _______________________
+
+nutrition_records = [{'dish_id': 'full', 'image': 'train/full.png', 'metadata': {'visible_item_mass_coverage': 1.0}, 'schema_version': 'te...vere', 'image': 'train/severe.png', 'metadata': {'visible_item_mass_coverage': 0.2}, 'schema_version': 'test-v1', ...}]
+tmp_path = WindowsPath('C:/Users/12992/AppData/Local/Temp/pytest-of-12992/pytest-1/test_dataset_regression_target0')
+
+    def test_dataset_regression_targets(nutrition_records, tmp_path: Path) -> None:
+        dataset = Nutrition5kDataset(
+            records=nutrition_records,
+            image_root=tmp_path,
+            mapping=MAPPING,
+            fields=FIELDS,
+            transform=build_transforms({"image_size": 32}, train=False),
+            log_targets=(True, True, False, False, False),
+        )
+>       sample = dataset[0]
+
+FoodLens\tests\test_dataset.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+FoodLens\src\data\nutrition5k_dataset.py:332: in __getitem__
+    sample = self.parse_sample(record)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.data.nutrition5k_dataset.Nutrition5kDataset object at 0x000002769F372B50>
+record = {'dish_id': 'full', 'image': 'train/full.png', 'metadata': {'visible_item_mass_coverage': 1.0}, 'schema_version': 'test-v1', ...}
+
+    def parse_sample(self, record: Mapping[str, Any]) -> NutritionSample:
+        """鎶婁竴鏉¤褰曡В鏋愪负涓棿琛ㄧず锛堜笉璇诲浘鍍忥紝渚夸簬鍗曟祴涓庡璁″鐢級銆?""
+        relative_image = str(self._field(record, "image"))
+        raw_items = list(self._field(record, "items") or [])
+        name_key = self.fields.get("item_name", "name")
+        weight_key = self.fields.get("item_weight", "weight_g")
+    
+        # 鍚屽悕椋熸潗鑱氬悎锛堝疄娴?0 鏉¤Е鍙戯紝瑙勫垯浠嶅疄鐜板苟璁板綍锛?
+        aggregated = aggregate_duplicate_items(
+            [item for item in raw_items if isinstance(item, Mapping)],
+            name_key=name_key,
+            weight_key=weight_key,
+            logger=LOGGER,
+        )
+        names: List[str] = []
+        weights: List[float] = []
+        for item in aggregated:
+            name = normalize_name(str(item.get(name_key, "")))
+            if not name:
+                continue
+            if name not in self.mapping:
+                # 涓嶉潤榛樹涪寮冿細鎹㈡槧灏勮〃瀵艰嚧鐨勬湭鐭ョ被蹇呴』鏆撮湶鍑烘潵
+                LOGGER.warning("璁板綍 %s 鍚槧灏勮〃澶栭鏉?%r锛屽凡璺宠繃", record.get("dish_id"), name)
+                continue
+            weight = item.get(weight_key)
+            names.append(name)
+            weights.append(float(weight) if weight is not None else float("nan"))
+    
+        regression: List[Optional[float]] = []
+        for key in NUTRITION_TARGET_KEYS:
+>           value = self._field(record, TARGET_FIELD_KEYS[key], None)
+E           NameError: name 'TARGET_FIELD_KEYS' is not defined
+
+FoodLens\src\data\nutrition5k_dataset.py:304: NameError
+________________ test_dataset_missing_regression_value_masked _________________
+
+tmp_path = WindowsPath('C:/Users/12992/AppData/Local/Temp/pytest-of-12992/pytest-1/test_dataset_missing_regressio0')
+
+    def test_dataset_missing_regression_value_masked(tmp_path: Path) -> None:
+        _make_image(tmp_path / "train" / "x.png", (10, 10, 10))
+        record = _record("x", 1.0, [{"name": "egg", "weight_g": 10.0}])
+        record["target"]["protein_g"] = None
+        dataset = Nutrition5kDataset(
+            records=[record],
+            image_root=tmp_path,
+            mapping=MAPPING,
+            fields=FIELDS,
+            transform=build_transforms({"image_size": 32}, train=False),
+        )
+>       sample = dataset[0]
+
+FoodLens\tests\test_dataset.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+FoodLens\src\data\nutrition5k_dataset.py:332: in __getitem__
+    sample = self.parse_sample(record)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.data.nutrition5k_dataset.Nutrition5kDataset object at 0x000002769F1EEF40>
+record = {'dish_id': 'x', 'image': 'train/x.png', 'metadata': {'visible_item_mass_coverage': 1.0}, 'schema_version': 'test-v1', ...}
+
+    def parse_sample(self, record: Mapping[str, Any]) -> NutritionSample:
+        """鎶婁竴鏉¤褰曡В鏋愪负涓棿琛ㄧず锛堜笉璇诲浘鍍忥紝渚夸簬鍗曟祴涓庡璁″鐢級銆?""
+        relative_image = str(self._field(record, "image"))
+        raw_items = list(self._field(record, "items") or [])
+        name_key = self.fields.get("item_name", "name")
+        weight_key = self.fields.get("item_weight", "weight_g")
+    
+        # 鍚屽悕椋熸潗鑱氬悎锛堝疄娴?0 鏉¤Е鍙戯紝瑙勫垯浠嶅疄鐜板苟璁板綍锛?
+        aggregated = aggregate_duplicate_items(
+            [item for item in raw_items if isinstance(item, Mapping)],
+            name_key=name_key,
+            weight_key=weight_key,
+            logger=LOGGER,
+        )
+        names: List[str] = []
+        weights: List[float] = []
+        for item in aggregated:
+            name = normalize_name(str(item.get(name_key, "")))
+            if not name:
+                continue
+            if name not in self.mapping:
+                # 涓嶉潤榛樹涪寮冿細鎹㈡槧灏勮〃瀵艰嚧鐨勬湭鐭ョ被蹇呴』鏆撮湶鍑烘潵
+                LOGGER.warning("璁板綍 %s 鍚槧灏勮〃澶栭鏉?%r锛屽凡璺宠繃", record.get("dish_id"), name)
+                continue
+            weight = item.get(weight_key)
+            names.append(name)
+            weights.append(float(weight) if weight is not None else float("nan"))
+    
+        regression: List[Optional[float]] = []
+        for key in NUTRITION_TARGET_KEYS:
+>           value = self._field(record, TARGET_FIELD_KEYS[key], None)
+E           NameError: name 'TARGET_FIELD_KEYS' is not defined
+
+FoodLens\src\data\nutrition5k_dataset.py:304: NameError
+_____________ test_dataset_unknown_class_is_skipped_with_warning ______________
+
+nutrition_records = [{'dish_id': 'full', 'image': 'train/full.png', 'metadata': {'visible_item_mass_coverage': 1.0}, 'schema_version': 'te...vere', 'image': 'train/severe.png', 'metadata': {'visible_item_mass_coverage': 0.2}, 'schema_version': 'test-v1', ...}]
+tmp_path = WindowsPath('C:/Users/12992/AppData/Local/Temp/pytest-of-12992/pytest-1/test_dataset_unknown_class_is_0')
+caplog = <_pytest.logging.LogCaptureFixture object at 0x000002769F323DC0>
+
+    def test_dataset_unknown_class_is_skipped_with_warning(nutrition_records, tmp_path: Path, caplog) -> None:
+        records = [_record("full", 1.0, [{"name": "dragonfruit", "weight_g": 10.0}])]
+        _make_image(tmp_path / "train" / "full.png", (1, 2, 3))
+        dataset = Nutrition5kDataset(
+            records=records,
+            image_root=tmp_path,
+            mapping=MAPPING,
+            fields=FIELDS,
+            transform=build_transforms({"image_size": 32}, train=False),
+        )
+>       sample = dataset[0]
+
+FoodLens\tests\test_dataset.py:177: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+FoodLens\src\data\nutrition5k_dataset.py:332: in __getitem__
+    sample = self.parse_sample(record)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.data.nutrition5k_dataset.Nutrition5kDataset object at 0x000002769F323AC0>
+record = {'dish_id': 'full', 'image': 'train/full.png', 'metadata': {'visible_item_mass_coverage': 1.0}, 'schema_version': 'test-v1', ...}
+
+    def parse_sample(self, record: Mapping[str, Any]) -> NutritionSample:
+        """鎶婁竴鏉¤褰曡В鏋愪负涓棿琛ㄧず锛堜笉璇诲浘鍍忥紝渚夸簬鍗曟祴涓庡璁″鐢級銆?""
+        relative_image = str(self._field(record, "image"))
+        raw_items = list(self._field(record, "items") or [])
+        name_key = self.fields.get("item_name", "name")
+        weight_key = self.fields.get("item_weight", "weight_g")
+    
+        # 鍚屽悕椋熸潗鑱氬悎锛堝疄娴?0 鏉¤Е鍙戯紝瑙勫垯浠嶅疄鐜板苟璁板綍锛?
+        aggregated = aggregate_duplicate_items(
+            [item for item in raw_items if isinstance(item, Mapping)],
+            name_key=name_key,
+            weight_key=weight_key,
+            logger=LOGGER,
+        )
+        names: List[str] = []
+        weights: List[float] = []
+        for item in aggregated:
+            name = normalize_name(str(item.get(name_key, "")))
+            if not name:
+                continue
+            if name not in self.mapping:
+                # 涓嶉潤榛樹涪寮冿細鎹㈡槧灏勮〃瀵艰嚧鐨勬湭鐭ョ被蹇呴』鏆撮湶鍑烘潵
+                LOGGER.warning("璁板綍 %s 鍚槧灏勮〃澶栭鏉?%r锛屽凡璺宠繃", record.get("dish_id"), name)
+                continue
+            weight = item.get(weight_key)
+            names.append(name)
+            weights.append(float(weight) if weight is not None else float("nan"))
+    
+        regression: List[Optional[float]] = []
+        for key in NUTRITION_TARGET_KEYS:
+>           value = self._field(record, TARGET_FIELD_KEYS[key], None)
+E           NameError: name 'TARGET_FIELD_KEYS' is not defined
+
+FoodLens\src\data\nutrition5k_dataset.py:304: NameError
+------------------------------ Captured log call ------------------------------
+WARNING  foodlens.data.nutrition5k:nutrition5k_dataset.py:296 璁板綍 full 鍚槧灏勮〃澶栭鏉?'dragonfruit'锛屽凡璺宠繃
+___________________________ test_collate_nutrition ____________________________
+
+nutrition_records = [{'dish_id': 'full', 'image': 'train/full.png', 'metadata': {'visible_item_mass_coverage': 1.0}, 'schema_version': 'te...vere', 'image': 'train/severe.png', 'metadata': {'visible_item_mass_coverage': 0.2}, 'schema_version': 'test-v1', ...}]
+tmp_path = WindowsPath('C:/Users/12992/AppData/Local/Temp/pytest-of-12992/pytest-1/test_collate_nutrition0')
+
+    def test_collate_nutrition(nutrition_records, tmp_path: Path) -> None:
+        dataset = Nutrition5kDataset(
+            records=nutrition_records,
+            image_root=tmp_path,
+            mapping=MAPPING,
+            fields=FIELDS,
+            transform=build_transforms({"image_size": 32}, train=False),
+        )
+>       batch = collate_nutrition([dataset[0], dataset[1]])
+
+FoodLens\tests\test_dataset.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+FoodLens\src\data\nutrition5k_dataset.py:332: in __getitem__
+    sample = self.parse_sample(record)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.data.nutrition5k_dataset.Nutrition5kDataset object at 0x000002769F1F19D0>
+record = {'dish_id': 'full', 'image': 'train/full.png', 'metadata': {'visible_item_mass_coverage': 1.0}, 'schema_version': 'test-v1', ...}
+
+    def parse_sample(self, record: Mapping[str, Any]) -> NutritionSample:
+        """鎶婁竴鏉¤褰曡В鏋愪负涓棿琛ㄧず锛堜笉璇诲浘鍍忥紝渚夸簬鍗曟祴涓庡璁″鐢級銆?""
+        relative_image = str(self._field(record, "image"))
+        raw_items = list(self._field(record, "items") or [])
+        name_key = self.fields.get("item_name", "name")
+        weight_key = self.fields.get("item_weight", "weight_g")
+    
+        # 鍚屽悕椋熸潗鑱氬悎锛堝疄娴?0 鏉¤Е鍙戯紝瑙勫垯浠嶅疄鐜板苟璁板綍锛?
+        aggregated = aggregate_duplicate_items(
+            [item for item in raw_items if isinstance(item, Mapping)],
+            name_key=name_key,
+            weight_key=weight_key,
+            logger=LOGGER,
+        )
+        names: List[str] = []
+        weights: List[float] = []
+        for item in aggregated:
+            name = normalize_name(str(item.get(name_key, "")))
+            if not name:
+                continue
+            if name not in self.mapping:
+                # 涓嶉潤榛樹涪寮冿細鎹㈡槧灏勮〃瀵艰嚧鐨勬湭鐭ョ被蹇呴』鏆撮湶鍑烘潵
+                LOGGER.warning("璁板綍 %s 鍚槧灏勮〃澶栭鏉?%r锛屽凡璺宠繃", record.get("dish_id"), name)
+                continue
+            weight = item.get(weight_key)
+            names.append(name)
+            weights.append(float(weight) if weight is not None else float("nan"))
+    
+        regression: List[Optional[float]] = []
+        for key in NUTRITION_TARGET_KEYS:
+>           value = self._field(record, TARGET_FIELD_KEYS[key], None)
+E           NameError: name 'TARGET_FIELD_KEYS' is not defined
+
+FoodLens\src\data\nutrition5k_dataset.py:304: NameError
+______________ test_vit_patch_encoder_separates_cls_and_patches _______________
+
+    def test_vit_patch_encoder_separates_cls_and_patches() -> None:
+        encoder = ViTPatchEncoder(pretrained=False)
+        encoder.eval()
+        with torch.no_grad():
+>           output = encoder(torch.randn(1, 3, 224, 224))
+
+FoodLens\tests\test_models.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+D:\anaconda\envs\py_enviroment\lib\site-packages\torch\nn\modules\module.py:1773: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+D:\anaconda\envs\py_enviroment\lib\site-packages\torch\nn\modules\module.py:1784: in _call_impl
+    return forward_call(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ViTPatchEncoder(
+  (vit): VisionTransformer(
+    (conv_proj): Conv2d(3, 768, kernel_size=(16, 16), stride=(16, 16))
+  ...ne=True)
+    )
+    (heads): Sequential(
+      (head): Linear(in_features=768, out_features=1000, bias=True)
+    )
+  )
+)
+images = tensor([[[[ 0.6735,  0.3803,  0.6333,  ...,  1.2236,  1.1731,  0.5537],
+          [ 0.3416,  1.6880, -0.2722,  ..., -0...,  1.1813,  ..., -1.9071,  2.4622, -0.2095],
+          [-1.4111,  0.7454,  0.9664,  ..., -0.0739, -0.9562,  0.2021]]]])
+
+    def forward(self, images: Tensor) -> Dict[str, Tensor]:
+        """杩斿洖 ``{"patches": (B, N, 768), "cls": (B, 768)}``銆?""
+        vit = self.vit
+        if images.shape[-1] != self.image_size or images.shape[-2] != self.image_size:
+            images = nn.functional.interpolate(
+                images, size=(self.image_size, self.image_size), mode="bicubic", align_corners=False
+            )
+        # patch embedding: (B, 3, H, W) -> (B, 768, h, w)
+        tokens = vit.conv_proj(images)
+        batch, channels, height, width = tokens.shape
+        tokens = tokens.flatten(2).transpose(1, 2)  # (B, N, C)
+        cls_token = vit.class_token.expand(batch, -1, -1)
+        tokens = torch.cat([cls_token, tokens], dim=1)  # (B, 1+N, C)
+        expected = 1 + self.num_tokens
+        if tokens.shape[1] != expected:
+            raise ValueError(
+                f"ViT token 鏁?{tokens.shape[1]} 涓庨鏈?{expected} 涓嶇锛堣緭鍏ュ昂瀵?{self.image_size}锛?
+            )
+        tokens = tokens + self._positional_embedding(vit)
+>       tokens = vit.dropout(tokens)
+E       TypeError: 'float' object is not callable
+
+FoodLens\models\caption\encoder.py:209: TypeError
+_______________ test_sinusoidal_encoding_shape_and_periodicity ________________
+
+    def test_sinusoidal_encoding_shape_and_periodicity() -> None:
+        encoding = sinusoidal_positional_encoding(16, 8)
+        assert encoding.shape == (1, 16, 8)
+>       assert torch.allclose(encoding[:, 0], torch.zeros(1, 8))
+E       assert False
+E        +  where False = <built-in method allclose of type object at 0x00007FF87EA2C860>(tensor([[0., 1., 0., 1., 0., 1., 0., 1.]]), tensor([[0., 0., 0., 0., 0., 0., 0., 0.]]))
+E        +    where <built-in method allclose of type object at 0x00007FF87EA2C860> = torch.allclose
+E        +    and   tensor([[0., 0., 0., 0., 0., 0., 0., 0.]]) = <built-in method zeros of type object at 0x00007FF87EA2C860>(1, 8)
+E        +      where <built-in method zeros of type object at 0x00007FF87EA2C860> = torch.zeros
+
+FoodLens\tests\test_models.py:122: AssertionError
+____________________ test_assemble_json_falls_back_to_top1 ____________________
+
+nutrition_model = CNNMultiTaskNutrition(
+  (backbone): ResNet101Backbone(
+    (encoder): ResNetGridEncoder(
+      (stem): Sequential(
+  ...one')
+      (3): Dropout(p=0.0, inplace=False)
+      (4): Linear(in_features=32, out_features=5, bias=True)
+    )
+  )
+)
+
+    def test_assemble_json_falls_back_to_top1(nutrition_model: CNNMultiTaskNutrition) -> None:
+        cls_logits = torch.full((8,), -10.0)
+        cls_logits[3] = 10.0
+        weight_log = torch.zeros(8)
+        nutrition_pred = torch.zeros(5)
+        result = nutrition_model.assemble_json(cls_logits, weight_log, nutrition_pred, threshold=0.99)
+        assert len(result["json"]["items"]) == 1
+>       assert result["diagnostics"]["fallback_top1"] is True
+E       assert False is True
+
+FoodLens\tests\test_models.py:310: AssertionError
+============================== warnings summary ===============================
+FoodLens/tests/test_models.py::test_transformer_decoder_forward_and_2d_pos
+FoodLens/tests/test_models.py::test_transformer_beam_search_shape
+  D:\anaconda\envs\py_enviroment\lib\site-packages\torch\nn\functional.py:6041: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED FoodLens/tests/test_dataset.py::test_dataset_label_semantics - NameErr...
+FAILED FoodLens/tests/test_dataset.py::test_dataset_regression_targets - Name...
+FAILED FoodLens/tests/test_dataset.py::test_dataset_missing_regression_value_masked
+FAILED FoodLens/tests/test_dataset.py::test_dataset_unknown_class_is_skipped_with_warning
+FAILED FoodLens/tests/test_dataset.py::test_collate_nutrition - NameError: na...
+FAILED FoodLens/tests/test_models.py::test_vit_patch_encoder_separates_cls_and_patches
+FAILED FoodLens/tests/test_models.py::test_sinusoidal_encoding_shape_and_periodicity
+FAILED FoodLens/tests/test_models.py::test_assemble_json_falls_back_to_top1
+8 failed, 80 passed, 2 warnings in 12.13s

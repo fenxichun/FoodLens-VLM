@@ -1,0 +1,8 @@
+removed cnn_multitask
+removed train_nutrition
+removed evaluate_nutrition
+removed log smoke.log
+removed log smoke2.log
+removed log smoke3.log
+removed log smoke4.log
+removed log smoke_eval.log

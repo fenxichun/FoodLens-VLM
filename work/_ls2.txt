@@ -1,0 +1,9 @@
+--- annotations tree ---
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\annotations\annotations 1
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\annotations\annotations\test.jsonl 396204
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\annotations\annotations\train.jsonl 1851892
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\annotations\annotations\val.jsonl 350716
+--- images top ---
+images DIR
+--- pythons ---
+ -V:3.13 *        E:\python\python.exe

@@ -1,0 +1,9 @@
+{
+  "train": 18877,
+  "val": 1000,
+  "test": 4938,
+  "cats_total": 494,
+  "cats_in_val": 494,
+  "min_per_cat_train": 36,
+  "seed": 42
+}

@@ -1,0 +1,38 @@
+{
+  "files": {
+    "finetune_data.json": {
+      "error": "RemoteDisconnected('Remote end closed connection without response')"
+    },
+    "evaluation_data.json": {
+      "bytes": 960387,
+      "top_type": "list",
+      "n_records": 4940,
+      "record_keys": [
+        "cat",
+        "filename",
+        "caption"
+      ],
+      "first_record": {
+        "cat": "Abalone",
+        "filename": "Abalone/Abalone_0081.jpg",
+        "caption": "Freshly cleaned abalones with shells placed on the crushed ice on a white plate."
+      }
+    }
+  },
+  "isia": {
+    "http://123.57.42.89/FoodComputing-Dataset/ISIA-Food500.html": {
+      "status": 200,
+      "bytes_read": 4682,
+      "title": "Food Computing::Home",
+      "mentions_baidu_pan": false,
+      "mentions_download": true
+    },
+    "http://123.57.42.89/": {
+      "status": 200,
+      "bytes_read": 54742,
+      "title": "Food Computing::Home",
+      "mentions_baidu_pan": false,
+      "mentions_download": true
+    }
+  }
+}

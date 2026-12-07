@@ -1,0 +1,83 @@
+{
+  "image_size": 224,
+  "fields": {
+    "image": "image",
+    "caption": "caption"
+  },
+  "train": {
+    "n": 18877,
+    "image_shape": [
+      3,
+      224,
+      224
+    ],
+    "image_dtype": "torch.float32",
+    "caption_ids_shape": [
+      15
+    ],
+    "caption_len": 15,
+    "caption_text": "slices of golden abalone full of sauce circling cylindric-shaped ice containing petals.",
+    "token_head": [
+      1,
+      19,
+      7,
+      31,
+      1190,
+      130,
+      7,
+      18
+    ],
+    "image_id": "train/Abalone/Abalone_0030.jpg"
+  },
+  "val": {
+    "n": 1000,
+    "image_shape": [
+      3,
+      224,
+      224
+    ],
+    "image_dtype": "torch.float32",
+    "caption_ids_shape": [
+      19
+    ],
+    "caption_len": 19,
+    "caption_text": "A single delicious abalone with a drizzle of golden-brown sauce accompanying a few slices of cucumber.",
+    "token_head": [
+      1,
+      4,
+      1180,
+      283,
+      1190,
+      5,
+      4,
+      1025
+    ],
+    "image_id": "train/Abalone/Abalone_0044.jpg"
+  },
+  "test": {
+    "n": 4938,
+    "image_shape": [
+      3,
+      224,
+      224
+    ],
+    "image_dtype": "torch.float32",
+    "caption_ids_shape": [
+      15
+    ],
+    "caption_len": 15,
+    "caption_text": "Baked thin AEbleflaesk slices with brown dried surface alternate with yellow apple slices.",
+    "token_head": [
+      1,
+      98,
+      146,
+      799,
+      19,
+      5,
+      20,
+      202
+    ],
+    "image_id": "test/AEbleflaesk/AEbleflaesk_0082.jpg"
+  },
+  "ok": true
+}

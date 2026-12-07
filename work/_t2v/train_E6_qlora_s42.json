@@ -1,0 +1,34 @@
+{
+  "run": "E6_qlora_s42",
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "total": 1240740352,
+    "trainable": 18464768,
+    "trainable_ratio": 0.01488206
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 1.3651215143183357
+    },
+    {
+      "epoch": 1,
+      "loss": 1.119948937291773
+    },
+    {
+      "epoch": 2,
+      "loss": 1.0646479957124106
+    }
+  ]
+}

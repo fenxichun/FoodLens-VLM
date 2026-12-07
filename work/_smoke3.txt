@@ -1,0 +1,31 @@
+2026-11-10 23:48:38 | INFO    | foodlens | ======================================================================
+2026-11-10 23:48:38 | INFO    | foodlens | 鍚姩浠诲姟: train_nutrition | run=smoke3
+2026-11-10 23:48:38 | INFO    | foodlens | 閰嶇疆鏂囦欢: C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\configs\nutrition\cnn_multitask.yaml
+2026-11-10 23:48:38 | INFO    | foodlens | 鍛戒护琛岃鐩? {"train.epochs": 2, "train.batch_size": 4, "model.backbone.pretrained": false, "train.precision": "fp32", "eval.threshold_grid": [0.5], "train.patience": 0}
+2026-11-10 23:48:39 | INFO    | foodlens | run                : smoke3
+2026-11-10 23:48:39 | INFO    | foodlens | config             : C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\configs\nutrition\cnn_multitask.yaml
+2026-11-10 23:48:39 | INFO    | foodlens | seed               : 42
+2026-11-10 23:48:39 | INFO    | foodlens | platform           : Windows-10-10.0.26100-SP0
+2026-11-10 23:48:39 | INFO    | foodlens | python             : 3.9.23
+2026-11-10 23:48:39 | INFO    | foodlens | torch              : 2.8.0+cu126
+2026-11-10 23:48:39 | INFO    | foodlens | device             : cuda
+2026-11-10 23:48:39 | INFO    | foodlens | cuda_available     : True
+2026-11-10 23:48:39 | INFO    | foodlens | cuda_version       : 12.6
+2026-11-10 23:48:39 | INFO    | foodlens | cudnn              : 91002
+2026-11-10 23:48:39 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4060 Laptop GPU
+2026-11-10 23:48:39 | INFO    | foodlens | gpu_total_memory_gb : 8.0
+2026-11-10 23:48:39 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-10 23:48:39 | INFO    | foodlens | gpu_count          : 1
+2026-11-10 23:48:39 | INFO    | foodlens | bf16_supported     : True
+2026-11-10 23:48:39 | INFO    | foodlens | cpu_count          : 16
+2026-11-10 23:48:39 | INFO    | foodlens | git_commit         : unknown
+2026-11-10 23:48:39 | INFO    | foodlens | 绫诲埆鏄犲皠: 158 绫?
+2026-11-10 23:48:39 | INFO    | foodlens | train=16, val=16
+2026-11-10 23:48:40 | INFO    | foodlens | 妯″瀷: cnn_multitask | 鍙傛暟 {'total': 44239745, 'trainable': 44239745, 'trainable_ratio': 1.0}
+2026-11-10 23:48:40 | INFO    | foodlens | 绫诲埆棰戠巼鏉冮噸宸插惎鐢紙w_c = f_c^-0.5锛屽綊涓€鍖栧埌鍧囧€?1锛?
+2026-11-10 23:48:43 | INFO    | foodlens.training.checkpoint | checkpoint 宸蹭繚瀛? C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\checkpoints\nutrition\cnn_multitask\last.pt锛坋poch=0, step=4锛?
+2026-11-10 23:48:43 | INFO    | foodlens | epoch 0 瀹屾垚 | train_loss 10.8657 | val {'num_samples': 16.0, 'threshold': 0.5, 'micro_f1': 0.0705, 'macro_f1': 0.0955}
+2026-11-10 23:48:45 | INFO    | foodlens.training.checkpoint | checkpoint 宸蹭繚瀛? C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\checkpoints\nutrition\cnn_multitask\last.pt锛坋poch=1, step=8锛?
+2026-11-10 23:48:45 | INFO    | foodlens | epoch 1 瀹屾垚 | train_loss 7.7967 | val {'num_samples': 16.0, 'threshold': 0.5, 'micro_f1': 0.0633, 'macro_f1': 0.0346}
+2026-11-10 23:48:45 | INFO    | foodlens | 缁撴灉宸插啓鍏? C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\results\train_nutrition\smoke3\train_summary.json
+2026-11-10 23:48:45 | INFO    | foodlens | 璁粌缁撴潫锛歜est micro_f1 = 0.070485

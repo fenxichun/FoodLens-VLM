@@ -1,0 +1,9 @@
+== adapter 大小
+71M	/root/pack_t2b/adapters/E6_qlora_s42
+71M	/root/pack_t2b/adapters/E6_r16_s42
+141M	/root/pack_t2b/adapters/E6_r32_s42
+== 拷到 /mnt/foodlens/modelII（只放 adapter，不放 4.4GB 基座）
+fx              5.0G  3.0G  2.1G  60% /mnt
+== 回传包
+-rw-r--r-- 1 root root 261M Nov 17 20:42 /root/task2_modelII_deliver.tgz
+== PACK DONE 2026-11-17 20:42:08

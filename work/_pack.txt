@@ -1,0 +1,12 @@
+== pack 大小
+1.9G	/root/pack
+== 拷到 /mnt 持久盘（只留 best，不带 last.pt 与失败的 B2 原版）
+0	/mnt/foodlens
+fx              5.0G  1.8G  3.3G  35% /mnt
+== 生成轻量权重（只存 model_state，供 E4 迁移与本地回传）
+A_resnet_gru params 636 -> 212.3 MB
+B1_resnet_transformer params 706 -> 248.8 MB
+B2f_vit_frozen params 232 -> 421.9 MB
+== 打一个回传包（日志/结果/标注/轻量权重）
+-rw-r--r-- 1 root root 784M Nov 17 15:07 /root/foodlens_deliver.tgz
+== PACK DONE 2026-11-17 15:07:35

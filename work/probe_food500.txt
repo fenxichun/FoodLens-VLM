@@ -1,0 +1,11 @@
+file=test-00000-of-00002-032e07b311d1db77.parquet rows=2469 row_groups=25
+schema:
+image: struct<bytes: binary, path: string>
+  child 0, bytes: binary
+  child 1, path: string
+cat: string
+caption: string
+-- schema metadata --
+huggingface: '{"info": {"features": {"image": {"_type": "Image"}, "cat": ' + 90
+row0: {"image": {"bytes": "<19756 bytes>", "path": "AEbleflaesk_0082.jpg"}, "cat": "AEbleflaesk", "caption": "Baked thin AEbleflaesk slices with brown dried surface alternate with yellow apple slices."}
+row1: {"image": {"bytes": "<32575 bytes>", "path": "AEbleflaesk_0083.jpg"}, "cat": "AEbleflaesk", "caption": "Small chunks of apples and sliced onions placed on the top of fired AEbleflaesk severed with some pi"}

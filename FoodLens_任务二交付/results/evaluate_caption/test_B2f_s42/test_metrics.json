@@ -1,0 +1,20 @@
+{
+  "BLEU-1": 0.405977,
+  "BLEU-2": 0.142732,
+  "BLEU-3": 0.103042,
+  "BLEU-4": 0.114173,
+  "bleu_brevity_penalty": 0.733426,
+  "ROUGE-L": 0.291206,
+  "CIDEr-D": 0.730183,
+  "SPICE": 0.160298,
+  "num_samples": 4938,
+  "num_references": 1.0,
+  "avg_prediction_length": 14.15,
+  "score": 0.160298,
+  "score_name": "SPICE",
+  "split": "test",
+  "checkpoint": "/root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt",
+  "beam_size": 3,
+  "max_length": 30,
+  "model": "vit_transformer"
+}

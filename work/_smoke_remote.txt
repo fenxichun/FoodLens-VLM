@@ -1,0 +1,27 @@
+rc=0
+2026-11-17 10:29:38 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/caption/resnet_gru.yaml
+2026-11-17 10:29:38 | INFO    | foodlens | seed               : 42
+2026-11-17 10:29:38 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 10:29:38 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 10:29:38 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 10:29:38 | INFO    | foodlens | device             : cuda
+2026-11-17 10:29:38 | INFO    | foodlens | cuda_available     : True
+2026-11-17 10:29:38 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 10:29:38 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 10:29:38 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 10:29:38 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 10:29:38 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 10:29:38 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 10:29:38 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 10:29:38 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 10:29:38 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 10:29:38 | INFO    | foodlens | 词表大小: 3253（pad=0, start=1, end=2）
+2026-11-17 10:29:38 | INFO    | foodlens | train 数据集: 200 条
+2026-11-17 10:29:38 | INFO    | foodlens | val 数据集: 200 条
+2026-11-17 10:29:39 | INFO    | foodlens | 模型: resnet_gru | 参数 {'total': 52916469, 'trainable': 52916469, 'trainable_ratio': 1.0}
+2026-11-17 10:29:49 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/resnet_gru/last.pt（epoch=0, step=7）
+2026-11-17 10:29:50 | INFO    | foodlens.training.checkpoint | checkpoint 已保存: /root/foodlens/FoodLens/checkpoints/caption/resnet_gru/best.pt（epoch=0, step=7）
+2026-11-17 10:29:50 | INFO    | foodlens | epoch 0 完成 | train_loss 7.2963 | val {'BLEU-1': 0.1415, 'BLEU-2': 0.0594, 'BLEU-3': 0.0631, 'BLEU-4': 0.0729, 'bleu_brevity_penalty': 0.9452, 'ROUGE-L': 0.118, 'CIDEr-D': 0.0476, 'num_samples': 200.0, 'num_references': 1.0, 'avg_prediction_length': 17.845, 'score': 0.0476}
+2026-11-17 10:29:50 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/train_caption/smoke_A/train_summary.json
+2026-11-17 10:29:50 | INFO    | foodlens | 训练结束：best score = 0.047585
+

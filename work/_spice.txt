@@ -1,0 +1,4 @@
+[{"type":"directory","oid":"0f10ed8541ca5ebd92e3a2e9f6b25e062ebddc47","size":0,"path":"lib"},{"type":"file","oid":"3621c4541d6b673c2b28ab8dbe54fdb01ab4ab7a","size":3910,"path":".gitattributes"},{"type":"file","oid":"2a1c1a0dfa461c30a813d5f8ce239aea57864be2","size":1960,"path":"README.md"},{"type":"file","oid":"bc861fb7a61f3eb7f7b0f7beedca1921de940949","size":517,"path":"get_stanford_models.sh"},{"type":"file","oid":"d0167d856f9911c97cc1c451cbee3d07b11e17d8","size":19751099,"lfs":{"oid":"4cfa4c1e24cd579b54d48a73eb100d3c22e3653dcdb3a6ebbe337bf149691ca6","size":19751099,"pointerSize":133},"xetHash":"b8e0d36e2ab37836f07159aa456ea8e17fc0735083ab8cc2030f7d001e64ee23","path":"spice-1.0.jar"}]
+===
+2026-11-17 13:26:33 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/train_caption/E2b_resnet_frozen_s42/train_summary.json
+2026-11-17 13:26:33 | INFO    | foodlens | 训练结束：best score = 0.630266

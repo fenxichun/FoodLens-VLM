@@ -1,0 +1,81 @@
+# Nutrition5k 学生版数据配置
+#
+# 字段映射说明：本地标注为 3,258 条 JSONL，字段已逐一核验（见 docs/data_pending_questions.md）。
+# 但字段名仍全部通过这里的 `fields` 配置注入，代码里不写死，换数据版本只改本文件。
+#
+# 路径约定：所有相对路径相对**项目根目录**（FoodLens/）解析；可用环境变量覆盖，
+# 矩池云上把 `FOODLENS_DATA_ROOT` 指到 /mnt 即可，不需要改仓库内文件。
+
+project:
+  name: foodlens
+  task: nutrition
+  dataset: nutrition5k_student_v1
+
+seed: 42
+device: auto
+
+data:
+  # 标注目录（含 train/val/test.jsonl）；${VAR:-default} 由 src/utils/config.py 展开
+  annotations_dir: "${FOODLENS_N5K_ANNOTATIONS:-../annotations/annotations}"
+  # 图像根目录；标注里的 image 字段是相对这个目录的路径（如 images/train/dish_x.png）
+  image_root: "${FOODLENS_N5K_IMAGES:-../images}"
+  splits:
+    train: train.jsonl
+    val: val.jsonl
+    test: test.jsonl
+  # 类别映射必须训练前构建一次并复用（158 类，索引顺序固定）
+  label_map: data/metadata/label_map.json
+  num_classes: 158
+  image_size: 224
+  # 训练时字段缺失直接报错，避免"静默错位"（见开题报告 5.12 的静默数据错误风险）
+  strict_fields: true
+  check_image_exists: true
+
+  fields:
+    dish_id: dish_id
+    image: image
+    split: split
+    schema_version: schema_version
+    target: target
+    target_text: target_text
+    items: target.items
+    item_name: name
+    item_weight: weight_g
+    total_weight: target.total_weight_g
+    calories: target.total_calories_kcal
+    protein: target.protein_g
+    fat: target.fat_g
+    carbohydrate: target.carbohydrate_g
+    coverage: metadata.visible_item_mass_coverage
+    mass_warning: metadata.mass_warning
+    visibility_source: metadata.visibility_source
+
+  # 分支③ 的 log 变换：总重与热量右偏严重（报告 2.3.1），三大营养素保持原空间
+  log_targets: [true, true, false, false, false]
+
+  # coverage → 负样本可信度 rho 的三段式阈值（报告 5.5.2）；E8 的 A2 臂会改 full_threshold
+  negative_weight:
+    full_threshold: 0.99
+    partial_lower: 0.50
+    partial_upper: 0.99
+
+  transforms:
+    image_size: 224
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    augment:
+      min_scale: 0.70      # 不用默认的 0.08：裁掉半个盘子会改变食材集合
+      max_scale: 1.00
+      hflip: true
+      hflip_p: 0.5
+      color_jitter:
+        brightness: 0.2
+        contrast: 0.2
+        saturation: 0.2
+        hue: 0.02
+
+# 输出目录：全部相对项目根目录；矩池云上由环境变量覆盖到 /mnt/foodlens
+paths:
+  checkpoints: "${FOODLENS_CHECKPOINTS:-checkpoints}"
+  logs: "${FOODLENS_LOGS:-logs}"
+  results: "${FOODLENS_RESULTS:-results}"

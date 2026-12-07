@@ -1,0 +1,74 @@
+{
+  "num_samples": 506,
+  "parse_rate": 1.0,
+  "structure_valid_rate": 1.0,
+  "numeric_valid_rate": 1.0,
+  "regex_fallback_rate": 0.0,
+  "closed_set_hit_rate": 1.0,
+  "hallucination_rate": 0.0,
+  "clipped_total": 0,
+  "macro_consistency_rate": 0.332,
+  "sum_vs_total": {
+    "count": 506,
+    "mean_relative_error": 0.0108,
+    "p90_relative_error": 0.0
+  },
+  "ingredient_f1": {
+    "micro_f1": 0.090275,
+    "macro_f1": 0.010956,
+    "num_classes_in_macro": 118
+  },
+  "item_counts": {
+    "predicted_items_mean": 1.8953,
+    "true_items_mean": 3.4901,
+    "abs_diff_mean": 1.8439,
+    "bias": -1.5949,
+    "num_samples": 506
+  },
+  "regression": {
+    "total_weight_g": {
+      "mae": 125.4012,
+      "mse": 31087.2984,
+      "rmse": 176.3159,
+      "medae": 89.5,
+      "r2": -0.3563,
+      "n": 506
+    },
+    "total_calories_kcal": {
+      "mae": 207.9338,
+      "mse": 80346.5576,
+      "rmse": 283.4547,
+      "medae": 173.8,
+      "r2": -0.7888,
+      "n": 506
+    },
+    "protein_g": {
+      "mae": 14.1358,
+      "mse": 476.1545,
+      "rmse": 21.821,
+      "medae": 8.2,
+      "r2": -0.3237,
+      "n": 506
+    },
+    "fat_g": {
+      "mae": 12.0417,
+      "mse": 336.8511,
+      "rmse": 18.3535,
+      "medae": 7.2,
+      "r2": -0.6847,
+      "n": 506
+    },
+    "carbohydrate_g": {
+      "mae": 14.0196,
+      "mse": 394.0812,
+      "rmse": 19.8515,
+      "medae": 8.3,
+      "r2": -0.2912,
+      "n": 506
+    }
+  },
+  "failures": [],
+  "json_legal_rate": 1.0,
+  "split": "test",
+  "adapter": "/root/foodlens/FoodLens/checkpoints/vlm/E6_qlora_s42/adapter_epoch2"
+}

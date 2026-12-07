@@ -1,0 +1,430 @@
+{
+  "run": "E1_resnet_gru_s2026",
+  "model": "resnet_gru",
+  "seed": 2026,
+  "epochs_run": 20,
+  "best_score": 0.745435,
+  "history": [
+    {
+      "train": {
+        "loss": 5.4399669724209945
+      },
+      "val": {
+        "BLEU-1": 0.16541,
+        "BLEU-2": 0.056126,
+        "BLEU-3": 0.046262,
+        "BLEU-4": 0.06702,
+        "bleu_brevity_penalty": 1.0,
+        "ROUGE-L": 0.171436,
+        "CIDEr-D": 0.132391,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 24.394,
+        "score": 0.132391,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.132391
+    },
+    {
+      "train": {
+        "loss": 3.9934083772815816
+      },
+      "val": {
+        "BLEU-1": 0.348245,
+        "BLEU-2": 0.111632,
+        "BLEU-3": 0.088798,
+        "BLEU-4": 0.093344,
+        "bleu_brevity_penalty": 0.699658,
+        "ROUGE-L": 0.249975,
+        "CIDEr-D": 0.307668,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.016,
+        "score": 0.307668,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.307668
+    },
+    {
+      "train": {
+        "loss": 3.5717576771284643
+      },
+      "val": {
+        "BLEU-1": 0.357929,
+        "BLEU-2": 0.117018,
+        "BLEU-3": 0.091617,
+        "BLEU-4": 0.094671,
+        "bleu_brevity_penalty": 0.685636,
+        "ROUGE-L": 0.252973,
+        "CIDEr-D": 0.343942,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 13.81,
+        "score": 0.343942,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.343942
+    },
+    {
+      "train": {
+        "loss": 3.3271959200813246
+      },
+      "val": {
+        "BLEU-1": 0.35629,
+        "BLEU-2": 0.114298,
+        "BLEU-3": 0.087583,
+        "BLEU-4": 0.097621,
+        "bleu_brevity_penalty": 0.731486,
+        "ROUGE-L": 0.258537,
+        "CIDEr-D": 0.366071,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.491,
+        "score": 0.366071,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.366071
+    },
+    {
+      "train": {
+        "loss": 3.158289889129357
+      },
+      "val": {
+        "BLEU-1": 0.375227,
+        "BLEU-2": 0.124906,
+        "BLEU-3": 0.093086,
+        "BLEU-4": 0.101856,
+        "bleu_brevity_penalty": 0.720243,
+        "ROUGE-L": 0.269415,
+        "CIDEr-D": 0.442765,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.322,
+        "score": 0.442765,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.442765
+    },
+    {
+      "train": {
+        "loss": 3.0280030881499074
+      },
+      "val": {
+        "BLEU-1": 0.357016,
+        "BLEU-2": 0.119689,
+        "BLEU-3": 0.088627,
+        "BLEU-4": 0.103986,
+        "bleu_brevity_penalty": 0.774148,
+        "ROUGE-L": 0.26223,
+        "CIDEr-D": 0.448645,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 15.145,
+        "score": 0.448645,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.448645
+    },
+    {
+      "train": {
+        "loss": 2.9212945892364095
+      },
+      "val": {
+        "BLEU-1": 0.381581,
+        "BLEU-2": 0.132568,
+        "BLEU-3": 0.097501,
+        "BLEU-4": 0.105037,
+        "bleu_brevity_penalty": 0.715158,
+        "ROUGE-L": 0.274624,
+        "CIDEr-D": 0.506526,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.246,
+        "score": 0.506526,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.506526
+    },
+    {
+      "train": {
+        "loss": 2.826882306629049
+      },
+      "val": {
+        "BLEU-1": 0.378957,
+        "BLEU-2": 0.13012,
+        "BLEU-3": 0.094429,
+        "BLEU-4": 0.108887,
+        "bleu_brevity_penalty": 0.760985,
+        "ROUGE-L": 0.276307,
+        "CIDEr-D": 0.565842,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.941,
+        "score": 0.565842,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.565842
+    },
+    {
+      "train": {
+        "loss": 2.7392195883826345
+      },
+      "val": {
+        "BLEU-1": 0.391509,
+        "BLEU-2": 0.135925,
+        "BLEU-3": 0.100163,
+        "BLEU-4": 0.107627,
+        "bleu_brevity_penalty": 0.715426,
+        "ROUGE-L": 0.281908,
+        "CIDEr-D": 0.615631,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.25,
+        "score": 0.615631,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.615631
+    },
+    {
+      "train": {
+        "loss": 2.6612805995722915
+      },
+      "val": {
+        "BLEU-1": 0.396766,
+        "BLEU-2": 0.136699,
+        "BLEU-3": 0.097188,
+        "BLEU-4": 0.108261,
+        "bleu_brevity_penalty": 0.726042,
+        "ROUGE-L": 0.282545,
+        "CIDEr-D": 0.598756,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.409,
+        "score": 0.598756,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.598756
+    },
+    {
+      "train": {
+        "loss": 2.5882317319401063
+      },
+      "val": {
+        "BLEU-1": 0.407816,
+        "BLEU-2": 0.143183,
+        "BLEU-3": 0.102708,
+        "BLEU-4": 0.110288,
+        "bleu_brevity_penalty": 0.708776,
+        "ROUGE-L": 0.289485,
+        "CIDEr-D": 0.676151,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.151,
+        "score": 0.676151,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.676151
+    },
+    {
+      "train": {
+        "loss": 2.5203691088383486
+      },
+      "val": {
+        "BLEU-1": 0.402663,
+        "BLEU-2": 0.138267,
+        "BLEU-3": 0.100095,
+        "BLEU-4": 0.111629,
+        "bleu_brevity_penalty": 0.736579,
+        "ROUGE-L": 0.287233,
+        "CIDEr-D": 0.679736,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.568,
+        "score": 0.679736,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.679736
+    },
+    {
+      "train": {
+        "loss": 2.4563387557410294
+      },
+      "val": {
+        "BLEU-1": 0.405895,
+        "BLEU-2": 0.140755,
+        "BLEU-3": 0.099526,
+        "BLEU-4": 0.114634,
+        "bleu_brevity_penalty": 0.755788,
+        "ROUGE-L": 0.294839,
+        "CIDEr-D": 0.689343,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.861,
+        "score": 0.689343,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.689343
+    },
+    {
+      "train": {
+        "loss": 2.400440087325746
+      },
+      "val": {
+        "BLEU-1": 0.404065,
+        "BLEU-2": 0.141929,
+        "BLEU-3": 0.099308,
+        "BLEU-4": 0.114431,
+        "bleu_brevity_penalty": 0.755658,
+        "ROUGE-L": 0.292392,
+        "CIDEr-D": 0.702608,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.859,
+        "score": 0.702608,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.702608
+    },
+    {
+      "train": {
+        "loss": 2.348589778596923
+      },
+      "val": {
+        "BLEU-1": 0.406478,
+        "BLEU-2": 0.141969,
+        "BLEU-3": 0.099645,
+        "BLEU-4": 0.113169,
+        "bleu_brevity_penalty": 0.742968,
+        "ROUGE-L": 0.292243,
+        "CIDEr-D": 0.704466,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.665,
+        "score": 0.704466,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.704466
+    },
+    {
+      "train": {
+        "loss": 2.307967495361286
+      },
+      "val": {
+        "BLEU-1": 0.411419,
+        "BLEU-2": 0.142574,
+        "BLEU-3": 0.099984,
+        "BLEU-4": 0.113553,
+        "bleu_brevity_penalty": 0.741456,
+        "ROUGE-L": 0.296643,
+        "CIDEr-D": 0.718979,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.642,
+        "score": 0.718979,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.718979
+    },
+    {
+      "train": {
+        "loss": 2.2721307191036892
+      },
+      "val": {
+        "BLEU-1": 0.407445,
+        "BLEU-2": 0.141924,
+        "BLEU-3": 0.100274,
+        "BLEU-4": 0.114472,
+        "bleu_brevity_penalty": 0.750178,
+        "ROUGE-L": 0.295416,
+        "CIDEr-D": 0.713404,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.775,
+        "score": 0.713404,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.713404
+    },
+    {
+      "train": {
+        "loss": 2.2488551634426637
+      },
+      "val": {
+        "BLEU-1": 0.410973,
+        "BLEU-2": 0.143775,
+        "BLEU-3": 0.100506,
+        "BLEU-4": 0.11592,
+        "bleu_brevity_penalty": 0.755397,
+        "ROUGE-L": 0.300405,
+        "CIDEr-D": 0.74326,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.855,
+        "score": 0.74326,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.74326
+    },
+    {
+      "train": {
+        "loss": 2.2346014174489506
+      },
+      "val": {
+        "BLEU-1": 0.418434,
+        "BLEU-2": 0.146368,
+        "BLEU-3": 0.101479,
+        "BLEU-4": 0.116122,
+        "bleu_brevity_penalty": 0.746053,
+        "ROUGE-L": 0.300589,
+        "CIDEr-D": 0.745435,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.712,
+        "score": 0.745435,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.745435
+    },
+    {
+      "train": {
+        "loss": 2.22556066448648
+      },
+      "val": {
+        "BLEU-1": 0.41329,
+        "BLEU-2": 0.14383,
+        "BLEU-3": 0.100718,
+        "BLEU-4": 0.115616,
+        "bleu_brevity_penalty": 0.752333,
+        "ROUGE-L": 0.300121,
+        "CIDEr-D": 0.736945,
+        "SPICE": null,
+        "num_samples": 1000,
+        "num_references": 1.0,
+        "avg_prediction_length": 14.808,
+        "score": 0.736945,
+        "score_name": "CIDEr-D"
+      },
+      "score": 0.736945
+    }
+  ],
+  "checkpoint_dir": "/root/foodlens/FoodLens/checkpoints/caption/seed2026/resnet_gru"
+}

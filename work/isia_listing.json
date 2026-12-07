@@ -1,0 +1,84 @@
+{
+  "root": {
+    "bytes": 541,
+    "rows": [
+      {
+        "href": "../",
+        "meta": ""
+      },
+      {
+        "href": "dataset/",
+        "meta": "10-Oct-2024 16:59                   -"
+      },
+      {
+        "href": "code.zip",
+        "meta": "31-Aug-2020 17:06               12496"
+      },
+      {
+        "href": "food500_model.pth",
+        "meta": "02-Aug-2020 17:50           549612548"
+      }
+    ]
+  },
+  "dataset": {
+    "bytes": 1785,
+    "rows": [
+      {
+        "href": "../",
+        "meta": ""
+      },
+      {
+        "href": "ISIA_Food500.z01",
+        "meta": "07-Jul-2020 13:25          4294967296"
+      },
+      {
+        "href": "ISIA_Food500.z02",
+        "meta": "07-Jul-2020 13:26          4294967296"
+      },
+      {
+        "href": "ISIA_Food500.z03",
+        "meta": "07-Jul-2020 13:27          4294967296"
+      },
+      {
+        "href": "ISIA_Food500.z04",
+        "meta": "07-Jul-2020 13:28          4294967296"
+      },
+      {
+        "href": "ISIA_Food500.z05",
+        "meta": "07-Jul-2020 13:29          4294967296"
+      },
+      {
+        "href": "ISIA_Food500.z06",
+        "meta": "07-Jul-2020 13:30          4294967296"
+      },
+      {
+        "href": "ISIA_Food500.z07",
+        "meta": "07-Jul-2020 13:31          4294967296"
+      },
+      {
+        "href": "ISIA_Food500.z08",
+        "meta": "07-Jul-2020 13:33          4294967296"
+      },
+      {
+        "href": "ISIA_Food500.z09",
+        "meta": "07-Jul-2020 13:34          4294967296"
+      },
+      {
+        "href": "ISIA_Food500.z10",
+        "meta": "07-Jul-2020 13:36          4294967296"
+      },
+      {
+        "href": "ISIA_Food500.zip",
+        "meta": "07-Jul-2020 13:36           636880932"
+      },
+      {
+        "href": "metadata_ISIAFood_500.zip",
+        "meta": "07-Jul-2020 12:41             2758541"
+      },
+      {
+        "href": "readme.txt",
+        "meta": "11-Aug-2020 22:15                 206"
+      }
+    ]
+  }
+}

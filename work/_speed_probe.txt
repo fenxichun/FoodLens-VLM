@@ -1,0 +1,7 @@
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `1` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+2026-11-17 18:06:25 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_qwen2vl/speed_probe/test_metrics.json
+2026-11-17 18:06:25 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_qwen2vl/speed_probe/test_diagnostics.json
+2026-11-17 18:06:25 | INFO    | foodlens | 解析成功率 1.000 | JSON 合法率 1.000 | 幻觉率 0.000
+2026-11-17 18:06:25 | INFO    | foodlens | micro-F1 0.642857 | macro-F1 0.48718
+ELAPSED=51

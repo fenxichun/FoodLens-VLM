@@ -1,0 +1,34 @@
+# FoodLens 依赖清单
+#
+# 分三段：本地开发必需 / 云端训练必需 / 按需（模型 II、官方指标实现）。
+# 版本号给的是"已验证或已知可用"的下界，不锁死小版本——矩池云镜像的 CUDA 版本
+# 决定 torch 的安装方式，锁死 torch 版本反而会在云端装不上。
+#
+# 安装顺序建议：
+#   1) 先按平台装 torch（云端用镜像自带的，别再 pip 装一遍）
+#   2) 再 pip install -r requirements.txt
+
+# ---------- 本地开发必需 ----------
+numpy>=1.24
+PyYAML>=6.0
+Pillow>=9.5
+tqdm>=4.65
+pytest>=7.4
+matplotlib>=3.7          # 画收敛曲线与误差分布（训练脚本不依赖）
+
+# ---------- 云端训练必需 ----------
+# torch / torchvision 由平台镜像提供；本地 Windows 建议 pip 装 CPU 版或 CUDA 版
+torch>=2.1
+torchvision>=0.16
+
+# ---------- 模型 II：Qwen2-VL + LoRA（仅云端，本地不需要） ----------
+transformers>=4.45
+peft>=0.10
+accelerate>=0.30
+# bitsandbytes>=0.43     # 仅在启用 4-bit QLoRA 降级方案时安装
+
+# ---------- 官方指标实现（可选） ----------
+# 本项目已提供 BLEU-4 / ROUGE-L / CIDEr-D 的纯 Python 实现，不装也能跑；
+# SPICE 仍需要 Java + Stanford Scene Graph Parser。
+# pycocoevalcap>=1.2
+# nltk>=3.8

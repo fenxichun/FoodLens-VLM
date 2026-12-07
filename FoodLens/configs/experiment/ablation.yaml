@@ -1,0 +1,90 @@
+# 消融实验矩阵（报告表 5-3）
+#
+# 每个 arm 只声明**自变量**，其余参数从 base 继承。这样"改了什么"一眼可见，
+# 也保证同一实验内部的其他条件完全相同（可归因性的前提）。
+#
+# 注意：E3（448 分辨率）要同时改 data.image_size 与 transforms.image_size；
+# E7/E8 只改损失相关开关，不碰骨干与训练轮数。
+
+_inherit_: ../data/nutrition5k.yaml
+
+experiment:
+  name: ablation
+  note: 所有耗时与指标均为待实测，配置里的数值是初始建议值
+
+ablations:
+  - id: E1
+    question: 解码器带来多少收益
+    script: scripts/train_caption.py
+    base: configs/caption/resnet_gru.yaml
+    arms:
+      - {name: A, overrides: {}}
+      - {name: B1, overrides: {model.name: resnet_transformer, model.decoder.type: transformer}}
+    metrics: [SPICE, CIDEr-D, BLEU-4, ROUGE-L]
+    seeds: 2
+
+  - id: E2
+    question: 编码器带来多少收益
+    script: scripts/train_caption.py
+    base: configs/caption/resnet_transformer.yaml
+    arms:
+      - {name: B1, overrides: {}}
+      - {name: B2, overrides: {model.name: vit_transformer, model.encoder.name: vit_b16, model.decoder.encoder_2d_pos: false, model.decoder.nhead: 8}}
+    metrics: [SPICE, CIDEr-D, BLEU-4, ROUGE-L, train_time]
+    seeds: 2
+    caveat: 49 vs 196 token 数不同，结论限定为"该配置下"的对比
+
+  - id: E3
+    question: 提高分辨率是否值得
+    script: scripts/train_caption.py
+    base: configs/caption/resnet_gru.yaml
+    arms:
+      - {name: 224, overrides: {}}
+      - {name: 448, overrides: {data.image_size: 448, data.transforms.image_size: 448, train.batch_size: 16}}
+    metrics: [SPICE, gpu_hours]
+    seeds: 1
+    note: 448 输入下特征图为 14×14，注意力可分辨区域从 49 增至 196
+
+  - id: E4
+    question: 跨任务特征迁移是否有益
+    script: scripts/train_nutrition.py
+    base: configs/nutrition/cnn_multitask.yaml
+    arms:
+      - {name: imagenet_init, overrides: {model.backbone.pretrained: true}}
+      - {name: caption_init, overrides: {model.backbone.weights_path: checkpoints/caption/resnet_gru/best.pt}}
+    metrics: [calories_mae, micro_f1]
+    seeds: 1
+
+  - id: E7
+    question: 总重量该不该按 coverage 加权
+    script: scripts/train_nutrition.py
+    base: configs/nutrition/cnn_multitask.yaml
+    arms:
+      - {name: unweighted, overrides: {loss.coverage_weighted_total: false}}
+      - {name: coverage_weighted, overrides: {loss.coverage_weighted_total: true}}
+    metrics: [total_weight_mae, mae_by_coverage_stratum]
+    seeds: 1
+
+  - id: E8
+    question: 部分标签该怎么监督
+    script: scripts/train_nutrition.py
+    base: configs/nutrition/cnn_multitask.yaml
+    arms:
+      - {name: A0_all_negative, overrides: {loss.neg_weight_mode: all_negative}}
+      - {name: A1_soft_rho, overrides: {loss.neg_weight_mode: soft, loss.use_class_weights: true}}
+      - {name: A2_full_only, overrides: {loss.neg_weight_mode: full_only, loss.full_only_threshold: 0.99}}
+      - {name: A3_soft_no_class_weight, overrides: {loss.neg_weight_mode: soft, loss.use_class_weights: false}}
+    metrics: [micro_f1, macro_f1, f1_by_coverage_stratum, predicted_items_mean]
+    seeds: 1
+
+  - id: E6
+    question: 预训练多模态模型的上限差多少
+    script: scripts/train_qwen2vl.py
+    base: configs/vlm/qwen2vl_lora.yaml
+    arms:
+      - {name: bf16_r16, overrides: {lora.rank: 16, lora.alpha: 32}}
+      - {name: bf16_r32, overrides: {lora.rank: 32, lora.alpha: 64}}
+      - {name: qlora_4bit, overrides: {model.load_in_4bit: true}}
+    metrics: [ingredient_f1, calories_mae, json_legal_rate, hallucination_rate]
+    seeds: 1
+    note: 每组约 1 h，含加载 / M0 / 训练 / 推理四段

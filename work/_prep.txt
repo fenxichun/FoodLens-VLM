@@ -1,0 +1,62 @@
+2026-11-10 23:46:57 | INFO    | foodlens.prepare_data | 浠诲姟绫诲瀷: nutrition
+2026-11-10 23:46:57 | INFO    | foodlens.prepare_data | train: 2338 鏉?
+2026-11-10 23:46:57 | INFO    | foodlens.prepare_data | val: 414 鏉?
+2026-11-10 23:46:57 | INFO    | foodlens.prepare_data | test: 506 鏉?
+2026-11-10 23:46:57 | INFO    | foodlens.data.label_mapping | 绫诲埆鏄犲皠宸蹭繚瀛? C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\data\metadata\label_map.json锛?58 绫伙級
+2026-11-10 23:46:57 | INFO    | foodlens.prepare_data | 绫诲埆鏄犲皠: 158 绫?鈫?C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\data\metadata\label_map.json
+2026-11-10 23:46:57 | INFO    | foodlens.prepare_data | 瑙勮寖鍖栨竻鍗曞凡鍐欏叆: C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\data\processed\nutrition5k\train.jsonl
+2026-11-10 23:46:57 | INFO    | foodlens.prepare_data | 瑙勮寖鍖栨竻鍗曞凡鍐欏叆: C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\data\processed\nutrition5k\val.jsonl
+2026-11-10 23:46:57 | INFO    | foodlens.prepare_data | 瑙勮寖鍖栨竻鍗曞凡鍐欏叆: C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\data\processed\nutrition5k\test.jsonl
+2026-11-10 23:46:58 | INFO    | foodlens.prepare_data | 缁撴灉宸插啓鍏? C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\data\metadata\split_stats.json
+2026-11-10 23:46:58 | INFO    | foodlens.prepare_data | 缁撴灉宸插啓鍏? C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\data\metadata\class_frequencies.json
+2026-11-10 23:46:58 | INFO    | foodlens.prepare_data | 缁撴灉宸插啓鍏? C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\data\metadata\class_scope.json
+{
+  "num_classes": 158,
+  "splits": {
+    "train": {
+      "num_samples": 2338,
+      "classes_present": 151,
+      "items_total": 8368,
+      "items_per_image": 3.579,
+      "coverage_strata": {
+        "full": 1213,
+        "partial": 1058,
+        "severe": 67
+      }
+    },
+    "val": {
+      "num_samples": 414,
+      "classes_present": 100,
+      "items_total": 1777,
+      "items_per_image": 4.292,
+      "coverage_strata": {
+        "full": 136,
+        "partial": 271,
+        "severe": 7
+      }
+    },
+    "test": {
+      "num_samples": 506,
+      "classes_present": 118,
+      "items_total": 1766,
+      "items_per_image": 3.49,
+      "coverage_strata": {
+        "full": 268,
+        "partial": 224,
+        "severe": 14
+      }
+    }
+  },
+  "scope": {
+    "num_classes": 158,
+    "train_classes": 151,
+    "train_classes_freq_ge_5": 128,
+    "main_scope_num_classes": 109,
+    "main_scope_definition": "test_present 鈭?train_freq>=5",
+    "unseen_in_train": [
+      "bread",
+      "pilaf",
+      "tuna salad"
+    ]
+  }
+}

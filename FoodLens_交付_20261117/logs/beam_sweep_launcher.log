@@ -1,0 +1,20 @@
+=== BEAM SWEEP START 2026-11-17 13:27:49 ===
+--- 2026-11-17 13:27:49 beam_resnet_gru_b1
+    exit=0
+--- 2026-11-17 13:27:58 beam_resnet_gru_b3
+    exit=0
+--- 2026-11-17 13:28:08 beam_resnet_gru_b5
+    exit=0
+--- 2026-11-17 13:28:18 beam_resnet_transformer_b1
+    exit=0
+--- 2026-11-17 13:28:30 beam_resnet_transformer_b3
+    exit=0
+--- 2026-11-17 13:28:43 beam_resnet_transformer_b5
+    exit=0
+--- 2026-11-17 13:28:57 beam_vit_frozen_b1
+    exit=0
+--- 2026-11-17 13:29:10 beam_vit_frozen_b3
+    exit=0
+--- 2026-11-17 13:29:25 beam_vit_frozen_b5
+    exit=0
+=== BEAM SWEEP DONE 2026-11-17 13:29:45 ===

@@ -1,0 +1,7 @@
+rc=0
+--- STDOUT ---
+0
+cleaned
+
+--- STDERR ---
+

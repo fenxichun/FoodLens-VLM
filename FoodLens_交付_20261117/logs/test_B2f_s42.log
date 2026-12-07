@@ -1,0 +1,31 @@
+2026-11-17 14:59:56 | INFO    | foodlens | ======================================================================
+2026-11-17 14:59:56 | INFO    | foodlens | 启动任务: evaluate_caption | run=test_B2f_s42
+2026-11-17 14:59:56 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/caption/vit_transformer.yaml
+2026-11-17 14:59:56 | INFO    | foodlens | 命令行覆盖: {"eval.spice_jar": "/root/foodlens/spice/spice-1.0.jar", "train.num_workers": 6}
+2026-11-17 14:59:56 | INFO    | foodlens | run                : test_B2f_s42
+2026-11-17 14:59:56 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/caption/vit_transformer.yaml
+2026-11-17 14:59:56 | INFO    | foodlens | seed               : 42
+2026-11-17 14:59:56 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 14:59:56 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 14:59:56 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 14:59:56 | INFO    | foodlens | device             : cuda
+2026-11-17 14:59:56 | INFO    | foodlens | cuda_available     : True
+2026-11-17 14:59:56 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 14:59:56 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 14:59:56 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 14:59:56 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 14:59:56 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 14:59:56 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 14:59:56 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 14:59:56 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 14:59:56 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 14:59:56 | INFO    | foodlens | test 数据集: 4938 条
+2026-11-17 14:59:58 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: /root/foodlens/FoodLens/checkpoints/caption/vit_frozen/best.pt（epoch=10, step=6490, best=0.752815）
+2026-11-17 15:00:40 | INFO    | foodlens | 逐句预测已写入 /root/foodlens/FoodLens/results/evaluate_caption/test_B2f_s42/test_predictions.jsonl
+2026-11-17 15:03:59 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/evaluate_caption/test_B2f_s42/test_metrics.json
+2026-11-17 15:03:59 | INFO    | foodlens | SPICE            : 0.160298
+2026-11-17 15:03:59 | INFO    | foodlens | CIDEr-D          : 0.730183
+2026-11-17 15:03:59 | INFO    | foodlens | BLEU-4           : 0.114173
+2026-11-17 15:03:59 | INFO    | foodlens | ROUGE-L          : 0.291206
+2026-11-17 15:03:59 | INFO    | foodlens | num_samples      : 4938
+2026-11-17 15:03:59 | INFO    | foodlens | num_references   : 1.0

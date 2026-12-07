@@ -1,0 +1,161 @@
+Initialized empty Git repository in C:/Users/12992/Desktop/2026-2/绁炵粡缃戠粶涓庢繁搴﹀涔?FoodLens/.git/
+warning: in the working copy of '.env.example', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'configs/caption/resnet_gru.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'configs/caption/resnet_transformer.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'configs/caption/vit_transformer.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'configs/data/food500.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'configs/data/nutrition5k.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'configs/experiment/ablation.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'configs/experiment/baseline.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'configs/nutrition/cnn_multitask.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'configs/vlm/qwen2vl_lora.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'conftest.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/data_pending_questions.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/design_notes.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/caption/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/caption/attention.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/caption/encoder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/caption/gru_decoder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/caption/resnet_gru.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/caption/resnet_transformer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/caption/transformer_decoder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/caption/vit_transformer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/nutrition/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/nutrition/backbone.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/nutrition/cnn_multitask.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/nutrition/ingredient_head.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/nutrition/nutrition_head.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/nutrition/weight_head.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/vlm/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/vlm/json_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/vlm/lora_trainer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'models/vlm/qwen_loader.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'requirements.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/audit_data.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/check_environment.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/evaluate_caption.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/evaluate_nutrition.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/evaluate_qwen2vl.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/predict.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/prepare_data.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/train_caption.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/train_nutrition.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/train_qwen2vl.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/data_audit.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/food500_dataset.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/label_mapping.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/nutrition5k_dataset.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/transforms.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/evaluation/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/evaluation/caption_metrics.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/evaluation/classification_metrics.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/evaluation/json_metrics.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/evaluation/pipelines.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/evaluation/regression_metrics.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/training/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/training/checkpoint.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/training/losses.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/training/optimizer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/training/trainer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/utils/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/utils/cli.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/utils/config.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/utils/device.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/utils/logger.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/utils/seed.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_config.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_dataset.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_json_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_label_mapping.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_models.py', LF will be replaced by CRLF the next time Git touches it
+--- staged count ---
+76
+--- staged files ---
+.env.example
+.gitignore
+README.md
+configs/caption/resnet_gru.yaml
+configs/caption/resnet_transformer.yaml
+configs/caption/vit_transformer.yaml
+configs/data/food500.yaml
+configs/data/nutrition5k.yaml
+configs/experiment/ablation.yaml
+configs/experiment/baseline.yaml
+configs/nutrition/cnn_multitask.yaml
+configs/vlm/qwen2vl_lora.yaml
+conftest.py
+docs/.gitkeep
+docs/data_pending_questions.md
+docs/design_notes.md
+models/__init__.py
+models/caption/__init__.py
+models/caption/attention.py
+models/caption/encoder.py
+models/caption/gru_decoder.py
+models/caption/resnet_gru.py
+models/caption/resnet_transformer.py
+models/caption/transformer_decoder.py
+models/caption/vit_transformer.py
+models/nutrition/__init__.py
+models/nutrition/backbone.py
+models/nutrition/cnn_multitask.py
+models/nutrition/ingredient_head.py
+models/nutrition/nutrition_head.py
+models/nutrition/weight_head.py
+models/vlm/__init__.py
+models/vlm/json_generator.py
+models/vlm/lora_trainer.py
+models/vlm/qwen_loader.py
+requirements.txt
+scripts/audit_data.py
+scripts/check_environment.py
+scripts/evaluate_caption.py
+scripts/evaluate_nutrition.py
+scripts/evaluate_qwen2vl.py
+scripts/predict.py
+scripts/prepare_data.py
+scripts/train_caption.py
+scripts/train_nutrition.py
+scripts/train_qwen2vl.py
+src/__init__.py
+src/data/__init__.py
+src/data/data_audit.py
+src/data/food500_dataset.py
+src/data/label_mapping.py
+src/data/nutrition5k_dataset.py
+src/data/transforms.py
+src/evaluation/__init__.py
+src/evaluation/caption_metrics.py
+src/evaluation/classification_metrics.py
+src/evaluation/json_metrics.py
+src/evaluation/pipelines.py
+src/evaluation/regression_metrics.py
+src/training/__init__.py
+src/training/checkpoint.py
+src/training/losses.py
+src/training/optimizer.py
+src/training/trainer.py
+src/utils/__init__.py
+src/utils/cli.py
+src/utils/config.py
+src/utils/device.py
+src/utils/logger.py
+src/utils/seed.py
+tests/__init__.py
+tests/test_config.py
+tests/test_dataset.py
+tests/test_json_generator.py
+tests/test_label_mapping.py
+tests/test_models.py
+--- ignored check (should be empty) ---
+A  .env.example
+A  .gitignore
+A  README.md
+A  configs/caption/resnet_gru.yaml
+A  configs/caption/resnet_transformer.yaml

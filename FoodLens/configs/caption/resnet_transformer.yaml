@@ -1,0 +1,66 @@
+# 结构 B1：ResNet-101 网格 + Transformer 解码器（开题报告 5.4）
+#
+# E1 的对照臂：编码器、数据、分词、最大长度、早停准则与结构 A 完全相同，
+# **唯一变量是解码器类型**。改这里的任何一项都会破坏 E1 的可归因性。
+#
+# 输入分辨率继承 `data.image_size`（224 → 49 token）。若把 E3 的 448 用在 B1 上，
+# token 数变 196，解码器的二维位置嵌入表会自动跟着变大（encoder_tokens 由编码器决定）。
+
+_inherit_: ../data/food500.yaml
+
+model:
+  name: resnet_transformer  # 决定加载哪个模型类
+  encoder:
+    name: resnet101         # 会被 from_config 校验：B1 的编码器只能是 ResNet-101（B2 才用 ViT）
+    pretrained: true
+    freeze: false
+    weights_path: null
+  decoder:
+    type: transformer
+    d_model: 512
+    nhead: 8
+    num_layers: 4
+    dim_feedforward: 2048
+    dropout: 0.1
+    max_len: 64
+    # 卷积特征不含位置语义，网格 token 必须补二维位置嵌入
+    encoder_2d_pos: true
+  vocab_size: null
+  pad_index: 0
+  start_index: 1
+  end_index: 2
+
+train:
+  epochs: 20
+  batch_size: 32
+  grad_accum: 1
+  num_workers: 0
+  precision: bf16
+  max_grad_norm: 1.0
+  log_every: 50
+  patience: 5
+  monitor: score            # score = SPICE 可用时取 SPICE，否则 CIDEr-D
+  mode: max
+  limit_train_batches: null
+
+optimizer:
+  name: adamw
+  lr: 0.0003
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+
+scheduler:
+  name: cosine
+  warmup_ratio: 0.05
+  min_lr_ratio: 0.01
+
+checkpoint:
+  dir: "${FOODLENS_CHECKPOINTS:-checkpoints}/caption/resnet_transformer"
+  save_every_steps: 500
+  monitor: score
+  mode: max
+
+eval:
+  beam_size: 3
+  max_length: 30
+  min_length: 3

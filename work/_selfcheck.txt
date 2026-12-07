@@ -1,0 +1,6 @@
+num_classes: 158
+first5: ['almonds', 'apple', 'artichokes', 'arugula', 'asparagus']
+has_bread/pilaf/tuna_salad: [19, 109, 144]
+train rows 2338 missing_img 0 items_mean 3.579 coverage_median 0.9947
+val rows 414 missing_img 0 items_mean 4.292 coverage_median 0.9655
+test rows 506 missing_img 0 items_mean 3.49 coverage_median 0.9972

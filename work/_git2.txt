@@ -1,0 +1,24 @@
+--- staged count ---
+86
+--- gitkeep tracked ---
+checkpoints/caption/.gitkeep
+checkpoints/nutrition/.gitkeep
+checkpoints/vlm/.gitkeep
+data/metadata/.gitkeep
+data/processed/food500/.gitkeep
+data/processed/nutrition5k/.gitkeep
+data/raw/food500/.gitkeep
+data/raw/nutrition5k/.gitkeep
+docs/.gitkeep
+logs/.gitkeep
+results/.gitkeep
+--- any data/weights leaked? (should be empty) ---
+data/metadata/.gitkeep
+data/processed/food500/.gitkeep
+data/processed/nutrition5k/.gitkeep
+data/raw/food500/.gitkeep
+data/raw/nutrition5k/.gitkeep
+--- ignore probe ---
+.gitignore:22:/data/metadata/*	data/metadata/label_map.json
+.gitignore:57:*.jsonl	data/processed/nutrition5k/train.jsonl
+.gitignore:29:/checkpoints/*/*	checkpoints/nutrition/x/best.pt

@@ -1,0 +1,75 @@
+# 模型 I：CNN 三分支多任务（开题报告 5.5）
+#
+# 损失与负样本策略的默认值就是报告推荐的配置：
+#   lambda 三项各 1.0（粗网格 0.5/1.0/2.0 中取中值）
+#   neg_weight_mode=soft  → E8 的 A1 臂
+#   coverage_weighted_total=false → E7 的默认（不加权）臂
+# 改这些值就是换消融臂，不要直接改代码。
+
+_inherit_: ../data/nutrition5k.yaml
+
+model:
+  name: cnn_multitask
+  num_classes: 158
+  backbone:
+    name: resnet101
+    pretrained: true
+    freeze: false
+    out_dim: 512          # 1×1 卷积把 2048 降到 512（报告 5.5.2）
+    weights_path: null
+  heads:
+    attention_hidden_dim: null   # null 表示用 out_dim/2
+    weight_hidden_dim: 512
+    nutrition_hidden_dim: 256
+    dropout: 0.2
+  # JSON 拼装阈值；训练后在验证集上按 micro-F1 重新选取并覆盖（报告 5.5.4）
+  threshold: 0.5
+
+loss:
+  lambda_classification: 1.0
+  lambda_weight: 1.0
+  lambda_nutrition: 1.0
+  smooth_l1_beta: 1.0
+  # 负样本策略：soft（A1 推荐）/ all_negative（A0）/ full_only（A2）
+  neg_weight_mode: soft
+  full_only_threshold: 0.99
+  # 类别频率权重 w_c = f_c^-0.5；A3 臂设为 false
+  use_class_weights: true
+  # 总重损失是否按 coverage 加权；默认 false（E7 的对照臂才打开）
+  coverage_weighted_total: false
+
+train:
+  epochs: 30
+  batch_size: 32
+  grad_accum: 1
+  num_workers: 0
+  precision: bf16
+  max_grad_norm: 1.0
+  log_every: 20
+  patience: 6
+  monitor: micro_f1
+  mode: max
+  limit_train_batches: null
+
+optimizer:
+  name: adamw
+  lr: 0.0003
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+
+scheduler:
+  name: cosine
+  warmup_ratio: 0.05
+  min_lr_ratio: 0.01
+
+checkpoint:
+  dir: "${FOODLENS_CHECKPOINTS:-checkpoints}/nutrition/cnn_multitask"
+  save_every_steps: 200     # 矩池云要求每 200 步存盘（报告 6）
+  monitor: micro_f1
+  mode: max
+
+eval:
+  # 阈值搜索区间；在验证集上按 micro-F1 选，不碰测试集
+  threshold_grid: [0.05, 0.95, 0.05]
+  # macro-F1 主口径：测试集出现 ∩ 训练集频率 ≥5 次（报告 5.8）
+  macro_freq_threshold: 5

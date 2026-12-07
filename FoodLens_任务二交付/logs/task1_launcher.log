@@ -1,0 +1,9 @@
+=== [2026-11-17 10:30:03] TASK1 START on ZNNvL8 ===
+NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB
+=== [2026-11-17 10:30:03] start resnet_gru -> E1_resnet_gru_s42 ===
+=== [2026-11-17 10:58:06] resnet_gru exit=0 ===
+=== [2026-11-17 10:58:06] start resnet_transformer -> E1_resnet_transformer_s42 ===
+=== [2026-11-17 11:22:37] resnet_transformer exit=0 ===
+=== [2026-11-17 11:22:37] start vit_transformer -> E1_vit_transformer_s42 ===
+=== [2026-11-17 11:45:09] vit_transformer exit=0 ===
+=== [2026-11-17 11:45:09] TASK1 ALL_DONE ===

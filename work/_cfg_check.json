@@ -1,0 +1,19 @@
+{
+  "train.batch_size": 1,
+  "train.grad_accum": 16,
+  "train.epochs": 3,
+  "train.num_workers": 0,
+  "processor.max_pixels": 112896,
+  "processor.min_pixels": 112896,
+  "lora.rank": 16,
+  "model.dtype": "bf16",
+  "model.load_in_4bit": false,
+  "model.freeze_vision_tower": true,
+  "model.gradient_checkpointing": true,
+  "data.num_classes": 158,
+  "probe.batch_sizes": [
+    1,
+    2,
+    4
+  ]
+}

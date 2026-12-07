@@ -1,0 +1,2 @@
+=== conda py_enviroment torch ===
+3.9.23 2.8.0+cu126

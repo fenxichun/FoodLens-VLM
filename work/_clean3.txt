@@ -1,0 +1,6 @@
+removed checkpoints/nutrition/cnn_multitask
+removed results/train_nutrition
+removed results/evaluate_nutrition
+removed log cfg_probe.log
+removed log smoke5.log
+removed log smoke_eval2.log

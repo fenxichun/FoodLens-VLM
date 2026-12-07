@@ -1,0 +1,3 @@
+removed C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\checkpoints\nutrition\cnn_multitask
+removed C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\results\train_nutrition
+removed C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\results\evaluate_nutrition

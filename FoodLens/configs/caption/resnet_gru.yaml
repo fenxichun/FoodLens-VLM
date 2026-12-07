@@ -1,0 +1,64 @@
+# 结构 A：ResNet-101 网格 + 加性注意力 + GRU（开题报告 5.3）
+#
+# 训练超参为**初始建议值**，未在本地验证过完整收敛；正式实验必须按实测调整，
+# 并在结果表中注明实际使用的值。
+#
+# 输入分辨率由 `data.image_size` 决定（本配置继承自 data/food500.yaml 的 224）。
+# E3 的 448 消融只改那一处，ResNet 的 token 数会自动从 49 变 196，无需改代码。
+
+_inherit_: ../data/food500.yaml
+
+model:
+  name: resnet_gru            # 决定加载哪个模型类（代码会校验，不是注释）
+  encoder:
+    name: resnet101           # 会被 from_config 校验：结构 A 的编码器只能是 ResNet-101
+    pretrained: true          # ImageNet 权重；离线时会在日志中明确警告并退化为随机初始化
+    freeze: false             # 特征缓存阶段设为 true
+    weights_path: null
+  decoder:
+    type: gru
+    embed_dim: 512
+    hidden_dim: 512           # GRU 隐状态维度（注意力查询维）
+    attention_dim: 512        # 加性注意力的打分隐层
+    dropout: 0.3
+  vocab_size: null            # 运行时从 data/metadata/food500_vocab.json 读取，不在这里写死
+  pad_index: 0
+  start_index: 1
+  end_index: 2
+
+train:
+  epochs: 20
+  batch_size: 32
+  grad_accum: 1
+  num_workers: 0              # Windows 本地开发建议 0；Linux 上可设 4–8
+  precision: bf16             # fp32 / bf16 / fp16；CPU 上自动退化为 fp32
+  max_grad_norm: 1.0
+  log_every: 50
+  patience: 5                 # 连续 N 轮监控指标不升即停止（0 表示不早停）
+  # 早停准则：score = SPICE 可用时取 SPICE，否则 CIDEr-D（由 evaluate_caption_model 决定）。
+  # 不能写 SPICE——SPICE 缺失时该键为 None，best.pt 将永远不落盘。
+  monitor: score
+  mode: max
+  limit_train_batches: null   # 调试用：只跑前 N 个 batch
+
+optimizer:
+  name: adamw
+  lr: 0.0003
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+
+scheduler:
+  name: cosine
+  warmup_ratio: 0.05
+  min_lr_ratio: 0.01
+
+checkpoint:
+  dir: "${FOODLENS_CHECKPOINTS:-checkpoints}/caption/resnet_gru"
+  save_every_steps: 500
+  monitor: score
+  mode: max
+
+eval:
+  beam_size: 3
+  max_length: 30
+  min_length: 3

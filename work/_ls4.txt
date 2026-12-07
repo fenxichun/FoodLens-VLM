@@ -1,0 +1,7 @@
+test >dir
+train >dir
+val >dir
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\images\images\test\dish_1556575327.png
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\images\images\test\dish_1557862345.png
+C:\Users\12992\Desktop\2026-2\神经网络与深度学习\images\images\test\dish_1557862696.png
+total png: 3258

@@ -1,0 +1,39 @@
+# 未使用导入: 0
+
+# 配置文件顶层键
+  caption: ['checkpoint', 'data', 'device', 'eval', 'model', 'optimizer', 'paths', 'project', 'scheduler', 'seed', 'train']
+  nutrition: ['checkpoint', 'data', 'device', 'eval', 'loss', 'model', 'optimizer', 'paths', 'project', 'scheduler', 'seed', 'train']
+  vlm: ['checkpoint', 'data', 'device', 'generation', 'lora', 'model', 'optimizer', 'paths', 'probe', 'processor', 'project', 'scheduler', 'seed', 'train']
+  data_n5k: ['data', 'device', 'paths', 'project', 'seed']
+  data_food500: ['data', 'device', 'eval', 'paths', 'project', 'seed']
+
+# 配置键覆盖检查（引用但配置里不存在的键）
+  caption: ['a.b', 'ablations', 'c', 'data.caption_separator', 'data.fields.item_name', 'data.fields.items', 'data.image_root.train', 'data.label_map', 'data.log_targets', 'data.negative_weight', 'data.not_a_key', 'data.num_classes', 'data.strict_fields', 'deterministic', 'eval.macro_freq_threshold', 'eval.threshold_grid', 'generation', 'generation.instruction', 'generation.macro_tolerance', 'generation.match_threshold', 'lora', 'lora.rank', 'lora.target_modules', 'loss', 'loss.coverage_weighted_total', 'loss.neg_weight_mode', 'loss.use_class_weights', 'model.attn_implementation', 'model.dtype', 'model.encoder.image_size', 'model.freeze_vision_tower', 'model.gradient_checkpointing', 'model.load_in_4bit', 'model.num_classes', 'model.path', 'model.threshold', 'probe', 'probe.steps_per_size', 'processor', 'runs', 'train.lr', 'train.max_length']
+  nutrition: ['a.b', 'ablations', 'c', 'data.caption_separator', 'data.image_root.train', 'data.list_key', 'data.max_length', 'data.not_a_key', 'data.vocab_file', 'data.vocab_max_size', 'data.vocab_min_freq', 'deterministic', 'eval.beam_size', 'eval.max_length', 'eval.metrics', 'eval.spice_jar', 'generation', 'generation.instruction', 'generation.macro_tolerance', 'generation.match_threshold', 'lora', 'lora.rank', 'lora.target_modules', 'model.attn_implementation', 'model.decoder.hidden_dim', 'model.decoder.type', 'model.dtype', 'model.encoder.image_size', 'model.freeze_vision_tower', 'model.gradient_checkpointing', 'model.load_in_4bit', 'model.path', 'model.start_index', 'probe', 'probe.steps_per_size', 'processor', 'runs', 'train.lr', 'train.max_length']
+  vlm: ['a.b', 'ablations', 'c', 'data.caption_separator', 'data.image_root.train', 'data.list_key', 'data.max_length', 'data.not_a_key', 'data.vocab_file', 'data.vocab_max_size', 'data.vocab_min_freq', 'deterministic', 'eval', 'eval.beam_size', 'eval.macro_freq_threshold', 'eval.max_length', 'eval.metrics', 'eval.spice_jar', 'eval.threshold_grid', 'loss', 'loss.coverage_weighted_total', 'loss.neg_weight_mode', 'loss.use_class_weights', 'model.decoder.hidden_dim', 'model.decoder.type', 'model.encoder.image_size', 'model.num_classes', 'model.start_index', 'model.threshold', 'runs', 'train.lr', 'train.mode', 'train.monitor', 'train.patience']
+  data_n5k: ['a.b', 'ablations', 'c', 'checkpoint.dir', 'checkpoint.monitor', 'checkpoint.save_every_steps', 'data.caption_separator', 'data.image_root.train', 'data.list_key', 'data.max_length', 'data.not_a_key', 'data.vocab_file', 'data.vocab_max_size', 'data.vocab_min_freq', 'deterministic', 'eval', 'eval.beam_size', 'eval.macro_freq_threshold', 'eval.max_length', 'eval.metrics', 'eval.spice_jar', 'eval.threshold_grid', 'generation', 'generation.instruction', 'generation.macro_tolerance', 'generation.match_threshold', 'lora', 'lora.rank', 'lora.target_modules', 'loss', 'loss.coverage_weighted_total', 'loss.neg_weight_mode', 'loss.use_class_weights', 'model', 'model.attn_implementation', 'model.decoder.hidden_dim', 'model.decoder.type', 'model.dtype', 'model.encoder.image_size', 'model.freeze_vision_tower', 'model.gradient_checkpointing', 'model.load_in_4bit', 'model.name', 'model.num_classes', 'model.path', 'model.start_index', 'model.threshold', 'probe', 'probe.steps_per_size', 'processor', 'runs', 'train.batch_size', 'train.epochs', 'train.grad_accum', 'train.limit_train_batches', 'train.log_every', 'train.lr', 'train.max_grad_norm', 'train.max_length', 'train.mode', 'train.monitor', 'train.num_workers', 'train.patience', 'train.precision']
+  data_food500: ['a.b', 'ablations', 'c', 'checkpoint.dir', 'checkpoint.monitor', 'checkpoint.save_every_steps', 'data.caption_separator', 'data.fields.item_name', 'data.fields.items', 'data.image_root.train', 'data.label_map', 'data.log_targets', 'data.negative_weight', 'data.not_a_key', 'data.num_classes', 'data.strict_fields', 'deterministic', 'eval.beam_size', 'eval.macro_freq_threshold', 'eval.threshold_grid', 'generation', 'generation.instruction', 'generation.macro_tolerance', 'generation.match_threshold', 'lora', 'lora.rank', 'lora.target_modules', 'loss', 'loss.coverage_weighted_total', 'loss.neg_weight_mode', 'loss.use_class_weights', 'model', 'model.attn_implementation', 'model.decoder.hidden_dim', 'model.decoder.type', 'model.dtype', 'model.encoder.image_size', 'model.freeze_vision_tower', 'model.gradient_checkpointing', 'model.load_in_4bit', 'model.name', 'model.num_classes', 'model.path', 'model.start_index', 'model.threshold', 'probe', 'probe.steps_per_size', 'processor', 'runs', 'train.batch_size', 'train.epochs', 'train.grad_accum', 'train.limit_train_batches', 'train.log_every', 'train.lr', 'train.max_grad_norm', 'train.max_length', 'train.mode', 'train.monitor', 'train.num_workers', 'train.patience', 'train.precision']
+
+# 脚本 --help
+  OK  audit_data.py rc=0
+  OK  check_environment.py rc=0
+  OK  evaluate_caption.py rc=0
+  OK  evaluate_nutrition.py rc=0
+  OK  evaluate_qwen2vl.py rc=0
+  OK  predict.py rc=0
+  OK  prepare_data.py rc=0
+  OK  train_caption.py rc=0
+  OK  train_nutrition.py rc=0
+  OK  train_qwen2vl.py rc=0
+
+# checkpoint 保存 / 恢复往返
+  权重一致=True epoch=3 step=120 best=0.42
+  优化器状态恢复=True
+  RNG 状态存在=True
+  best 文件存在=True history=2 best_score=0.3
+
+# 缺失标签语义（真实数据抽样）
+  样本数=64 每样本正类均值=3.61 负类均值=147.1 未知均值=7.3
+  存在未知标签的样本数=3
+  coverage 范围=(0.194, 1.000)
+  未知位不影响损失=True loss=0.1733

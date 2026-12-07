@@ -1,0 +1,26 @@
+2026-11-17 16:31:15 | INFO    | foodlens | ======================================================================
+2026-11-17 16:31:15 | INFO    | foodlens | 启动任务: task2_extras | run=extras_test
+2026-11-17 16:31:15 | INFO    | foodlens | 配置文件: /root/foodlens/FoodLens/configs/nutrition/cnn_multitask.yaml
+2026-11-17 16:31:15 | INFO    | foodlens | 命令行覆盖: {"train.num_workers": 6}
+2026-11-17 16:31:15 | INFO    | foodlens | run                : extras_test
+2026-11-17 16:31:15 | INFO    | foodlens | config             : /root/foodlens/FoodLens/configs/nutrition/cnn_multitask.yaml
+2026-11-17 16:31:15 | INFO    | foodlens | seed               : 42
+2026-11-17 16:31:15 | INFO    | foodlens | platform           : Linux-5.15.0-161-generic-x86_64-with-glibc2.35
+2026-11-17 16:31:15 | INFO    | foodlens | python             : 3.10.12
+2026-11-17 16:31:15 | INFO    | foodlens | torch              : 2.8.0+cu128
+2026-11-17 16:31:15 | INFO    | foodlens | device             : cuda
+2026-11-17 16:31:15 | INFO    | foodlens | cuda_available     : True
+2026-11-17 16:31:15 | INFO    | foodlens | cuda_version       : 12.8
+2026-11-17 16:31:15 | INFO    | foodlens | cudnn              : 91002
+2026-11-17 16:31:15 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
+2026-11-17 16:31:15 | INFO    | foodlens | gpu_total_memory_gb : 23.52
+2026-11-17 16:31:15 | INFO    | foodlens | gpu_capability     : 8.9
+2026-11-17 16:31:15 | INFO    | foodlens | gpu_count          : 1
+2026-11-17 16:31:15 | INFO    | foodlens | bf16_supported     : True
+2026-11-17 16:31:15 | INFO    | foodlens | cpu_count          : 192
+2026-11-17 16:31:15 | INFO    | foodlens | git_commit         : unknown
+2026-11-17 16:31:15 | INFO    | foodlens | 类别数: 158
+2026-11-17 16:31:15 | INFO    | foodlens | 朴素基线: {'num_test': 506, 'train_mean': 213.5962, 'train_median': 172.0, 'mae_mean_predictor': 120.681, 'mae_median_predictor': 114.8715}
+2026-11-17 16:31:17 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: /root/foodlens/FoodLens/checkpoints/nutrition/M1_A1_s42/best.pt（epoch=22, step=1702, best=0.281541）
+2026-11-17 16:31:19 | INFO    | foodlens | JSON 校验: {'num_rows': 506, 'structure_legal_rate': 1.0, 'numeric_legal_rate_after_clip': 0.8597, 'numeric_out_of_range_rate': 0.1403, 'weight_sum_over_total': {'mean': 1.1, 'median': 1.0, 'p10': 0.0, 'p90': 2.079, 'abs_dev_median': 0.491}, 'predicted_items_mean': 5.057, 'truth_items_mean': 3.49, 'empty_prediction_rate': 0.1166, 'threshold': 0.2}
+2026-11-17 16:31:19 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/task2_extras/extras_test/test_extras.json

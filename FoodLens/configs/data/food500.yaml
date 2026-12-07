@@ -1,0 +1,73 @@
+# Food-500 Cap 图文对数据配置
+#
+# 数据来源（已核实）：
+#   标注官方仓库 aaronma2020/Food500-Cap 只给 cat/filename/caption 三个字段，不含图像；
+#   图像取自 ISIA Food-500。为避免下载 40.6 GB 全量，改用 HF 镜像 advancedcv/Food500Cap
+#   的图文一体 parquet（2.79 GB），由 work/convert_food500.py 拆成下面的磁盘布局。
+#
+# 实际条数：train 19,877 + test 4,938 = 24,815（官方 README 写 19,760 / 4,940，有出入，以本地为准）
+# 字段名已用 parquet 与 finetune_data.json 双向核对，都是 cat / filename / caption。
+#
+# 划分纪律：官方只有 train/test 两段、没有验证集。这里从 train 切 1,000 条做 val，
+# **test 全量只在最终评测用一次**——此前 val 与 test 同指 evaluation_data.json，
+# 会导致每轮在测试集上早停（测试集泄漏）。
+
+project:
+  name: foodlens
+  task: caption
+  dataset: food500cap
+
+seed: 42
+device: auto
+
+data:
+  annotations_dir: "${FOODLENS_FOOD500_ANNOTATIONS:-data/raw/food500/annotations}"
+  image_root: "${FOODLENS_FOOD500_IMAGES:-data/raw/food500/images}"
+  splits:
+    train: train.jsonl
+    val: val.jsonl
+    test: test.jsonl
+  # 若 JSON 顶层是 {"data": [...]} 这类对象而非数组，在这里指定列表字段名
+  list_key: null
+  vocab_file: data/metadata/food500_vocab.json
+  vocab_min_freq: 2
+  vocab_max_size: 10000
+  max_length: 40
+  image_size: 224
+  check_image_exists: true
+
+  # jsonl 每行：{"image": "train/<cat>/<name>.jpg", "cat": "...", "caption": "..."}
+  # image 带 split 前缀，因此 image_root 保持单值即可，无需按 split 分列
+  fields:
+    image: image
+    caption: caption
+
+  transforms:
+    image_size: 224
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    augment:
+      min_scale: 0.70
+      max_scale: 1.00
+      hflip: true
+      hflip_p: 0.5
+      rotation_degrees: 5.0
+      color_jitter:
+        brightness: 0.2
+        contrast: 0.2
+        saturation: 0.2
+        hue: 0.02
+
+eval:
+  # 四项指标；SPICE 需要 Java + Stanford Scene Graph Parser，缺失时脚本会明确报错
+  metrics: [BLEU-4, ROUGE-L, CIDEr-D, SPICE]
+  spice_jar: null
+  max_length: 30
+  beam_sizes: [1, 3, 5]
+  # 单参考事实：Food-500 Cap 每图 1 句，结果表必须标注 num_references
+  num_references_per_image: 1
+
+paths:
+  checkpoints: "${FOODLENS_CHECKPOINTS:-checkpoints}"
+  logs: "${FOODLENS_LOGS:-logs}"
+  results: "${FOODLENS_RESULTS:-results}"

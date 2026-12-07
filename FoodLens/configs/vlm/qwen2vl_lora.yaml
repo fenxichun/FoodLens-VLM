@@ -1,0 +1,75 @@
+# 模型 II：Qwen2-VL-2B-Instruct + LoRA（开题报告 5.6）
+#
+# ⚠️ 表 5-1 的所有取值都是**初始值**，必须经 M0 显存验证后再定稿。
+# 本配置不负责下载权重；`model.path` 指向本地目录或 HF 仓库 id。
+# 24 GB 显存下 BF16+LoRA 有 OOM 风险，因此 `load_in_4bit` 是显式的降级开关，
+# 不是默认值。
+
+_inherit_: ../data/nutrition5k.yaml
+
+model:
+  name: qwen2vl_2b_instruct
+  path: "${FOODLENS_QWEN_PATH:-Qwen/Qwen2-VL-2B-Instruct}"
+  dtype: bf16                 # 2B 权重 BF16 约 4.4 GB
+  load_in_4bit: false         # 仅在 BF16 实测 OOM 时开启（NF4 双重量化）
+  attn_implementation: sdpa
+  freeze_vision_tower: true   # 视觉塔冻结（报告 5.6）
+  gradient_checkpointing: true
+
+processor:
+  min_pixels: 200704          # 约 448×448 等效；M0 失败后降到 336² 等效
+  max_pixels: 200704
+
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  # 只挂语言侧；不含视觉塔
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+train:
+  epochs: 3                   # 2,338 条样本，更多轮会过拟合
+  batch_size: 2               # 受图像 token 数主导
+  grad_accum: 8               # 等效 batch 16
+  num_workers: 2
+  precision: bf16
+  max_grad_norm: 1.0
+  log_every: 10
+  max_length: 1024            # 图像 token + ≤512 文本 token
+  limit_train_batches: null
+
+optimizer:
+  name: adamw
+  lr: 0.0002                  # LoRA 常用区间
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+
+scheduler:
+  name: cosine
+  warmup_ratio: 0.03
+  min_lr_ratio: 0.0
+
+checkpoint:
+  dir: "${FOODLENS_CHECKPOINTS:-checkpoints}/vlm/qwen2vl_lora"
+  save_every_steps: 200
+  monitor: loss
+  mode: min
+
+# M0 显存验证（正式训练前必做）
+probe:
+  batch_sizes: [1, 2, 4]
+  steps_per_size: 20
+  max_samples: 200
+
+generation:
+  max_new_tokens: 256         # 输出是短 JSON（5 项约 120 token），256 足够且明显省时
+  do_sample: false
+  match_threshold: 0.85       # 闭集名称编辑距离阈值
+  macro_tolerance: 0.30       # 4P+9F+4C 与热量允许偏差
+  instruction: "You are a nutrition assistant. Given one food image, output a single JSON object following the schema. Use only ingredient names from the closed set. Only output JSON, no explanation."
+  # 2-shot 示例（报告 5.6 第 1 级）：只用 158 类里真实存在的名字，避免示范幻觉
+  few_shots:
+    - input: "A plate of grilled chicken breast with white rice and steamed broccoli."
+      output: '{"items": [{"name": "chicken breast", "weight_g": 150.0}, {"name": "white rice", "weight_g": 120.0}, {"name": "broccoli", "weight_g": 60.0}], "total_weight_g": 330.0, "total_calories_kcal": 520.0, "protein_g": 42.0, "fat_g": 12.0, "carbohydrate_g": 58.0}'
+    - input: "A bowl of pasta with cherry tomatoes and arugula."
+      output: '{"items": [{"name": "pasta", "weight_g": 200.0}, {"name": "cherry tomatoes", "weight_g": 50.0}, {"name": "arugula", "weight_g": 20.0}], "total_weight_g": 270.0, "total_calories_kcal": 380.0, "protein_g": 12.0, "fat_g": 8.0, "carbohydrate_g": 62.0}'
