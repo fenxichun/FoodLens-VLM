@@ -1,0 +1,30 @@
+2026-12-16 22:17:08 | INFO    | foodlens | ======================================================================
+2026-12-16 22:17:08 | INFO    | foodlens | 启动任务: evaluate_nutrition_arm | run=M_val_s42
+2026-12-16 22:17:08 | INFO    | foodlens | 配置文件: D:\2026-2\神经网络与深度学习\FoodLens\configs\nutrition\ingredient_nutrition.yaml
+2026-12-16 22:17:09 | INFO    | foodlens | run                : M_val_s42
+2026-12-16 22:17:09 | INFO    | foodlens | config             : D:\2026-2\神经网络与深度学习\FoodLens\configs\nutrition\ingredient_nutrition.yaml
+2026-12-16 22:17:09 | INFO    | foodlens | seed               : 42
+2026-12-16 22:17:09 | INFO    | foodlens | platform           : Windows-10-10.0.26100-SP0
+2026-12-16 22:17:09 | INFO    | foodlens | python             : 3.9.25
+2026-12-16 22:17:09 | INFO    | foodlens | torch              : 2.8.0+cu126
+2026-12-16 22:17:09 | INFO    | foodlens | device             : cuda
+2026-12-16 22:17:09 | INFO    | foodlens | cuda_available     : True
+2026-12-16 22:17:09 | INFO    | foodlens | cuda_version       : 12.6
+2026-12-16 22:17:09 | INFO    | foodlens | cudnn              : 91002
+2026-12-16 22:17:09 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4060 Laptop GPU
+2026-12-16 22:17:09 | INFO    | foodlens | gpu_total_memory_gb : 8.0
+2026-12-16 22:17:09 | INFO    | foodlens | gpu_capability     : 8.9
+2026-12-16 22:17:09 | INFO    | foodlens | gpu_count          : 1
+2026-12-16 22:17:09 | INFO    | foodlens | bf16_supported     : True
+2026-12-16 22:17:09 | INFO    | foodlens | cpu_count          : 16
+2026-12-16 22:17:09 | INFO    | foodlens | git_commit         : 1e708c1
+2026-12-16 22:17:09 | INFO    | foodlens | val 数据集: 414 条 | 臂=ingredient_nutrition
+2026-12-16 22:17:11 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: D:\2026-2\神经网络与深度学习\FoodLens\checkpoints\nutrition\ingredient_nutrition\best.pt（epoch=11, step=888, best=0.402625）
+2026-12-16 22:17:20 | INFO    | foodlens | 结果已写入: D:\2026-2\神经网络与深度学习\FoodLens\results\evaluate_nutrition_arm\M_val_s42\val_metrics.json
+2026-12-16 22:17:20 | INFO    | foodlens | nutrition_mae_index = 0.402625
+2026-12-16 22:17:20 | INFO    | foodlens | total_weight_g         MAE=63.0509 R2=0.6217 (常数基线=119.9242)
+2026-12-16 22:17:20 | INFO    | foodlens | total_calories_kcal    MAE=88.0901 R2=0.6099 (常数基线=160.5768)
+2026-12-16 22:17:20 | INFO    | foodlens | protein_g              MAE=8.7542 R2=0.4545 (常数基线=15.2233)
+2026-12-16 22:17:20 | INFO    | foodlens | fat_g                  MAE=5.6177 R2=0.553 (常数基线=9.6542)
+2026-12-16 22:17:20 | INFO    | foodlens | carbohydrate_g         MAE=7.7238 R2=0.4604 (常数基线=11.6326)
+2026-12-16 22:17:20 | INFO    | foodlens | 食材 micro_f1（诊断）= 0.356029 @ threshold 0.20

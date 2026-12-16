@@ -6,8 +6,8 @@
 选做部分为 LLM-as-Judge 一致性分析与单张 RGB 营养估计。
 
 > 本仓库是**工程实现 + 实验记录**：三条线（任务一、任务二模型 I、模型 II）均已训练并完成测试集一次性评测，
-> 数字与 `FoodLens_*进展报告_*.md` 一致；选做②（LLM-as-Judge）已完成（结论见仓库根
-> `选做2_LLM_Judge_结题章节.md`），选做③（单图营养估计）尚未开始。
+> 数字与 `FoodLens_*进展报告_*.md` 一致；选做②（LLM-as-Judge）与选做③ 第一层（单图营养估计两臂 S/M）
+> 均已完成（结论见仓库根 `选做2_LLM_Judge_结题章节.md`、`选做3_单图营养估计_结题章节.md`）。
 > 数据集、图像、权重未入库（体积原因），放回原路径即可复现；交付权重的推理命令见 §7。
 
 ---
@@ -55,6 +55,7 @@ FoodLens/
 │   ├── data/            nutrition5k.yaml, food500.yaml     # 路径 + 字段映射 + 变换
 │   ├── caption/         resnet_gru.yaml, resnet_transformer.yaml, vit_transformer.yaml
 │   ├── nutrition/       cnn_multitask.yaml                 # 模型 I + 损失 + 训练
+│   │                    nutrition_only.yaml, ingredient_nutrition.yaml  # 选做③ 两臂（S / M）
 │   ├── vlm/             qwen2vl_lora.yaml                  # 模型 II + M0 + 生成
 │   └── experiment/      baseline.yaml, ablation.yaml        # 运行清单 / 消融矩阵
 ├── data/
@@ -66,7 +67,7 @@ FoodLens/
 │   │                    transformer_decoder.py, resnet_gru.py,
 │   │                    resnet_transformer.py, vit_transformer.py
 │   ├── nutrition/       backbone.py, ingredient_head.py, weight_head.py,
-│   │                    nutrition_head.py, cnn_multitask.py
+│   │                    nutrition_head.py, cnn_multitask.py, nutrition_arms.py
 │   └── vlm/             qwen_loader.py, lora_trainer.py, json_generator.py
 ├── src/
 │   ├── data/            food500_dataset.py, nutrition5k_dataset.py, transforms.py,
@@ -75,8 +76,8 @@ FoodLens/
 │   ├── evaluation/      caption_metrics.py, classification_metrics.py,
 │   │                    regression_metrics.py, json_metrics.py, pipelines.py
 │   └── utils/           seed.py, logger.py, config.py, device.py, cli.py
-├── scripts/             10 个入口（见下表）
-├── tests/               7 个测试文件 + conftest.py（不依赖数据集与 GPU）
+├── scripts/             14 个入口（见 §4）
+├── tests/               8 个测试文件 + conftest.py（不依赖数据集与 GPU）
 ├── checkpoints/         caption/ nutrition/ vlm/（不入库）
 ├── logs/  results/      日志与结果（不入库）
 ├── docs/                待确认事项、设计说明
@@ -212,7 +213,27 @@ python scripts/predict.py --task nutrition --config configs/nutrition/cnn_multit
 交付包里的 `checkpoints_light/*_model_state.pt`（裸 state_dict）可直接作为 `--checkpoint`，
 实测命令见 §7。
 
-### 4.6 测试
+### 4.6 选做③：单图营养估计两臂（S / M）
+
+```bash
+# 臂 S：仅 5 维营养回归（ResNet-101 骨干 + 营养头）
+python scripts/train_nutrition_arm.py --config configs/nutrition/nutrition_only.yaml --name S_s42
+# 臂 M：食材识别 + 营养回归两头（主对照臂）
+python scripts/train_nutrition_arm.py --config configs/nutrition/ingredient_nutrition.yaml --name M_s42
+
+# 冻结后评测（测试集只评一次；臂 S 无分类头，--threshold 对它不起作用）
+python scripts/evaluate_nutrition_arm.py --config configs/nutrition/nutrition_only.yaml \
+    --checkpoint checkpoints/nutrition/nutrition_only/best.pt --split test --name S_test_s42
+python scripts/evaluate_nutrition_arm.py --config configs/nutrition/ingredient_nutrition.yaml \
+    --checkpoint checkpoints/nutrition/ingredient_nutrition/best.pt --split test \
+    --threshold <验证集评测 threshold> --name M_test_s42
+```
+
+ImageNet 预训练权重由 torchvision 缓存到 `TORCH_HOME`（本机指向 `<工作区>/weights/torch_cache`）；
+训练期监控量为 `nutrition_mae_index`（5 目标原空间 MAE 各自除以训练集均值的平均，越小越好），
+两臂同一监控量保证模型选择口径一致。
+
+### 4.7 测试
 
 ```bash
 pytest -q                                  # 全部
@@ -249,13 +270,17 @@ pytest -q -k "json"                        # 按关键字
 - 训练：通用 Trainer（AMP、梯度累积、裁剪、早停、按步存盘、断点恢复含 RNG）、三分支损失（三种负样本模式 + coverage 加权开关）、优化器/调度器；
 - 评测：纯 Python BLEU-4 / ROUGE-L / CIDEr-D、多口径 F1（109/118/未见类）、
   分桶与分层回归误差、朴素基线对照、JSON 五级校验与幻觉率；
-- 工程：10 个入口脚本、**133 项单测**、环境自检、`.gitignore`、`.env.example`、文档。
+- 选做③ 两臂：`NutritionOnlyModel`（臂 S，单任务营养回归）与 `IngredientNutritionModel`（臂 M，食材+营养两头）、
+  `NutritionRegressionLoss` / `IngredientNutritionLoss`、`evaluate_nutrition_arm`（5 目标回归 + 常数基线 + 分桶/分层 + 诊断 F1）、
+  两臂训练/评测入口（`train_nutrition_arm.py` / `evaluate_nutrition_arm.py`）与 2 份 YAML；
+  任务二的 `regression_report` 抽出与两臂共用同一公式；
+- 工程：14 个入口脚本、**141 项单测**、环境自检、`.gitignore`、`.env.example`、文档。
 
 **质量基线（2026-11-11 代码审查，2026-12-16 复测）**
 
 | 检查 | 结果 |
 |---|---|
-| `pytest -q` | 133 passed，0 warning（新增 2 项 raw state_dict 测试） |
+| `pytest -q` | 141 passed，0 warning（新增 2 项 raw state_dict 测试 + 8 项选做③ 测试） |
 | 全模块 import | 41 个模块 0 失败；`compileall` 无语法错误 |
 | YAML 加载 | 9/9 通过（含 `_inherit_` 与环境变量展开） |
 | 循环依赖 | 0（AST 导入图检测） |
@@ -274,7 +299,9 @@ pytest -q -k "json"                        # 按关键字
   不会静默返回 0；离线环境把 `eval.metrics` 里的 SPICE 去掉即可；
 - 模型 II 的 vlm 推理需要本机已有 Qwen2-VL-2B 基座（约 4.4 GB，默认 HF 缓存里没有）；
 - 未跑的实验：E3（448 分辨率，入口见 `configs/experiment/ablation.yaml`）、E5（生成式对照）、
-  模型 I v2（P1 项数过预测 / P2 Σ 重量与总重的一致性），均为可裁剪项。
+  模型 I v2（P1 项数过预测 / P2 Σ 重量与总重的一致性），均为可裁剪项；
+- 选做③ 第二层（相对深度第 4 通道）与第三层（餐盘尺度几何体积）**未做**：按开题属探索层，
+  第一层（单图营养估计两臂）已给出结论（食材监督没有正迁移），时间让给结题材料；选做③ 为单种子（seed 42）。
 
 ---
 

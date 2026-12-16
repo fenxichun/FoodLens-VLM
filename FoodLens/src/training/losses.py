@@ -21,12 +21,15 @@ import torch.nn.functional as F
 from torch import Tensor, nn
 
 __all__ = [
+    "IngredientNutritionLoss",
     "LossBreakdown",
     "MultiTaskLoss",
+    "NutritionRegressionLoss",
     "inverse_log1p",
     "log1p_target",
     "masked_bce_with_logits",
     "masked_smooth_l1",
+    "nutrition_smooth_l1",
     "sequence_cross_entropy",
 ]
 
@@ -160,6 +163,27 @@ def masked_smooth_l1(
     return per_sample.mean()
 
 
+def nutrition_smooth_l1(
+    predictions: Tensor,
+    targets: Tensor,
+    mask: Tensor,
+    beta: float = 1.0,
+    sample_weights: Optional[Tensor] = None,
+) -> Tensor:
+    """分支③ 的掩码 SmoothL1（按样本先求 5 维均值，再对 batch 求均值）。
+
+    单独抽出来的唯一原因：任务二三分支 :class:`MultiTaskLoss` 与选做③ 的两臂损失
+    （:class:`NutritionRegressionLoss` / :class:`IngredientNutritionLoss`）必须共用
+    同一条公式——否则"A3 与臂 M 的营养项口径一致"只能靠人眼比对两段复制代码。
+    ``sample_weights`` 非 None 时对应 E7 的 coverage 加权臂，默认为 None（不加权）。
+    """
+    elementwise = F.smooth_l1_loss(predictions, targets, beta=beta, reduction="none")
+    per_sample = (elementwise * mask).sum(dim=-1) / mask.sum(dim=-1).clamp_min(1.0)
+    if sample_weights is not None:
+        return (per_sample * sample_weights).sum() / sample_weights.sum().clamp_min(1e-6)
+    return per_sample.mean()
+
+
 @dataclass
 class LossBreakdown:
     """分项损失，便于日志与消融对比。"""
@@ -284,17 +308,14 @@ class MultiTaskLoss(nn.Module):
             beta=self.beta,
         )
 
-        nutrition_elementwise = F.smooth_l1_loss(
-            predictions["nutrition_pred"], batch["regression"], beta=self.beta, reduction="none"
-        )
-        mask = batch["regression_mask"]
-        per_sample = (nutrition_elementwise * mask).sum(dim=-1) / mask.sum(dim=-1).clamp_min(1.0)
         sample_weights = self._total_weight_sample_weights(batch)
-        if sample_weights is not None:
-            per_sample = per_sample * sample_weights
-            loss_nutrition = per_sample.sum() / sample_weights.sum().clamp_min(1e-6)
-        else:
-            loss_nutrition = per_sample.mean()
+        loss_nutrition = nutrition_smooth_l1(
+            predictions["nutrition_pred"],
+            batch["regression"],
+            batch["regression_mask"],
+            beta=self.beta,
+            sample_weights=sample_weights,
+        )
 
         total = (
             self.lambda_classification * loss_cls
@@ -327,4 +348,121 @@ class MultiTaskLoss(nn.Module):
             neg_weight_mode=str(section.get("neg_weight_mode", "soft")),
             full_only_threshold=float(section.get("full_only_threshold", 0.99)),
             coverage_weighted_total=bool(section.get("coverage_weighted_total", False)),
+        )
+
+
+# --------------------------------------------------------------------------- #
+# 选做③ 第一层：两臂损失（与 MultiTaskLoss 共用同一套营养 / BCE 定义）
+# --------------------------------------------------------------------------- #
+class NutritionRegressionLoss(nn.Module):
+    """臂 S 的单任务损失：只有分支③ 的营养 SmoothL1（无食材、无重量项）。
+
+    反向指标 ``LossBreakdown`` 的 ``classification`` / ``weight`` 恒为 0，
+    日志里看到 ``loss_nutrition == loss`` 即说明臂 S 没有额外的监督信号。
+    """
+
+    def __init__(self, beta: float = 1.0) -> None:
+        super().__init__()
+        self.beta = float(beta)
+
+    def forward(
+        self, predictions: Mapping[str, Tensor], batch: Mapping[str, Tensor]
+    ) -> tuple[Tensor, LossBreakdown]:
+        if "nutrition_pred" not in predictions:
+            raise KeyError("predictions 缺少 'nutrition_pred'")
+        loss_nutrition = nutrition_smooth_l1(
+            predictions["nutrition_pred"],
+            batch["regression"],
+            batch["regression_mask"],
+            beta=self.beta,
+        )
+        value = float(loss_nutrition.detach().item())
+        breakdown = LossBreakdown(total=value, classification=0.0, weight=0.0, nutrition=value)
+        return loss_nutrition, breakdown
+
+    @classmethod
+    def from_config(cls, config: Any) -> "NutritionRegressionLoss":
+        section: Mapping[str, Any] = {}
+        if hasattr(config, "get_path"):
+            section = config.get_path("loss", {}) or {}
+        elif isinstance(config, Mapping):
+            section = config.get("loss", {}) or {}
+        return cls(beta=float(section.get("smooth_l1_beta", 1.0)))
+
+
+class IngredientNutritionLoss(MultiTaskLoss):
+    """臂 M 的损失：``L = λ1·L_cls + λ3·L_nut``，**不含分支② 的重量项**。
+
+    继承 :class:`MultiTaskLoss` 只复用负样本权重解析与 ``class_weights`` 缓冲；
+    ``forward`` 不要求（也不读取）``weight_pred`` / ``weight_target`` / ``weight_mask``，
+    因此权重键写错时不会静默地算出一个"带重量项"的损失。
+    ``neg_weight_mode`` / ``class_weights`` 语义与任务二完全一致，臂 M（关闭类别权重、
+    soft 负样本）= 模型 I 的 A3 去掉重量分支。
+    """
+
+    def __init__(
+        self,
+        num_classes: int,
+        lambda_classification: float = 1.0,
+        lambda_nutrition: float = 1.0,
+        class_weights: Optional[Sequence[float]] = None,
+        beta: float = 1.0,
+        neg_weight_mode: str = "soft",
+        full_only_threshold: float = 0.99,
+    ) -> None:
+        super().__init__(
+            num_classes=num_classes,
+            lambda_classification=lambda_classification,
+            lambda_weight=0.0,
+            lambda_nutrition=lambda_nutrition,
+            class_weights=class_weights,
+            beta=beta,
+            neg_weight_mode=neg_weight_mode,
+            full_only_threshold=full_only_threshold,
+        )
+
+    def forward(
+        self, predictions: Mapping[str, Tensor], batch: Mapping[str, Tensor]
+    ) -> tuple[Tensor, LossBreakdown]:
+        for key in ("cls_logits", "nutrition_pred"):
+            if key not in predictions:
+                raise KeyError(f"predictions 缺少 {key!r}")
+        loss_cls = masked_bce_with_logits(
+            predictions["cls_logits"],
+            batch["labels"],
+            neg_weight=self._resolve_neg_weight(batch),
+            class_weights=self.class_weights,
+        )
+        loss_nutrition = nutrition_smooth_l1(
+            predictions["nutrition_pred"],
+            batch["regression"],
+            batch["regression_mask"],
+            beta=self.beta,
+        )
+        total = self.lambda_classification * loss_cls + self.lambda_nutrition * loss_nutrition
+        breakdown = LossBreakdown(
+            total=float(total.detach().item()),
+            classification=float(loss_cls.detach().item()),
+            weight=0.0,
+            nutrition=float(loss_nutrition.detach().item()),
+        )
+        return total, breakdown
+
+    @classmethod
+    def from_config(
+        cls, config: Any, num_classes: int, class_weights: Optional[Sequence[float]] = None
+    ) -> "IngredientNutritionLoss":
+        section: Mapping[str, Any] = {}
+        if hasattr(config, "get_path"):
+            section = config.get_path("loss", {}) or {}
+        elif isinstance(config, Mapping):
+            section = config.get("loss", {}) or {}
+        return cls(
+            num_classes=num_classes,
+            lambda_classification=float(section.get("lambda_classification", 1.0)),
+            lambda_nutrition=float(section.get("lambda_nutrition", 1.0)),
+            class_weights=class_weights,
+            beta=float(section.get("smooth_l1_beta", 1.0)),
+            neg_weight_mode=str(section.get("neg_weight_mode", "soft")),
+            full_only_threshold=float(section.get("full_only_threshold", 0.99)),
         )

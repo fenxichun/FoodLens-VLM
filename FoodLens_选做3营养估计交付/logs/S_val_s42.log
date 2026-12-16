@@ -1,0 +1,24 @@
+2026-12-16 21:52:09 | INFO    | foodlens | ======================================================================
+2026-12-16 21:52:09 | INFO    | foodlens | 启动任务: evaluate_nutrition_arm | run=S_val_s42
+2026-12-16 21:52:09 | INFO    | foodlens | 配置文件: D:\2026-2\神经网络与深度学习\FoodLens\configs\nutrition\nutrition_only.yaml
+2026-12-16 21:52:11 | INFO    | foodlens | run                : S_val_s42
+2026-12-16 21:52:11 | INFO    | foodlens | config             : D:\2026-2\神经网络与深度学习\FoodLens\configs\nutrition\nutrition_only.yaml
+2026-12-16 21:52:11 | INFO    | foodlens | seed               : 42
+2026-12-16 21:52:11 | INFO    | foodlens | platform           : Windows-10-10.0.26100-SP0
+2026-12-16 21:52:11 | INFO    | foodlens | python             : 3.9.25
+2026-12-16 21:52:11 | INFO    | foodlens | torch              : 2.8.0+cu126
+2026-12-16 21:52:11 | INFO    | foodlens | device             : cpu
+2026-12-16 21:52:11 | INFO    | foodlens | cuda_available     : True
+2026-12-16 21:52:11 | INFO    | foodlens | cuda_version       : 12.6
+2026-12-16 21:52:11 | INFO    | foodlens | cudnn              : 91002
+2026-12-16 21:52:11 | INFO    | foodlens | cpu_count          : 16
+2026-12-16 21:52:11 | INFO    | foodlens | git_commit         : 1e708c1
+2026-12-16 21:52:11 | INFO    | foodlens | val 数据集: 414 条 | 臂=nutrition_only
+2026-12-16 21:52:24 | INFO    | foodlens.training.checkpoint | checkpoint 已加载: D:\2026-2\神经网络与深度学习\FoodLens\checkpoints\nutrition\nutrition_only\best.pt（epoch=25, step=1924, best=0.400452）
+2026-12-16 21:53:14 | INFO    | foodlens | 结果已写入: D:\2026-2\神经网络与深度学习\FoodLens\results\evaluate_nutrition_arm\S_val_s42\val_metrics.json
+2026-12-16 21:53:14 | INFO    | foodlens | nutrition_mae_index = 0.40046
+2026-12-16 21:53:14 | INFO    | foodlens | total_weight_g         MAE=64.5203 R2=0.6483 (常数基线=119.9242)
+2026-12-16 21:53:14 | INFO    | foodlens | total_calories_kcal    MAE=97.4535 R2=0.5369 (常数基线=160.5768)
+2026-12-16 21:53:14 | INFO    | foodlens | protein_g              MAE=7.9838 R2=0.5737 (常数基线=15.2233)
+2026-12-16 21:53:14 | INFO    | foodlens | fat_g                  MAE=5.8256 R2=0.4934 (常数基线=9.6542)
+2026-12-16 21:53:14 | INFO    | foodlens | carbohydrate_g         MAE=7.1871 R2=0.5352 (常数基线=11.6326)

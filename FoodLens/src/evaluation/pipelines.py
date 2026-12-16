@@ -29,10 +29,13 @@ from .classification_metrics import (
 from .regression_metrics import bucket_report, regression_metrics, stratified_regression
 
 __all__ = [
+    "collect_nutrition_arm_predictions",
     "collect_nutrition_predictions",
     "evaluate_caption_model",
+    "evaluate_nutrition_arm",
     "evaluate_nutrition_model",
     "predict_captions",
+    "regression_report",
 ]
 
 LOGGER = logging.getLogger("foodlens.evaluation.pipelines")
@@ -157,6 +160,59 @@ def collect_nutrition_predictions(
     }
 
 
+def regression_report(
+    nutrition_pred: np.ndarray,
+    regression_target: np.ndarray,
+    regression_mask: np.ndarray,
+    coverage: np.ndarray,
+    log_targets: Sequence[bool] = (True, True, False, False, False),
+    calibration: Optional[Mapping[str, float]] = None,
+) -> Dict[str, Any]:
+    """5 个回归目标的完整报告：监督空间 / 原空间指标、常数基线、分桶与 coverage 分层。
+
+    任务二 :func:`evaluate_nutrition_model` 与选做③ :func:`evaluate_nutrition_arm`
+    共用这一份实现——两条线的 MAE 必须可比值，不能在两个函数里各写一遍公式。
+    """
+    regression: Dict[str, Any] = {}
+    for index, key in enumerate(NUTRITION_TARGET_KEYS):
+        mask = regression_mask[:, index]
+        supervised = regression_metrics(nutrition_pred[:, index], regression_target[:, index], mask)
+        pred_original = nutrition_pred[:, index].copy()
+        target_original = regression_target[:, index].copy()
+        if log_targets[index]:
+            pred_original = np.expm1(np.clip(pred_original, None, 9.0))
+            target_original = np.expm1(target_original)
+        original = regression_metrics(pred_original, target_original, mask)
+        entry: Dict[str, Any] = {
+            "supervised_space": supervised,
+            "original_space": original,
+        }
+        if calibration and key in calibration:
+            baseline_mean = float(calibration[key].get("mean", 0.0))
+            baseline_median = calibration[key].get("median")
+            mae = original["mae"]
+            entry["baseline_mean_mae"] = round(
+                float(np.mean(np.abs(target_original[mask > 0] - baseline_mean))), 4
+            ) if mask.sum() > 0 else None
+            if baseline_median is not None and mask.sum() > 0:
+                entry["baseline_median_mae"] = round(
+                    float(np.mean(np.abs(target_original[mask > 0] - float(baseline_median)))), 4
+                )
+            if entry["baseline_mean_mae"]:
+                entry["improvement_vs_mean_%"] = round(
+                    (1 - mae / entry["baseline_mean_mae"]) * 100, 2
+                )
+        if key == "total_calories_kcal":
+            entry["by_calorie_bucket"] = bucket_report(
+                target_original, pred_original, target_original, mask=mask
+            )
+        if key in {"total_weight_g", "total_calories_kcal"}:
+            strata = coverage_strata(coverage)
+            entry["by_coverage"] = stratified_regression(pred_original, target_original, strata, mask=mask)
+        regression[key] = entry
+    return regression
+
+
 def evaluate_nutrition_model(
     model: nn.Module,
     loader: DataLoader,
@@ -233,47 +289,15 @@ def evaluate_nutrition_model(
     stratified = stratified_f1(truth, predictions, collected["coverage"])
     count_stats = prediction_count_stats(predictions, truth)
 
-    # 回归：先在监督空间算，再还原原空间算一次（报告 5.8）
-    nutrition_pred = collected["nutrition"]
-    regression_target = collected["regression_targets"]
-    regression_mask = collected["regression_masks"]
-    regression: Dict[str, Any] = {}
-    for index, key in enumerate(NUTRITION_TARGET_KEYS):
-        mask = regression_mask[:, index]
-        supervised = regression_metrics(nutrition_pred[:, index], regression_target[:, index], mask)
-        pred_original = nutrition_pred[:, index].copy()
-        target_original = regression_target[:, index].copy()
-        if log_targets[index]:
-            pred_original = np.expm1(np.clip(pred_original, None, 9.0))
-            target_original = np.expm1(target_original)
-        original = regression_metrics(pred_original, target_original, mask)
-        entry: Dict[str, Any] = {
-            "supervised_space": supervised,
-            "original_space": original,
-        }
-        if calibration and key in calibration:
-            baseline_mean = float(calibration[key].get("mean", 0.0))
-            baseline_median = calibration[key].get("median")
-            mae = original["mae"]
-            entry["baseline_mean_mae"] = round(
-                float(np.mean(np.abs(target_original[mask > 0] - baseline_mean))), 4
-            ) if mask.sum() > 0 else None
-            if baseline_median is not None and mask.sum() > 0:
-                entry["baseline_median_mae"] = round(
-                    float(np.mean(np.abs(target_original[mask > 0] - float(baseline_median)))), 4
-                )
-            if entry["baseline_mean_mae"]:
-                entry["improvement_vs_mean_%"] = round(
-                    (1 - mae / entry["baseline_mean_mae"]) * 100, 2
-                )
-        if key == "total_calories_kcal":
-            entry["by_calorie_bucket"] = bucket_report(
-                target_original, pred_original, target_original, mask=mask
-            )
-        if key in {"total_weight_g", "total_calories_kcal"}:
-            strata = coverage_strata(collected["coverage"])
-            entry["by_coverage"] = stratified_regression(pred_original, target_original, strata, mask=mask)
-        regression[key] = entry
+    # 回归：先在监督空间算，再还原原空间算一次（报告 5.8）；与选做③ 共用 regression_report
+    regression: Dict[str, Any] = regression_report(
+        collected["nutrition"],
+        collected["regression_targets"],
+        collected["regression_masks"],
+        collected["coverage"],
+        log_targets=log_targets,
+        calibration=calibration,
+    )
 
     return {
         "num_samples": int(probs.shape[0]),
@@ -289,3 +313,121 @@ def evaluate_nutrition_model(
         "item_counts": count_stats,
         "regression": regression,
     }
+
+
+# --------------------------------------------------------------------------- #
+# 选做③ 第一层：单图营养估计两臂（无重量分支）
+# --------------------------------------------------------------------------- #
+@torch.no_grad()
+def collect_nutrition_arm_predictions(
+    model: nn.Module,
+    loader: DataLoader,
+    device: torch.device,
+    precision: str = "fp32",
+    limit_batches: Optional[int] = None,
+) -> Dict[str, Any]:
+    """收集臂 S / 臂 M 的输出：5 个营养预测 + 标签 + 覆盖度（有分类头时附概率）。
+
+    与 :func:`collect_nutrition_predictions` 的区别：不读 ``weight_pred``
+    （两臂都没有重量分支），也不要求 ``dish_id``。
+    """
+    model.eval()
+    nutrition: List[np.ndarray] = []
+    targets: List[np.ndarray] = []
+    masks: List[np.ndarray] = []
+    coverages: List[np.ndarray] = []
+    probs: List[np.ndarray] = []
+    labels: List[np.ndarray] = []
+
+    for step, batch in enumerate(loader):
+        if limit_batches is not None and step >= limit_batches:
+            break
+        images = batch["image"].to(device)
+        with autocast_context(device, precision):
+            output = model(images)
+        if "nutrition_pred" not in output:
+            raise KeyError("模型输出缺少 'nutrition_pred'（两臂都必须输出营养预测）")
+        nutrition.append(output["nutrition_pred"].float().cpu().numpy())
+        targets.append(batch["regression"].numpy())
+        masks.append(batch["regression_mask"].numpy())
+        coverages.append(batch["coverage"].numpy())
+        if "cls_logits" in output:
+            probs.append(torch.sigmoid(output["cls_logits"].float()).cpu().numpy())
+            labels.append(batch["labels"].numpy())
+
+    if not nutrition:
+        raise RuntimeError("没有收集到任何预测：检查数据加载器是否为空")
+    collected: Dict[str, Any] = {
+        "nutrition": np.concatenate(nutrition, axis=0),
+        "regression_targets": np.concatenate(targets, axis=0),
+        "regression_masks": np.concatenate(masks, axis=0),
+        "coverage": np.concatenate(coverages, axis=0),
+    }
+    if probs:
+        collected["probs"] = np.concatenate(probs, axis=0)
+        collected["labels"] = np.concatenate(labels, axis=0)
+    return collected
+
+
+def evaluate_nutrition_arm(
+    model: nn.Module,
+    loader: DataLoader,
+    device: torch.device,
+    threshold: Optional[float] = None,
+    threshold_grid: Sequence[float] = (0.5,),
+    log_targets: Sequence[bool] = (True, True, False, False, False),
+    calibration: Optional[Mapping[str, float]] = None,
+    limit_batches: Optional[int] = None,
+) -> Dict[str, Any]:
+    """选做③ 第一层两臂的评测：5 目标回归（含常数基线）+ 可选食材 F1 诊断。
+
+    * ``nutrition_mae_index``：5 个目标原空间 MAE 除以各自训练集均值的平均，
+      作为训练期监控标量（各目标量纲不同，直接平均 MAE 会被克/千卡主导）。
+      需要 ``calibration``，缺失时为 None。
+    * 臂 M 输出 ``cls_logits`` 时额外算食材 micro-F1：验证集上传 ``threshold=None``
+      做阈值搜索，测试集必须传固定阈值（与任务二的阈值纪律一致）。
+    """
+    collected = collect_nutrition_arm_predictions(
+        model, loader, device, limit_batches=limit_batches
+    )
+    regression = regression_report(
+        collected["nutrition"],
+        collected["regression_targets"],
+        collected["regression_masks"],
+        collected["coverage"],
+        log_targets=log_targets,
+        calibration=calibration,
+    )
+    metrics: Dict[str, Any] = {
+        "num_samples": int(collected["nutrition"].shape[0]),
+        "regression": regression,
+    }
+
+    if calibration:
+        ratios: List[float] = []
+        for key in NUTRITION_TARGET_KEYS:
+            mean_value = float(calibration.get(key, {}).get("mean", 0.0) or 0.0)
+            mae = regression[key]["original_space"].get("mae")
+            if mean_value > 0 and mae is not None and np.isfinite(mae):
+                ratios.append(float(mae) / mean_value)
+        metrics["nutrition_mae_index"] = round(float(np.mean(ratios)), 6) if ratios else None
+    else:
+        metrics["nutrition_mae_index"] = None
+
+    if "probs" in collected:
+        truth = (collected["labels"] > 0.5).astype(np.int8)
+        if threshold is None:
+            selection = dict(select_threshold(truth, collected["probs"], grid=expand_threshold_grid(threshold_grid)))
+            chosen = float(selection["threshold"])
+            threshold_selection: Dict[str, Any] = selection
+        else:
+            chosen = float(threshold)
+            threshold_selection = {"threshold": chosen, "micro_f1": None}
+        predictions = (collected["probs"] >= chosen).astype(np.int8)
+        detection = multilabel_f1(truth, predictions)
+        metrics["threshold"] = chosen
+        metrics["threshold_selection"] = threshold_selection
+        metrics["micro_f1"] = detection["micro_f1"]
+        metrics["micro_precision"] = detection["micro_precision"]
+        metrics["micro_recall"] = detection["micro_recall"]
+    return metrics

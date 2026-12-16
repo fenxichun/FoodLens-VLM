@@ -1,0 +1,57 @@
+# 选做③ 第一层 臂 S：单任务 RGB 营养回归（开题 5.10 第一层）
+#
+# 只输入一张 224² RGB 图 → 5 个标量（总重 / 热量 / 蛋白 / 脂肪 / 碳水）。
+# 骨干与营养头复用任务二模型 I 的实现，**去掉食材头与重量头**，
+# 损失只有分支③ 的掩码 SmoothL1（configs/nutrition/cnn_multitask.yaml 的默认超参照搬，
+# 保证与模型 I 的对照只差"有没有其它监督信号"）。
+#
+# 训练入口：python scripts/train_nutrition_arm.py --config configs/nutrition/nutrition_only.yaml
+
+_inherit_: ../data/nutrition5k.yaml
+
+model:
+  name: nutrition_only
+  backbone:
+    name: resnet101
+    pretrained: true
+    freeze: false
+    out_dim: 512
+    weights_path: null
+  heads:
+    nutrition_hidden_dim: 256
+    dropout: 0.2
+
+loss:
+  smooth_l1_beta: 1.0
+
+train:
+  epochs: 30
+  batch_size: 32
+  grad_accum: 1
+  num_workers: 0
+  precision: bf16
+  max_grad_norm: 1.0
+  log_every: 20
+  # 监控量：5 个目标原空间 MAE / 训练集均值的平均（越小越好），
+  # 不用食材 F1 是因为臂 S 没有分类头
+  monitor: nutrition_mae_index
+  mode: min
+  patience: 6
+  limit_train_batches: null
+
+optimizer:
+  name: adamw
+  lr: 0.0003
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+
+scheduler:
+  name: cosine
+  warmup_ratio: 0.05
+  min_lr_ratio: 0.01
+
+checkpoint:
+  dir: "${FOODLENS_CHECKPOINTS:-checkpoints}/nutrition/nutrition_only"
+  save_every_steps: 200
+  monitor: nutrition_mae_index
+  mode: min

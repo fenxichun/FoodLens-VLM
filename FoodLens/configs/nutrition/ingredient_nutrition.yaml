@@ -1,0 +1,71 @@
+# 选做③ 第一层 臂 M：食材识别 + 营养回归两头模型（主对照臂）
+#
+# 与臂 S（nutrition_only.yaml）的差别：多一个 158 类多标签食材头（分支①）；
+# 与任务二模型 I A3 的差别：没有逐食材重量头（分支②）。
+# 三点梯：S（仅营养）→ M（+食材识别）→ A3（+食材+重量）。
+#
+# 为与 A3 对齐：类别频率权重关闭（use_class_weights=false，A3 的实际配置，
+# 见 FoodLens_任务二交付/logs/task2_E8_A3_s42.log 的命令行覆盖）、负样本 soft，其余超参照抄。
+#
+# 训练入口：python scripts/train_nutrition_arm.py --config configs/nutrition/ingredient_nutrition.yaml
+
+_inherit_: ../data/nutrition5k.yaml
+
+model:
+  name: ingredient_nutrition
+  num_classes: 158
+  backbone:
+    name: resnet101
+    pretrained: true
+    freeze: false
+    out_dim: 512
+    weights_path: null
+  heads:
+    attention_hidden_dim: null   # null 表示用 out_dim/2
+    nutrition_hidden_dim: 256
+    dropout: 0.2
+  threshold: 0.5
+
+loss:
+  lambda_classification: 1.0
+  lambda_nutrition: 1.0
+  smooth_l1_beta: 1.0
+  neg_weight_mode: soft
+  full_only_threshold: 0.99
+  use_class_weights: false
+
+train:
+  epochs: 30
+  batch_size: 32
+  grad_accum: 1
+  num_workers: 0
+  precision: bf16
+  max_grad_norm: 1.0
+  log_every: 20
+  # 两臂用同一个监控量，模型选择口径才一致（食材 micro-F1 只作诊断上报）
+  monitor: nutrition_mae_index
+  mode: min
+  patience: 6
+  limit_train_batches: null
+
+optimizer:
+  name: adamw
+  lr: 0.0003
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+
+scheduler:
+  name: cosine
+  warmup_ratio: 0.05
+  min_lr_ratio: 0.01
+
+checkpoint:
+  dir: "${FOODLENS_CHECKPOINTS:-checkpoints}/nutrition/ingredient_nutrition"
+  save_every_steps: 200
+  monitor: nutrition_mae_index
+  mode: min
+
+eval:
+  # 验证集上为诊断 F1 搜阈值；测试集评测必须传固定 --threshold（阈值纪律同任务二）
+  threshold_grid: [0.05, 0.95, 0.05]
+  macro_freq_threshold: 5

@@ -1,0 +1,228 @@
+{
+  "num_samples": 506,
+  "regression": {
+    "total_weight_g": {
+      "supervised_space": {
+        "mae": 0.3077,
+        "mse": 0.1754,
+        "rmse": 0.4188,
+        "medae": 0.2323,
+        "r2": 0.7779,
+        "n": 506
+      },
+      "original_space": {
+        "mae": 56.3233,
+        "mse": 7634.6814,
+        "rmse": 87.3767,
+        "medae": 32.6355,
+        "r2": 0.6669,
+        "n": 506
+      },
+      "baseline_mean_mae": 120.681,
+      "baseline_median_mae": 114.8715,
+      "improvement_vs_mean_%": 53.33,
+      "by_coverage": {
+        "full>=0.99": {
+          "mae": 43.3943,
+          "mse": 5090.9469,
+          "rmse": 71.3509,
+          "medae": 23.1491,
+          "r2": 0.6985,
+          "n": 268,
+          "num_samples": 268
+        },
+        "incomplete 0.5-0.9": {
+          "mae": 60.2721,
+          "mse": 7236.1851,
+          "rmse": 85.0658,
+          "medae": 39.4749,
+          "r2": 0.7036,
+          "n": 78,
+          "num_samples": 78
+        },
+        "partial 0.9-0.99": {
+          "mae": 64.56,
+          "mse": 6897.6541,
+          "rmse": 83.0521,
+          "medae": 52.2944,
+          "r2": 0.5248,
+          "n": 146,
+          "num_samples": 146
+        },
+        "severe <0.5": {
+          "mae": 195.9249,
+          "mse": 66235.3649,
+          "rmse": 257.3623,
+          "medae": 131.1851,
+          "r2": 0.0202,
+          "n": 14,
+          "num_samples": 14
+        }
+      }
+    },
+    "total_calories_kcal": {
+      "supervised_space": {
+        "mae": 0.3292,
+        "mse": 0.2088,
+        "rmse": 0.457,
+        "medae": 0.239,
+        "r2": 0.8434,
+        "n": 506
+      },
+      "original_space": {
+        "mae": 70.901,
+        "mse": 12530.8038,
+        "rmse": 111.9411,
+        "medae": 38.1899,
+        "r2": 0.721,
+        "n": 506
+      },
+      "baseline_mean_mae": 167.5888,
+      "baseline_median_mae": 168.1326,
+      "improvement_vs_mean_%": 57.69,
+      "by_calorie_bucket": {
+        "bucket_1": {
+          "mae": 13.1772,
+          "mse": 533.9923,
+          "rmse": 23.1083,
+          "medae": 8.9747,
+          "r2": -0.114,
+          "n": 127,
+          "range": "[-inf, 74.4)"
+        },
+        "bucket_2": {
+          "mae": 49.4035,
+          "mse": 4244.8213,
+          "rmse": 65.1523,
+          "medae": 42.7469,
+          "r2": -1.0884,
+          "n": 126,
+          "range": "[74.4, 227.8)"
+        },
+        "bucket_3": {
+          "mae": 75.9559,
+          "mse": 11412.6637,
+          "rmse": 106.8301,
+          "medae": 55.7891,
+          "r2": -5.7142,
+          "n": 126,
+          "range": "[227.8, 370.2)"
+        },
+        "bucket_4": {
+          "mae": 144.938,
+          "mse": 33857.6899,
+          "rmse": 184.0046,
+          "medae": 112.2766,
+          "r2": -0.2641,
+          "n": 127,
+          "range": "[370.2, inf)"
+        }
+      },
+      "by_coverage": {
+        "full>=0.99": {
+          "mae": 60.1888,
+          "mse": 10803.6961,
+          "rmse": 103.9408,
+          "medae": 24.5799,
+          "r2": 0.7756,
+          "n": 268,
+          "num_samples": 268
+        },
+        "incomplete 0.5-0.9": {
+          "mae": 82.7928,
+          "mse": 14647.9263,
+          "rmse": 121.0286,
+          "medae": 49.6406,
+          "r2": 0.6966,
+          "n": 78,
+          "num_samples": 78
+        },
+        "partial 0.9-0.99": {
+          "mae": 85.7541,
+          "mse": 15337.9084,
+          "rmse": 123.8463,
+          "medae": 54.7379,
+          "r2": 0.5063,
+          "n": 146,
+          "num_samples": 146
+        },
+        "severe <0.5": {
+          "mae": 54.8124,
+          "mse": 4523.0931,
+          "rmse": 67.2539,
+          "medae": 54.2085,
+          "r2": 0.8375,
+          "n": 14,
+          "num_samples": 14
+        }
+      }
+    },
+    "protein_g": {
+      "supervised_space": {
+        "mae": 6.34,
+        "mse": 124.1779,
+        "rmse": 11.1435,
+        "medae": 2.4044,
+        "r2": 0.6548,
+        "n": 506
+      },
+      "original_space": {
+        "mae": 6.34,
+        "mse": 124.1779,
+        "rmse": 11.1435,
+        "medae": 2.4044,
+        "r2": 0.6548,
+        "n": 506
+      },
+      "baseline_mean_mae": 14.964,
+      "baseline_median_mae": 14.2097,
+      "improvement_vs_mean_%": 57.63
+    },
+    "fat_g": {
+      "supervised_space": {
+        "mae": 4.839,
+        "mse": 70.459,
+        "rmse": 8.394,
+        "medae": 2.4427,
+        "r2": 0.6476,
+        "n": 506
+      },
+      "original_space": {
+        "mae": 4.839,
+        "mse": 70.459,
+        "rmse": 8.394,
+        "medae": 2.4427,
+        "r2": 0.6476,
+        "n": 506
+      },
+      "baseline_mean_mae": 10.5715,
+      "baseline_median_mae": 10.1105,
+      "improvement_vs_mean_%": 54.23
+    },
+    "carbohydrate_g": {
+      "supervised_space": {
+        "mae": 6.8117,
+        "mse": 120.3309,
+        "rmse": 10.9695,
+        "medae": 3.646,
+        "r2": 0.6057,
+        "n": 506
+      },
+      "original_space": {
+        "mae": 6.8117,
+        "mse": 120.3309,
+        "rmse": 10.9695,
+        "medae": 3.646,
+        "r2": 0.6057,
+        "n": 506
+      },
+      "baseline_mean_mae": 13.7322,
+      "baseline_median_mae": 13.4292,
+      "improvement_vs_mean_%": 50.4
+    }
+  },
+  "nutrition_mae_index": 0.332349,
+  "split": "test",
+  "checkpoint": "D:\\2026-2\\神经网络与深度学习\\FoodLens\\checkpoints\\nutrition\\nutrition_only\\best.pt",
+  "model": "nutrition_only"
+}
