@@ -12,18 +12,20 @@
 
 | 路径 | 内容 |
 |---|---|
-| `FoodLens/` | 主工程：数据层 / 视觉层 / 任务层 / 评测层，8 个模块、10 个命令行入口、131 项单元测试 |
+| `FoodLens/` | 主工程：数据层 / 视觉层 / 任务层 / 评测层，8 个模块、10 个命令行入口、133 项单元测试 |
 | `FoodLens/README.md` | 工程自身的详细说明（技术路线、配置、张量契约） |
 | `FoodLens/src/`、`FoodLens/models/` | 评测指标、训练器、三种描述结构、营养三分支、Qwen2-VL LoRA |
 | `FoodLens/scripts/` | 训练 / 评测 / 推理 / 数据审计 / 环境自检入口 |
 | `FoodLens/configs/` | 9 份 YAML：描述三种结构、营养模型、LoRA、消融臂 |
-| `FoodLens/tests/` | 131 项单测，不依赖数据集与 GPU |
+| `FoodLens/tests/` | 133 项单测，不依赖数据集与 GPU |
 | `FoodLens_任务一进展报告_20261117.md` | 任务一实验复盘 |
 | `FoodLens_任务二进展报告_模型I.md` / `_模型II.md` | 任务二两条范式各自的实验复盘 |
 | `FoodLens_交付_20261117/` | 任务一交付快照：逐句预测、指标 JSON、诊断、checkpoints 元数据 |
 | `FoodLens_任务二交付/` | 任务二交付快照（模型 I + 模型 II） |
 | `FoodLens_模型II交付/`、`FoodLens_模型II交付_v2/` | 模型 II 的 LoRA 三臂评测与修复版 |
-| `任务一_LLM_Judge_*.py`、`任务一_LLM_Judge_评分表_100条.xlsx` | 选做：LLM 判官打分脚本、客户端、一致性 κ 计算与评分表 |
+| `任务一_LLM_Judge_*.py`、`任务一_LLM_Judge_评分表_100条*.xlsx` | 选做②：判官打分（`api.py`）、分层抽样（`抽样.py`）、κ 汇总（`一致性汇总.py`）、带图中文评分表（`中文评分表.py`）、分数回填（`分数回填.py`）与原始/已填评分表 |
+| `选做2_LLM_Judge_结题章节.md` | 选做②结论章节（人-人 κ 0.935、判官-人均 κ 0.789、判官 vs 指标 ρ） |
+| `选做2_收尾操作手册.md`、`项目状态与推进计划_20261209.md` | 选做②操作记录与项目进度核查 |
 | `image_caption_代码/` | 课程提供的图像描述参考代码 |
 | `annotations/` | 标注索引（train/val/test jsonl） |
 | `work/` | 实验过程中的探针脚本与中间产物（排除大归档与缓存） |
@@ -81,18 +83,32 @@ JSON 由代码拼装，结构合法率由构造保证 100%。
 - 关闭类别频率权重反而是消融里唯一的大幅正收益（micro-F1 +0.081，远超双种子 0.0063 的波动带）；
 - QLoRA 一臂表面指标完美（解析 100%、幻觉 0%），实际 F1 仅 0.09，定位为训练阶段条件化失败而非推理量化问题。
 
+### 3.3 选做②：LLM-as-Judge 一致性分析
+
+100 条分层抽样（3 模型 × 4 句长箱），两位评分者独立双评 800 格（盲评、不含判官分），
+判官为 `deepseek-flash`、与人工共用一套 1–5 锚点。完整章节见 `选做2_LLM_Judge_结题章节.md`。
+
+| 项 | 结果 |
+|---|---|
+| 人-人 二次加权 κ（四维平均） | **0.935**（单维 0.893–0.960，无一条相差 ≥2 分） |
+| 判官-人均 κ | **0.789**（幻觉 0.822 最高、语义 0.776 最低，均 ≥0.6） |
+| ρ（判官, 人均） | 0.864（p < 0.001） |
+| 判官 vs 逐条指标 ρ | CIDEr-D 0.774 > ROUGE-L 0.611 > BLEU-4 0.515 |
+| 系统偏移 | 判官在语义/覆盖/幻觉低 0.31–0.39 分、流畅高 0.14 → 可作排序/粗筛，绝对值不能当人工分用 |
+| 判官四维结构 | 语义/覆盖/幻觉两两 ρ 0.73–0.85（高度共线），流畅独立（≈0） |
+
 ---
 
 ## 4. 工程与可复现
 
-- **质量基线**（2026-11-11 代码审查）：`pytest -q` 131 项全过、0 警告；41 个模块 import 零失败；9 份 YAML 全部可加载；环境自检 OK 26 / WARN 5 / FAIL 0。
+- **质量基线**（2026-11-11 代码审查）：`pytest -q` 133 项全过、0 警告；41 个模块 import 零失败；9 份 YAML 全部可加载；环境自检 OK 26 / WARN 5 / FAIL 0。
 - **约定**：产物统一落盘、每 200 步存 `last.pt`（含四路 RNG）、早停键用 `monitor: score`、冻结编码器连 BN 一起 `eval()`、测试集只在最终阶段评测一次。
 - **环境**：见 `FoodLens/requirements.txt`；凭据与内网地址从环境变量读取，仓库内不含任何密钥。
 
 ```bash
 cd FoodLens
 pip install -r requirements.txt
-pytest -q                                  # 131 项单测，无需数据与 GPU
+pytest -q                                  # 133 项单测，无需数据与 GPU
 python scripts/check_environment.py        # 环境自检
 python scripts/prepare_data.py             # 数据规范化（需先准备数据集，见下）
 python scripts/train_caption.py --config configs/caption/vit_transformer.yaml
@@ -108,8 +124,8 @@ python scripts/train_qwen2vl.py --config configs/vlm/qwen2vl_lora.yaml
 
 | 内容 | 体积 | 说明 |
 |---|---|---|
-| `images/` | 1.2 GB | Food-500 图像 3,258 张 |
-| `FoodLens/data/raw/` | 5.7 GB | 两份数据集原始与规范化产物（parquet / 清单） |
+| `images/` | 1.2 GB | Nutrition5k 图像 3,258 张（`images/images/{train,val,test}/*.png`，非 Food-500） |
+| `FoodLens/data/raw/` | 5.6 GB | 两份数据集原始与规范化产物（含 Food-500 图像 24,815 张，2.8 GB） |
 | 模型权重 `*.pt` / `*.safetensors` | ~2.5 GB | A / B1 / B2、模型 I 两臂、模型 II 三个 adapter |
 | 归档包 `*.tar` / `*.tgz` | ~5.8 GB | 三份交付包的压缩副本 |
 | 开题报告、中期报告、课程要求说明 | 15 MB | 课程正式提交物，仅本地保留 |

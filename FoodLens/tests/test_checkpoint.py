@@ -150,3 +150,34 @@ def test_resolve_resume_path(tmp_path: Path) -> None:
     assert resolve_resume_path(tmp_path / LAST_NAME) == tmp_path / LAST_NAME
     with pytest.raises(FileNotFoundError):
         resolve_resume_path(tmp_path / "missing.pt")
+
+
+def test_raw_state_dict_is_accepted(tmp_path: Path) -> None:
+    """交付包里的 `*_model_state.pt` 是裸 state_dict，predict.py 必须能直接吃。"""
+    source = _TinyModel()
+    with torch.no_grad():
+        source.linear.weight.fill_(1.5)
+        source.linear.bias.fill_(-0.25)
+    path = tmp_path / "B2f_vit_frozen_model_state.pt"
+    torch.save(source.state_dict(), path)  # 注意：没有 model_state 外壳
+
+    target = _TinyModel()
+    meta = load_checkpoint(path, target)
+
+    assert meta["format"] == "raw_state_dict"
+    assert meta["epoch"] is None
+    assert torch.allclose(target.linear.weight, source.linear.weight)
+    assert torch.allclose(target.linear.bias, source.linear.bias)
+
+
+def test_non_state_dict_payload_still_raises(tmp_path: Path) -> None:
+    """裸 dict 兜底不能太宽：混进非张量值就仍按「不是本工程的 checkpoint」报错。"""
+    path = tmp_path / "mixed.pt"
+    torch.save({"layer.weight": torch.zeros(1), "note": "not a tensor"}, path)
+    with pytest.raises(KeyError, match="model_state"):
+        load_checkpoint(path, _TinyModel())
+
+    plain = tmp_path / "plain.pt"
+    torch.save({"foo": 1, "bar": "x"}, plain)
+    with pytest.raises(KeyError, match="model_state"):
+        load_checkpoint(plain, _TinyModel())

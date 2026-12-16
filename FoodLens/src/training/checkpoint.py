@@ -96,13 +96,42 @@ def load_checkpoint(
 ) -> Dict[str, Any]:
     """加载 checkpoint 并把状态注入 model/optimizer/scheduler。
 
-    返回原始 payload（去掉模型权重，避免调用方误用旧权重）。
+    两种输入格式都接受：
+    * 本工程 ``save_checkpoint`` 产出的自包含外壳（要求有 ``model_state`` 键）；
+    * 交付包里的裸 ``state_dict``（全部值为张量），视为纯权重、元信息为 None。
+
+    返回原始 payload（去掉模型权重，避免调用方误用旧权重）。只会填 model 的权重；
+    optimizer / scheduler 在裸 state_dict 下自然不动。
     """
     source = Path(path)
     if not source.is_file():
         raise FileNotFoundError(f"checkpoint 不存在: {source}")
     # torch 2.6+ 默认 weights_only=True，而 RNG 状态里有 numpy 结构，必须显式关闭
     payload = torch.load(source, map_location=map_location, weights_only=False)
+
+    # 交付包里的 checkpoint_light/*_model_state.pt 是「裸 state_dict」——
+    # torch.save(model.state_dict()) 的直接产物，键就是参数名，没有 model_state / epoch 这层外壳。
+    # 这里给一条显式兜底，让单图推理能直接吃交付权重；判据收紧到「非空 + 全部值为 Tensor」，
+    # 免得把任意 dict 当成权重静默加载。
+    if (
+        isinstance(payload, Mapping)
+        and "model_state" not in payload
+        and payload
+        and all(isinstance(value, torch.Tensor) for value in payload.values())
+    ):
+        model.load_state_dict(payload, strict=strict)
+        LOGGER.info(
+            "checkpoint 已加载（裸 state_dict，无训练元信息）: %s（%d 个张量）", source, len(payload)
+        )
+        return {
+            "path": str(source),
+            "format": "raw_state_dict",
+            "num_tensors": len(payload),
+            "epoch": None,
+            "global_step": None,
+            "best_score": None,
+        }
+
     if "model_state" not in payload:
         raise KeyError(f"{source} 不是本工程的 checkpoint（缺少 model_state）")
 

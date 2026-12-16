@@ -7,42 +7,29 @@
 
 ---
 
-## 1. Food-500 Cap 的字段名与文件结构 —— `待确认`
+## 1. Food-500 Cap 的字段名与文件结构 —— `已确认`
 
-**已知（来自论文与官方仓库说明，已核验）：**
+**已确认（依据 `data/raw/food500/annotations/*.jsonl`，2026-11-15）：**
 
-* 官方发布 `finetune_data.json`（19,760 对）与 `evaluation_data.json`（4,940 对）；
-* **只有 train / test 两段，没有验证集**；
-* 图像需从 ISIA Food-500 单独获取，标注文件只给文件名；
-* 每图 1 句人工描述，平均 18.57 词。
+* 规范化后的 jsonl 字段为 `image` / `cat` / `caption`（官方 json 的 `filename` 已并入 `image`，含 `train/` 前缀）；
+* 实测行数 train 19,877 / val 1,000 / test 4,938（官方只有 train/test 两段，val 由 train 切 1,000）；
+* 每图 1 句参考，平均 18.57 词。
 
-**未知：**
+`configs/data/food500.yaml` 已按此填 `fields.image=image` / `fields.caption=caption`，
+原来的 `TODO_image_key` / `TODO_caption_key` 占位值已删除。
 
-* 上述 JSON 里"图像路径"与"描述文本"两个键的**实际名字**；
-* 顶层是数组还是 `{"data": [...]}` 这类对象；
-* 一条记录是否可能带多句描述。
-
-**影响：** `configs/data/food500.yaml` 的 `fields.image` / `fields.caption` 目前是占位值
-（`TODO_image_key` / `TODO_caption_key`），`Food500CaptionDataset` 会因取不到字段而报错，
-报错信息会列出记录里**实际存在的键**——照它改配置即可，无需改代码。
-
-**怎么确认：**
-
-```bash
-python scripts/audit_data.py --config configs/data/food500.yaml --task caption --splits train,test
-```
-
-先把 `data.annotations_dir` 指向实际目录，脚本会打印字段齐全率与描述长度分布。
+原始记录（保留）：官方发布 `finetune_data.json`（19,760 对）与 `evaluation_data.json`（4,940 对），
+与本地实测 19,877 + 4,938 有出入，以本地实测为准。
 
 ---
 
-## 2. Food-500 Cap 图像可用性与 id 匹配率 —— `待确认`
+## 2. Food-500 Cap 图像可用性与 id 匹配率 —— `已确认`
 
-论文只给文件名，图像要从 ISIA Food-500 里按 id 取。风险表（开题报告 5.12）写的判据是
-**11/15 前确认下载入口有效且 id 匹配率 ≥95%**。
+图像取自 HF 镜像 `advancedcv/Food500Cap` 的图文一体 parquet（2.79 GB），
+由 `work/convert_food500.py` 拆成 `data/raw/food500/images/{train,test}/`，无需再去 ISIA Food-500 匹配。
 
-**怎么确认：** 抽样 200 个文件名，统计在已下载图像中的命中率；低于 95% 就按风险表的退路处理
-（HF 镜像 → 自建 ISIA 子集并明确标注"非官方"）。
+**实测：** 24,815 张图全部通过 JPEG 头校验；标注里有 318 条路径大小写与磁盘不一致
+（train 301 / val 17 / test 0，Linux 上会 `FileNotFoundError`），已按真实目录名改写，原件备份为 `*_pre_casefix.jsonl`。
 
 ---
 
@@ -80,29 +67,20 @@ python scripts/audit_data.py --config configs/data/food500.yaml --task caption -
 
 ---
 
-## 6. SPICE 运行环境 —— `待确认`
+## 6. SPICE 运行环境 —— `已确认（已实现）`
 
-`SpiceScorer` 目前只做了"探测 Java 是否可用"，**没有实现 jar 调用**（`NotImplementedError`）。
-原因：官方 jar 需要按其格式写临时文件，且依赖 Stanford Scene Graph Parser 的模型文件。
-
-**两条路：**
-
-1. 装 `pycocoevalcap`（含 `Spice` 包装）+ Java + jar，再把 `scripts/train_caption.py` 的 `build_spice` 换成
-   该包装；
-2. 不装，用 BLEU-4 + ROUGE-L + CIDEr-D 三项满足"至少三种指标"的下限，
-   并在结题报告中说明原因（风险表的既定降级方案）。
-
-当前实现**不会**因为 SPICE 缺失而返回 0：`metrics["SPICE"]` 为 `None`，`score` 自动退回 CIDEr-D，
-并在 `metrics["spice_error"]` 里记录原因。
+`SpiceScorer` 已实现 jar 调用（`src/evaluation/caption_metrics.py`）：OpenJDK 11 + `spice-1.0.jar`
++ Stanford Scene Graph Parser 依赖，用 `--set eval.spice_jar=...` 指定 jar 路径。
+缺 jar 时**明确抛错**，不会返回 0；`metrics["score"]` 会退回 CIDEr-D 并在 `spice_error` 记录原因。
+任务一测试集的 SPICE 已在最终评测中补齐（见 `FoodLens_任务一进展报告_20261117.md`）。
 
 ---
 
-## 7. 模型 II 的实际显存与可行配置 —— `待确认（必须实测）`
+## 7. 模型 II 的实际显存与可行配置 —— `已确认（已实测）`
 
-表 5-1 的"15–17 GB"是**估算**。`scripts/train_qwen2vl.py --probe` 会输出：
-每个 batch size 的峰值显存（`torch.cuda.max_memory_allocated`）、每步耗时、是否 OOM。
-
-**未跑 M0 之前，禁止把该估算写进任何结论。**
+M0 探针实测（RTX 4090，bf16，448² 等效）：bs=1 峰值 5.26 GB、bs=2 6.50 GB、bs=4 **8.88 GB**（不 OOM，单步 0.877 s）。
+开题估算的 15–17 GB 作废。训练采用 bs=4 × 梯度累积 4（等效 16）。
+脚本：`scripts/probe_qwen2vl_m0.py --bs 1,2,4 --samples 200 --steps 20`。
 
 ---
 
@@ -131,10 +109,8 @@ visibility_source, visible_item_mass_coverage}
 
 ---
 
-## 10. 训练超参 —— `待确认（初始建议值）`
+## 10. 训练超参 —— `已确认（已按实测替换）`
 
-所有 YAML 里的 lr / batch size / epoch / patience 都是**未经实测的建议值**，
-在 `configs/*/*.yaml` 里都有注释标注。首次真实训练后必须：
-
-1. 用实测值替换并 commit；
-2. 在结果表中注明"估算 vs 实测"的偏差（开题报告第 6 章末尾的要求）。
+初版 YAML 里的 lr / batch size / epoch / patience 是建议值；2026-11-16/17 的正式训练已按实测值落定
+（如 caption 三结构 lr 3e-4 / 2e-4、bf16、早停 patience 5；模型 I 30 轮上限 patience 6），
+配置即最终值，见 `configs/` 与三份进展报告的结果表。

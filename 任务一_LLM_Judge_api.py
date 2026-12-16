@@ -53,7 +53,9 @@ DEFAULT_OUTPUT = WORKSPACE / "任务一_LLM_Judge_评分表_100条_带LLM分.xls
 ERROR_LOG = WORKSPACE / "work" / "llm_judge_errors.csv"
 
 MODEL_NAME = "deepseek-flash"
-MAX_TOKENS = 200
+# deepseek-flash 是推理模型：先吐 thinking 再吐正文，思考本身也计入 output_tokens。
+# 200 时思考会把预算吃光、正文为空（实测 2/2 失败），故放到 1024。
+MAX_TOKENS = 1024
 MAX_ATTEMPTS = 3
 DIMENSIONS = ["语义", "覆盖", "幻觉", "流畅"]
 LLM_COLUMNS = [f"LLM_{name}" for name in DIMENSIONS]
@@ -187,7 +189,10 @@ async def judge_one(
                 response = await client.messages.create(
                     model=MODEL_NAME,
                     max_tokens=MAX_TOKENS,
-                    temperature=0.0,
+                    # anthropic SDK 2.x 后期版本把 temperature 从签名里去掉了，
+                    # 直接传会报 TypeError：create() got an unexpected keyword argument。
+                    # 走 extra_body 原样塞进请求 JSON，新旧 SDK 都能用。
+                    extra_body={"temperature": 0.0},
                     system=SYSTEM_PROMPT,
                     messages=[{"role": "user", "content": user_content}],
                 )
@@ -205,7 +210,7 @@ async def judge_one(
                         "attempt": attempt,
                         "raw": text[:400],
                     }
-                last_error = f"返回无法解析为 JSON：{text[:120]!r}"
+                last_error = f"返回无法解析为 JSON：{text[:120]!r}（stop={getattr(response, 'stop_reason', '?')}, 输出 token={getattr(getattr(response, 'usage', None), 'output_tokens', '?')}）"
             except RateLimitError as exc:
                 last_error = f"429 限流：{exc}"
             except APIConnectionError as exc:

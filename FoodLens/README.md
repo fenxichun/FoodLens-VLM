@@ -5,8 +5,10 @@
 单张 RGB 食物图像 → 两件事：**一句英文描述**（任务一，50 分）与 **一份结构化膳食记录 JSON**（任务二，30 分）。
 选做部分为 LLM-as-Judge 一致性分析与单张 RGB 营养估计。
 
-> 本仓库是**工程骨架 + 可运行实现**，不含任何已完成的实验结果。所有训练超参都标注为初始建议值，
-> 未实测前不得写进结论。
+> 本仓库是**工程实现 + 实验记录**：三条线（任务一、任务二模型 I、模型 II）均已训练并完成测试集一次性评测，
+> 数字与 `FoodLens_*进展报告_*.md` 一致；选做②（LLM-as-Judge）已完成（结论见仓库根
+> `选做2_LLM_Judge_结题章节.md`），选做③（单图营养估计）尚未开始。
+> 数据集、图像、权重未入库（体积原因），放回原路径即可复现；交付权重的推理命令见 §7。
 
 ---
 
@@ -207,6 +209,9 @@ python scripts/predict.py --task nutrition --config configs/nutrition/cnn_multit
     --out results/predict/one.json
 ```
 
+交付包里的 `checkpoints_light/*_model_state.pt`（裸 state_dict）可直接作为 `--checkpoint`，
+实测命令见 §7。
+
 ### 4.6 测试
 
 ```bash
@@ -244,13 +249,13 @@ pytest -q -k "json"                        # 按关键字
 - 训练：通用 Trainer（AMP、梯度累积、裁剪、早停、按步存盘、断点恢复含 RNG）、三分支损失（三种负样本模式 + coverage 加权开关）、优化器/调度器；
 - 评测：纯 Python BLEU-4 / ROUGE-L / CIDEr-D、多口径 F1（109/118/未见类）、
   分桶与分层回归误差、朴素基线对照、JSON 五级校验与幻觉率；
-- 工程：10 个入口脚本、**131 项单测**、环境自检、`.gitignore`、`.env.example`、文档。
+- 工程：10 个入口脚本、**133 项单测**、环境自检、`.gitignore`、`.env.example`、文档。
 
-**质量基线（2026-11-11 代码审查后实测）**
+**质量基线（2026-11-11 代码审查，2026-12-16 复测）**
 
 | 检查 | 结果 |
 |---|---|
-| `pytest -q` | 131 passed，0 warning |
+| `pytest -q` | 133 passed，0 warning（新增 2 项 raw state_dict 测试） |
 | 全模块 import | 41 个模块 0 失败；`compileall` 无语法错误 |
 | YAML 加载 | 9/9 通过（含 `_inherit_` 与环境变量展开） |
 | 循环依赖 | 0（AST 导入图检测） |
@@ -260,29 +265,46 @@ pytest -q -k "json"                        # 按关键字
 | 硬编码绝对路径 | 仅 `tests/test_config.py` 里 2 处 `/mnt/...`（用于断言环境变量展开，非工程代码） |
 | 环境自检 | OK 26 / WARN 5 / FAIL 0 |
 
-**未完成（受"不下载数据/不训练大模型"边界约束）**
+**未完成 / 已知不足**
 
-- Food-500 Cap 的**真实字段映射**未确认（本地无该数据）→ 见待确认清单第 1 条；
-- SPICE 的 jar 调用未实现（需要 Java + Stanford Scene Graph Parser），不可用时评测自动退回 CIDEr-D 并记录原因；
-- 模型 II 未实测：M0 显存、LoRA 目标模块名、`max_pixels` 降级阈值都需在 4090 上跑过才有结论；
-- 未做任何训练，因此没有任何指标；`configs/experiment/baseline.yaml` 里的 `targets` 只是文档化的目标值；
-- 选做②（判官）与选做③（深度通道）只有接口位置，未实现。
+- 模型 II 的 QLoRA 臂未收敛（micro-F1 ≈ 0.09）：已定位为训练阶段没有条件化到图像，不是推理量化的问题；
+  当前最强假设是冻结的视觉塔被一并量化到 4-bit，缺 `llm_int8_skip_modules=["visual"]` 的对照实验；
+- 未见类（bread / pilaf / tuna salad）召回恒为 0——闭集 158 类的直接后果，作为边界结论报告；
+- SPICE 依赖 Java 与 `spice-1.0.jar`（`--set eval.spice_jar=...` 指定）；缺 jar 时 `SpiceScorer` 明确报错，
+  不会静默返回 0；离线环境把 `eval.metrics` 里的 SPICE 去掉即可；
+- 模型 II 的 vlm 推理需要本机已有 Qwen2-VL-2B 基座（约 4.4 GB，默认 HF 缓存里没有）；
+- 未跑的实验：E3（448 分辨率，入口见 `configs/experiment/ablation.yaml`）、E5（生成式对照）、
+  模型 I v2（P1 项数过预测 / P2 Σ 重量与总重的一致性），均为可裁剪项。
 
 ---
 
-## 7. 下一阶段：数据集接入计划
+## 7. 单图推理与交付权重
 
-1. **D1（0.5 天）** 用 `scripts/audit_data.py` 复跑三划分审计，把结果与开题报告 2.3.1 的数字逐项对齐；
-   不一致的项（尤其 158 类、45.6%、coverage 分桶）必须先解释清楚再训练。
-2. **D2（0.5 天）** 跑 `prepare_data.py` 冻结 `label_map.json`，把 commit 号与文件哈希记入实验记录
-   （此后不得重建映射，否则输出维度错位）。
-3. **D3（1 天）** 抽样 50 张图做题面可视化目检（`src/data/transforms.py` 的 `denormalize` 已备），
-   确认图像与标注没有错位——这是"loss 正常下降但指标随机"这类静默错误的第一道防线。
-4. **D4（0.5 天）** 获取 Food-500 Cap：确认图像可从 ISIA Food-500 匹配（id 匹配率 ≥95%），
-   用 `audit_data.py --task caption` 确认字段名后回填 `configs/data/food500.yaml`。
-5. **D5（1 天）** 特征缓存：编码器冻结后一次性提特征存盘（fp16），后续训练只读特征——
-   这是最省时的工程手段（无缓存时要多花 30–40 倍时间在编码器前向）。
-6. **D6** 开始 E1（A vs B1），2 个种子，产出首个 SPICE/CIDEr-D 基线。
+交付包 `checkpoints_light/*_model_state.pt` 是**裸 state_dict**（`torch.save(model.state_dict())` 的产物，
+键就是参数名，没有 `model_state` 外壳），`load_checkpoint` 已支持直接读；训练产出的 `best.pt` 仍走原路径。
+`predict.py` 用公共 `build_parser`，所以 `--set / --device / --seed` 都可用。
+
+```bash
+# 任务一：ViT-B/16 冻结编码器 + Transformer（交付权重）
+python scripts/predict.py --task caption \
+    --config configs/caption/vit_transformer.yaml \
+    --set model.encoder.pretrained=false \
+    --checkpoint ../FoodLens_交付_20261117/checkpoints_light/B2f_vit_frozen_model_state.pt \
+    --image ../FoodLens/data/raw/food500/images/test/Lentil_soup/Lentil_soup_0091.jpg \
+    --device cpu
+# → a bowl of squash soup with sour cream and paprika（测试集第 1 条，与评测记录一致）
+
+# 任务二模型 I：A3 臂（τ=0.20 来自验证集）
+python scripts/predict.py --task nutrition \
+    --config configs/nutrition/cnn_multitask.yaml \
+    --set model.backbone.pretrained=false --threshold 0.2 \
+    --checkpoint ../FoodLens_任务二交付/checkpoints_light/E8_A3_s42_model_state.pt \
+    --image ../images/images/test/dish_1556575327.png --device cpu
+# → items 5 项 / total_weight_g 240.2 / total_calories_kcal 98.9
+```
+
+`--set model.*.pretrained=false` 只在**本机没有 torchvision 预训练缓存**时需要（构造模型时不联网下载）；
+随后整网权重会被 checkpoint 覆盖，输出不受影响。缓存存在时省掉这一项即可。
 
 ---
 

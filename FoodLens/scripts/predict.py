@@ -13,6 +13,18 @@
     python scripts/predict.py --task nutrition \
         --config configs/nutrition/cnn_multitask.yaml \
         --checkpoint checkpoints/nutrition/cnn_multitask/best.pt --image path/to/food.jpg
+
+权重两种格式都能直接读：训练产出的自包含 `best.pt`，或交付包的 `checkpoints_light/*_model_state.pt`
+（裸 state_dict）。交付权重不携带 `state_dict` 以外的信息，所以模型结构仍由 `--config` 决定。
+
+若本机没有 torchvision 的预训练缓存（`~/.cache/torch/hub/checkpoints` 为空），构造模型时
+加 `--set model.encoder.pretrained=false`（或 `model.backbone.pretrained=false`）跳过下载——
+随后整网权重会被 checkpoint 覆盖，值不受影响::
+
+    python scripts/predict.py --task caption --config configs/caption/vit_transformer.yaml \
+        --set model.encoder.pretrained=false \
+        --checkpoint ../FoodLens_交付_20261117/checkpoints_light/B2f_vit_frozen_model_state.pt \
+        --image path/to/food.jpg --device cpu
 """
 
 from __future__ import annotations
@@ -25,10 +37,8 @@ _ROOT = Path(__file__).resolve().parents[1]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-import argparse  # noqa: E402
-
 from src.training.checkpoint import load_checkpoint  # noqa: E402
-from src.utils.cli import prepare_run, save_json  # noqa: E402
+from src.utils.cli import build_parser, prepare_run, save_json  # noqa: E402
 from src.utils.config import resolve_path  # noqa: E402
 from src.utils.device import resolve_device  # noqa: E402
 
@@ -115,9 +125,10 @@ def run_vlm(config: Any, adapter: Path, image_path: Path, device: Any) -> Dict[s
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="FoodLens 单图推理")
+    # 必须走公共 build_parser：prepare_run 要读 args.overrides / args.device / args.seed，
+    # 自带 argparse 的话这几个属性不存在（AttributeError），--set 也不被接受。
+    parser = build_parser("FoodLens 单图推理")
     parser.add_argument("--task", required=True, choices=["caption", "nutrition", "vlm"])
-    parser.add_argument("--config", required=True)
     parser.add_argument("--image", required=True)
     parser.add_argument("--checkpoint", default=None, help="caption / nutrition 模式的权重")
     parser.add_argument("--adapter", default=None, help="vlm 模式的 LoRA adapter 目录")
