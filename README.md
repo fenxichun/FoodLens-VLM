@@ -14,6 +14,7 @@
 |---|---|
 | `FoodLens/` | 主工程：数据层 / 视觉层 / 任务层 / 评测层，8 个模块、14 个命令行入口、141 项单元测试 |
 | `FoodLens/README.md` | 工程自身的详细说明（技术路线、配置、张量契约） |
+| `FoodLens/demo/` | 可视化展示与演示视频：本地实时推理页（`demo_server.py`，7 个模型）+ 结果看板（`site/dashboard.html`）+ 录屏分镜脚本（`demo/README.md`） |
 | `FoodLens/src/`、`FoodLens/models/` | 评测指标、训练器、三种描述结构、营养三分支、选做③两臂（S / M）、Qwen2-VL LoRA |
 | `FoodLens/scripts/` | 训练 / 评测 / 推理 / 数据审计 / 环境自检入口 |
 | `FoodLens/configs/` | 12 份 YAML：三种描述结构、模型 I、选做③两臂（S / M）、LoRA、消融臂 |
@@ -140,6 +141,16 @@ python scripts/train_qwen2vl.py --config configs/vlm/qwen2vl_lora.yaml
 
 `FoodLens/.env.example` 给出所需环境变量模板，复制为 `.env` 后填写。
 
+**可视化演示（新增）**：无需安装 Web 框架，用标准库起一个本机服务即可实时演示 7 个模型：
+
+```powershell
+& D:\anaconda\envs\py_enviroment\python.exe FoodLens\demo\demo_server.py   # http://127.0.0.1:7860
+# 实时演示页 http://127.0.0.1:7860 ｜ 结果看板 http://127.0.0.1:7860/dashboard.html
+# 看板可离线双击打开：FoodLens\demo\site\dashboard.html
+```
+
+演示流程、2–5 分钟视频分镜脚本与录屏设置见 `FoodLens/demo/README.md`；看板可用 `python FoodLens\demo\make_dashboard.py` 重新生成。
+
 ---
 
 ## 5. 未入库内容
@@ -168,4 +179,4 @@ python scripts/train_qwen2vl.py --config configs/vlm/qwen2vl_lora.yaml
 7. `选做3_单图营养估计_结题章节.md`、`选做3_营养估计_对照表.md` —— 选做③ 第一层两臂对照（5 目标 MAE / R² / 分桶 / coverage 分层 / 合规与局限）
 
 > 开题报告、中期报告、结题报告与课程提供的要求说明不在本仓库内（仅本地保留）。
-> 结题报告初稿：`FoodLens_结题报告_20261216.md` 与同名 PDF（20 页），结构为任务说明 / 实验数据 / 实验环境 / 方法或模型 / 实验结果 / 结果分析 / 总结。
+> 结题报告（定稿）：`FoodLens_结题报告.md` 与 `FoodLens_结题报告.pdf`，结构为任务说明 / 实验数据 / 实验环境 / 所用的方法或模型 / 实验结果 / 实验结果分析 / 总结（含系统调试与测试）。
