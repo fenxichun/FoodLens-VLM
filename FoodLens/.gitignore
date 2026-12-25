@@ -105,3 +105,17 @@ desktop.ini
 tmp/
 .tmp/
 work/
+
+# ---------- 入库的轻量标注数据（仅 Food-500 标注 JSONL 与词表；图像不入库） ----------
+!/data/raw/food500/
+!/data/raw/food500/annotations/
+!/data/raw/food500/annotations/train.jsonl
+!/data/raw/food500/annotations/val.jsonl
+!/data/raw/food500/annotations/test.jsonl
+!/data/metadata/
+!/data/metadata/food500_vocab.json
+# 其余派生物与占位文件仍排除
+/data/raw/food500/.gitkeep
+/data/metadata/.gitkeep
+/data/raw/food500/annotations/*_pre_casefix.jsonl
+/data/raw/nutrition5k/

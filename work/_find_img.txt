@@ -1,2 +1,0 @@
-NO_HITS
-roots checked: C:\Users\12992\.workbuddy, C:\Users\12992\AppData\Local\Temp, C:\Users\12992\Downloads, C:\Users\12992\Pictures, C:\Users\12992\Desktop, E:\workbuddy

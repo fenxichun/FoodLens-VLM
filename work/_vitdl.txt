@@ -1,3 +1,0 @@
-rc=0
-KEYS 152
-HEAD ['class_token', 'conv_proj.weight']

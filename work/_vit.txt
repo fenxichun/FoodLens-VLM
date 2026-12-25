@@ -1,4 +1,0 @@
-['__class__', '__init_subclass__', '__subclasshook__', '_load_state_dict_post_hooks', 'class_token', 'num_classes', 'register_load_state_dict_post_hook', 'register_state_dict_post_hook']
-['dropout', 'layers', 'ln']
-encoder has pos_embedding: True
-torch.Size([1, 197, 768])

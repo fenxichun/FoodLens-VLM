@@ -1,27 +1,0 @@
-2026-11-17 17:41:03 | INFO    | foodlens | gpu_name           : NVIDIA GeForce RTX 4090
-2026-11-17 17:41:03 | INFO    | foodlens | gpu_total_memory_gb : 23.52
-2026-11-17 17:41:03 | INFO    | foodlens | gpu_capability     : 8.9
-2026-11-17 17:41:03 | INFO    | foodlens | gpu_count          : 1
-2026-11-17 17:41:03 | INFO    | foodlens | bf16_supported     : True
-2026-11-17 17:41:03 | INFO    | foodlens | cpu_count          : 192
-2026-11-17 17:41:03 | INFO    | foodlens | git_commit         : unknown
-2026-11-17 17:41:05 | INFO    | foodlens.models.vlm.loader | processor 已加载: /root/.cache/huggingface/Qwen2-VL-2B-Instruct（max_pixels=200704）
-`Qwen2VLRotaryEmbedding` can now be fully parameterized by passing the model config through the `config` argument. All other arguments will be removed in v4.46
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.19s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.43it/s]
-2026-11-17 17:41:06 | INFO    | foodlens.models.vlm.loader | 模型已加载: /root/.cache/huggingface/Qwen2-VL-2B-Instruct（dtype=bf16, 4bit=False, grad_ckpt=True）
-2026-11-17 17:41:06 | INFO    | foodlens.models.vlm.loader | 视觉塔已冻结（391 个参数张量）
-trainable params: 18,464,768 || all params: 2,227,450,368 || trainable%: 0.8290
-2026-11-17 17:41:07 | INFO    | foodlens.models.vlm.loader | LoRA 已挂载: r=16, alpha=32, 可训练占比 0.8290%
-2026-11-17 17:41:07 | INFO    | foodlens | 模型结构: {'class': 'PeftModelForCausalLM', 'num_hidden_layers': 28, 'hidden_size': 1536, 'num_attention_heads': 12, 'num_key_value_heads': 2, 'vocab_size': 151936, 'max_position_embeddings': 32768}
-2026-11-17 17:41:07 | INFO    | foodlens | 可训练参数: {'total': 2227450368, 'trainable': 18464768, 'trainable_ratio': 0.00828964}
-2026-11-17 17:41:07 | INFO    | foodlens | 探针样本: 200（val）
-`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`...
-2026-11-17 17:41:14 | INFO    | foodlens | M0 bs=1 -> {'batch_size': 1, 'steps': 20, 'oom': False, 'error': '', 'peak_allocated_gb': 5.26, 'peak_reserved_gb': 5.76, 'seconds_per_step': 0.367}
-2026-11-17 17:41:23 | INFO    | foodlens | M0 bs=2 -> {'batch_size': 2, 'steps': 20, 'oom': False, 'error': '', 'peak_allocated_gb': 6.5, 'peak_reserved_gb': 7.22, 'seconds_per_step': 0.448}
-2026-11-17 17:41:41 | INFO    | foodlens | M0 bs=4 -> {'batch_size': 4, 'steps': 20, 'oom': False, 'error': '', 'peak_allocated_gb': 8.88, 'peak_reserved_gb': 10.31, 'seconds_per_step': 0.877}
-2026-11-17 17:41:41 | INFO    | foodlens | 结果已写入: /root/foodlens/FoodLens/results/probe_qwen2vl_m0/probe_qwen2vl_m0_20261117_174103/m0_probe.json
-bs=1 peak=5.26 GB reserved=5.76 GB OK 0.367 s/step
-bs=2 peak=6.50 GB reserved=7.22 GB OK 0.448 s/step
-bs=4 peak=8.88 GB reserved=10.31 GB OK 0.877 s/step
-==
-0 %, 1 MiB

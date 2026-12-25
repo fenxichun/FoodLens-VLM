@@ -1,6 +1,0 @@
-Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
-Collecting pyarrow
-  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/10/15/6b30e77872012bbfe8265d42a01d5b3c17ef0ac0f2fae531ad91b6a6c02e/pyarrow-21.0.0-cp39-cp39-win_amd64.whl (26.2 MB)
-     --------------------------------------- 26.2/26.2 MB 18.5 MB/s eta 0:00:00
-Installing collected packages: pyarrow
-Successfully installed pyarrow-21.0.0

@@ -1,5 +1,0 @@
-<class 'list'> 2
-{'epoch': 0, 'global_step': 4, 'loss': 10.865667581558228, 'loss_cls': 2.218533992767334, 'loss_weight': 2.7789947986602783, 'loss_nutrition': 5.868138670921326, 'num_samples': 16, 'threshold': 0.5, 'micro_f1': 0.070485, 'macro_f1': 0.095459}
-{'epoch': 1, 'global_step': 8, 'loss': 7.796696662902832, 'loss_cls': 1.2766717970371246, 'loss_weight': 1.2046295404434204, 'loss_nutrition': 5.315395355224609, 'num_samples': 16, 'threshold': 0.5, 'micro_f1': 0.063348, 'macro_f1': 0.034556}
---- config checkpoint ---
-{'dir': 'checkpoints/nutrition/cnn_multitask', 'save_every_steps': 200, 'monitor': 'micro_f1', 'mode': 'max'}

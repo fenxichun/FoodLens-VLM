@@ -1,3 +1,0 @@
-2.8.0+cu128 0.23.0+cu128 12.8 True NVIDIA GeForce RTX 4090 True
--rw-r--r-- 1 root root 504791040 Nov 17 10:02 /root/foodlens/_food500.tar
-520M	/root/foodlens

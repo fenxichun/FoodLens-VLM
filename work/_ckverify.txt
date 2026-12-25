@@ -1,3 +1,0 @@
-A_resnet_gru_model_state.pt tensors=636 MB=212.3 sample=['encoder.stem.0.weight', 'encoder.stem.1.weight']
-B1_resnet_transformer_model_state.pt tensors=706 MB=248.8 sample=['encoder.stem.0.weight', 'encoder.stem.1.weight']
-B2f_vit_frozen_model_state.pt tensors=232 MB=421.9 sample=['encoder.vit.class_token', 'encoder.vit.conv_proj.weight']

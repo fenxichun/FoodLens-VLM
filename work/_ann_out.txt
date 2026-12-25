@@ -1,8 +1,0 @@
-total 4792
--rw-r--r-- 1 root root  964885 Nov 17 09:56 test.jsonl
--rw-r--r-- 1 root root 3739304 Nov 17 09:56 train.jsonl
--rw-r--r-- 1 root root  199185 Nov 17 09:56 val.jsonl
-
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 18.2 MB/s eta 0:00:00
-Collecting nvidia-cudnn-cu12==9.10.2.21
-  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/ba/51/e123d997aa098c61d029f76663dedbfb9bc8dcf8c60cbd6adbe42f76d049/nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl (706.8 MB)

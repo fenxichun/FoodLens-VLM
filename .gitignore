@@ -1,6 +1,6 @@
 # =============================================================================
-# 根目录 .gitignore —— 发布版仓库只收「代码 + 文档 + 结果记录」
-# 数据集、图像、模型权重、压缩包一律不入库
+# 根目录 .gitignore —— 精简版仓库只保留「核心代码 + 标注数据 + 一份 README」
+# 数据集图像、模型权重、压缩包、实验快照与报告一律不入库（仅本地保留）
 # =============================================================================
 
 # ---------- 课程正式报告与课程材料（仅本地保留，不入库） ----------
@@ -10,12 +10,15 @@
 /FoodLens_中期报告_20261205.pdf
 /FoodLens_结题报告_*.md
 /FoodLens_结题报告_*.pdf
+/FoodLens_结题报告.md
+/FoodLens_结题报告.pdf
 /要求说明2026.pdf
 /图像描述生成2026.pdf
 
-# ---------- 数据集与图像（体积过大，需自行准备后放回原位） ----------
+# ---------- 数据集图像（体积过大，需自行准备后放回原位；标注已入库，见 FoodLens/.gitignore） ----------
 /images/
-/FoodLens/data/
+/FoodLens/data/raw/*/images/
+/FoodLens/data/processed/
 
 # ---------- 模型权重 ----------
 *.pt
@@ -85,3 +88,23 @@ secrets/
 work/_backup/
 work/_zh_cache.json
 work/llm_judge_errors.csv
+
+# ---------- 2026-12-25 精简：以下内容仅本地保留，不再入库 ----------
+/FoodLens/demo/
+/FoodLens/docs/
+/FoodLens/README.md
+/image_caption_代码/
+/work/
+/FoodLens_交付_20261117/
+/FoodLens_任务二交付/
+/FoodLens_模型II交付/
+/FoodLens_模型II交付_v2/
+/FoodLens_选做3营养估计交付/
+/FoodLens_任务一进展报告_*.md
+/FoodLens_任务二进展报告_*.md
+/任务一_LLM_Judge_*
+/选做2_*
+/选做3_*
+/项目状态与推进计划_*.md
+/image_caption_paddlepaddle代码.txt
+/仓库已提交内容清单_*.md

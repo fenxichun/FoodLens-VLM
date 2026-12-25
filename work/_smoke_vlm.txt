@@ -1,8 +1,0 @@
-  warnings.warn(
-model: Qwen2VLForConditionalGeneration
-params: 2.21 B
-dtype: torch.bfloat16
-vram after load: 4.12 GB
-input_ids: torch.Size([1, 259]) image tokens: tensor([[ 1, 26, 36]], device='cuda:0')
-generated: The dish consists of a white plate with a few pieces of strawberries and blueberries on it. The strawberries are cut into small, triangular pieces, and the blue
-vram peak: 4.29 GB

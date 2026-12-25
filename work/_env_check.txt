@@ -1,6 +1,0 @@
-transformers YES
-peft NO
-accelerate NO
-bitsandbytes NO
-qwen_vl_utils NO
-version.txt

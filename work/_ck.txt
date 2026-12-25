@@ -1,3 +1,0 @@
-['config.yaml', 'history.json', 'last.pt']
-after: ['best.pt', 'config.yaml', 'history.json', 'last.pt']
-best_path: C:\Users\12992\Desktop\2026-2\绁炵粡缃戠粶涓庢繁搴﹀涔燶FoodLens\checkpoints\nutrition\cnn_multitask\best.pt True best_score 0.1
